@@ -15,6 +15,8 @@ import static org.jibro.collection.extraction.ExtractionModels.*;
 // This storage boundary also reports domain conflicts; avoid persistence exception translation.
 @Component
 public class ExtractionStore {
+    // Change when persisted document structure needs to be read again, not on each recollection.
+    public static final String POLICY = "document-context-v1";
     // Each file checkpoints independently. Allow its bounded download and up to five minutes of OCR
     // to finish before another worker may reclaim the job, including an explicit retry request.
     private static final Duration RUNNING_LEASE = Duration.ofMinutes(10);
@@ -42,8 +44,8 @@ public class ExtractionStore {
                 UPDATE notice_extraction SET status='SUPERSEDED',claim_token=NULL,finished_at=now(),
                     message='공고 또는 원문이 변경되어 이전 발췌 작업을 종료했습니다.'
                 WHERE notice_id=? AND status IN ('QUEUED','RUNNING')
-                    AND (source_revision<>? OR source_fingerprint IS DISTINCT FROM ?)
-                """, noticeId, n.get("revision"), n.get("source_fingerprint"));
+                    AND (source_revision<>? OR source_fingerprint IS DISTINCT FROM ? OR parser_policy<>?)
+                """, noticeId, n.get("revision"), n.get("source_fingerprint"), POLICY);
         // Explicit retry keeps its existing meaning after an interrupted run: create a fresh job.
         if (force)
             db.update("UPDATE notice_extraction SET status='FAILED',claim_token=NULL,finished_at=now(),message='중단된 실행을 새 발췌 작업으로 대체합니다.' WHERE notice_id=? AND status='RUNNING' AND started_at<now()-(? * interval '1 second')", noticeId, RUNNING_LEASE.toSeconds());
@@ -54,14 +56,14 @@ public class ExtractionStore {
             // Recollection alone does not change evidence or reset the bounded retry budget.
             var completed = db.queryForList("""
                     SELECT id FROM notice_extraction WHERE notice_id=? AND source_revision=?
-                        AND source_fingerprint IS NOT DISTINCT FROM ?
+                        AND source_fingerprint IS NOT DISTINCT FROM ? AND parser_policy=?
                         AND status IN ('READY','PARTIAL','FAILED') AND finished_at IS NOT NULL
                     ORDER BY created_at DESC,id DESC LIMIT 1
-                    """, noticeId, n.get("revision"), n.get("source_fingerprint"));
+                    """, noticeId, n.get("revision"), n.get("source_fingerprint"), POLICY);
             if (!completed.isEmpty()) return find((UUID) completed.get(0).get("id"));
         }
         UUID id = UUID.randomUUID();
-        db.update("INSERT INTO notice_extraction(id,notice_id,source_revision,source_fingerprint,status,message) VALUES(?,?,?,?,'QUEUED','원문 발췌 대기 중')", id, noticeId, n.get("revision"), n.get("source_fingerprint"));
+        db.update("INSERT INTO notice_extraction(id,notice_id,source_revision,source_fingerprint,parser_policy,status,message) VALUES(?,?,?,?,?,'QUEUED','원문 발췌 대기 중')", id, noticeId, n.get("revision"), n.get("source_fingerprint"), POLICY);
         return find(id);
     }
 
@@ -84,6 +86,7 @@ public class ExtractionStore {
                 SELECT e.id,e.notice_id,e.source_revision FROM notice_extraction e JOIN notice n ON n.id=e.notice_id
                 WHERE e.status='QUEUED' AND e.next_attempt_at<=now() AND e.source_revision=n.revision
                     AND e.source_fingerprint IS NOT DISTINCT FROM n.source_fingerprint
+                    AND e.parser_policy=?
                     AND (?::uuid IS NULL OR e.notice_id=?)
                     AND (?::uuid IS NOT NULL OR (%s))
                 ORDER BY CASE WHEN n.basic_review='PASS' AND n.guide_review='HOLD' THEN 0
@@ -92,7 +95,7 @@ public class ExtractionStore {
                         THEN interval '24 hours' ELSE interval '0 hours' END,
                     n.published_date DESC NULLS LAST,e.created_at,e.id
                 FOR UPDATE OF e SKIP LOCKED LIMIT 1
-                """.formatted(org.jibro.notice.AutomaticReviewEligibility.NOT_CLOSED_SQL), noticeId, noticeId, noticeId);
+                """.formatted(org.jibro.notice.AutomaticReviewEligibility.NOT_CLOSED_SQL), POLICY, noticeId, noticeId, noticeId);
         if (rows.isEmpty()) return null;
         var row = rows.get(0);
         UUID id = (UUID) row.get("id");
@@ -107,14 +110,14 @@ public class ExtractionStore {
                 WITH outdated AS (
                     SELECT e.id FROM notice_extraction e JOIN notice n ON n.id=e.notice_id
                     WHERE e.status='QUEUED' AND (e.source_revision<>n.revision
-                        OR e.source_fingerprint IS DISTINCT FROM n.source_fingerprint)
+                        OR e.source_fingerprint IS DISTINCT FROM n.source_fingerprint OR e.parser_policy<>?)
                         AND (?::uuid IS NULL OR e.notice_id=?)
                     FOR UPDATE OF e SKIP LOCKED
                 )
                 UPDATE notice_extraction e SET status='SUPERSEDED',claim_token=NULL,finished_at=now(),
                     message='공고 또는 원문이 변경되어 이전 발췌 작업을 종료했습니다.'
                 FROM outdated WHERE e.id=outdated.id
-                """, noticeId, noticeId);
+                """, POLICY, noticeId, noticeId);
     }
 
     private void recover(UUID noticeId) {

@@ -1,0 +1,38 @@
+{
+  "currentCanonicalPackages": 30,
+  "branchCases": 261,
+  "unprotectedBranchFailures": 0,
+  "incheonTypeSelectorScope": {
+    "noticeId": "9a1ee6e4-2572-4ffe-9527-c063c366652b",
+    "initialFirst": "applicant-type",
+    "declaredFirst": "applicant-type",
+    "protectedOutOfScope": [
+      {
+        "parent": "applicant-type",
+        "answer": "BENEFIT",
+        "child": "child-uplift"
+      }
+    ],
+    "premarriageIssueScopedToDocument": true
+  },
+  "answerOptionsChecked": 18,
+  "answerFlagFailures": 0,
+  "answerStateRuntimeFailures": 0,
+  "pdfPageLinks": {
+    "packages": 8,
+    "links": 414,
+    "failures": 0
+  },
+  "remainingFirstQuestionReordering": [
+    {
+      "noticeId": "987a184e-505d-4a94-9487-b8bd8e0a1c56",
+      "actualFirst": "supply-type",
+      "declaredFirst": "applicant-type"
+    },
+    {
+      "noticeId": "705886fd-7584-40a4-93e0-52ae39d520fe",
+      "actualFirst": "housing-size",
+      "declaredFirst": "applicant-age"
+    }
+  ]
+}

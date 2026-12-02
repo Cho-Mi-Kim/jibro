@@ -2,18 +2,17 @@ import { demoNoticeListItem } from '../housing/demoNoticeListItem';
 import { ApiError } from '../../shared/api/client';
 import type { Notice, Preparation, User } from '../housing/types';
 import type { Settings, Experience } from './memberApi';
+import { preferredRegionOptions } from '../housing/noticeRegions';
 const saved = new Map<string, number>(),
     archived = new Map<string, Experience>(),
     refs = new Map<string, Set<string>>(),
     read = new Set<string>();
-let settings: Settings = { enabled: false, leadDays: 3, includeSaved: true },
-    region = '';
+let settings: Settings = { enabled: false, leadDays: 3, includeSaved: true };
 export function resetDemoMember() {
     saved.clear();
     archived.clear();
     refs.clear();
     read.clear();
-    region = '';
     settings = { enabled: false, leadDays: 3, includeSaved: true };
 }
 export const isDemoArchived = (id: string) => archived.has(id);
@@ -56,15 +55,32 @@ export function demoMember(
     if (resource === 'profile') {
         if (method === 'PUT') {
             user.name = String(input.name);
-            region = String(input.region);
         }
         return {
             ...user,
-            region,
             verified: false,
             passwordLogin: false,
             mailMode: 'unavailable',
         };
+    }
+    if (resource === 'regions' && method === 'PUT') {
+        const regions = input.regions;
+        if (
+            !Array.isArray(regions) ||
+            regions.length > 16 ||
+            regions.some((value) => !preferredRegionOptions.includes(value))
+        )
+            throw new ApiError(400, '목록에 있는 관심 지역을 선택해 주세요.');
+        if (input.enableNewNoticeAlerts === true && regions.length === 0)
+            throw new ApiError(
+                400,
+                '새 공고 알림을 받을 관심 지역을 선택해 주세요.',
+            );
+        user.preferredRegions = [...new Set(regions)];
+        user.regionPromptPending = false;
+        if (input.enableNewNoticeAlerts === true)
+            settings = { ...settings, enabled: true };
+        return user;
     }
     if (resource === 'alert-settings') {
         settings = {

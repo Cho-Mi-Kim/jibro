@@ -93,6 +93,19 @@ class LocalAnalysisIntegrationTest {
     }
 
     @Test
+    void legacyParserCannotReuseLocalAnalysisOrAcceptLateProviderResult() {
+        var entry = seeded();
+        assertTrue(repository.current(entry));
+        db.update("UPDATE notice_extraction SET parser_policy='legacy' WHERE id=?", extraction);
+        assertNotEquals(entry.fingerprint(), reviews.snapshot(extraction).fingerprint());
+        assertFalse(repository.current(entry));
+        assertTrue(repository.pending(POLICY).stream().noneMatch(e -> e.extractionId().equals(extraction)));
+        assertFalse(repository.unprocessed(POLICY + "-next").contains(extraction));
+        repository.result(entry, entry.plan().packets().get(0).id(), Map.of("status", "CANDIDATE"));
+        assertTrue(repository.find(extraction, entry.fingerprint(), POLICY).orElseThrow().apiResults().isEmpty());
+    }
+
+    @Test
     void completedScopedResultDoesNotApproveGuidanceAndLeavesQueue() {
         var entry = seeded();
         assertTrue(repository.pending(POLICY).stream().anyMatch(e -> e.extractionId().equals(extraction)));

@@ -1,0 +1,2564 @@
+[
+  {
+    "noticeId": "4788eb85-ca45-4713-b7a3-25032a4654b0",
+    "packageId": "gpt-20261201-c-4788eb85",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/content/questions/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=7&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=7&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=7&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=17&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/4/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=8&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/5/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=6&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/6/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=7&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/7/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=7&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/8/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=7&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/9/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=14&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/10/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=8&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/11/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=4&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/12/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=13&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/13/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=9&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/14/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=15&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/15/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=16&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=12&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=12&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=12&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=12&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/4/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=13&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/5/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=13&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/6/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=13&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/7/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=13&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/8/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=13&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/9/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=13&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/10/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=13&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/11/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=13&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/12/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=13&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/13/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=13&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/14/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=13&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/15/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=14&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/16/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=14&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/17/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=14&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/18/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=14&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/19/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=14&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/20/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=14&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/21/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=14&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/22/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=14&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/23/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=14&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/24/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=14&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/25/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=14&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/26/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=6&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/27/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=13&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/28/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=12&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/29/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=12&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/30/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=16&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=8&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=8&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=11&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=8&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/4/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=9&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/5/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=15&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/6/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=15&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      },
+      {
+        "op": "replace",
+        "path": "/content/reviewIssues/0/evidence/0/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=12&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42"
+      }
+    ],
+    "afterFileSha256": "14206caf8ebb71950641fcdb57f1dd3a4079c740434e31bfa60f25f0dcc2c291",
+    "preservedAnswerOptionFlags": true
+  },
+  {
+    "noticeId": "5732d39c-4228-4c20-b490-cee28bf8e642",
+    "packageId": "gpt-20261201-c-5732d39c",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/content/questions/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=2&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=8&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=9&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=21&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/4/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=5&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/5/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=3&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/6/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=8&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/7/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=9&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/8/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=6&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/9/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=7&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/10/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=9&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/11/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=11&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/12/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=19&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/13/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=19&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/14/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=10&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/15/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=17&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/16/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=13&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/17/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=20&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/18/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=4&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/19/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=30&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=16&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=16&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=16&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=16&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/4/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=16&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/5/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=16&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/6/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=17&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/7/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=17&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/8/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=17&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/9/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=17&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/10/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=17&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/11/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=17&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/12/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=17&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/13/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=17&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/14/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=17&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/15/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=17&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/16/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=19&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/17/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=19&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/18/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=18&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/19/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=18&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/20/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=18&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/21/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=18&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/22/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=19&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/23/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=19&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/24/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=19&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/25/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=19&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/26/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=19&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/27/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=19&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/28/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=19&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/29/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=15&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/30/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=20&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/31/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=20&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/32/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=4&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/33/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=30&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=11&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=11&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=11&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=13&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/4/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=13&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/5/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=14&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/6/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=20&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/7/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=2&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/8/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287#page=20&sha256=55a3d99718d49ffd5fa90c59e127cfc156684a44fe934575b8b642c03c6d3054"
+      }
+    ],
+    "afterFileSha256": "cfeafd743bca314f6b9877b132fa5cf1d1db5107b12d0627598afb01a0b03e45",
+    "preservedAnswerOptionFlags": true
+  },
+  {
+    "noticeId": "7e24ebde-e0a4-4fe8-8ad1-ff267d1cee98",
+    "packageId": "gpt-20261201-c-7e24ebde",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/content/questions/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=2&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=3&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=10&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=3&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/4/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=3&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/5/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=3&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/6/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=3&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/7/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=4&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/8/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=9&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/9/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=6&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/10/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=8&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=8&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=8&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=8&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=8&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/4/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=8&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/5/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=8&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/6/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=8&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/7/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=8&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/8/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=8&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/9/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=8&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/10/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=9&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/11/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=9&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/12/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=9&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/13/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=9&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/14/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=9&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/15/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=9&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/16/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=9&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/17/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=9&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/18/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=9&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/19/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=10&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/20/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=10&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=6&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=6&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=7&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=8&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      },
+      {
+        "op": "replace",
+        "path": "/content/reviewIssues/0/evidence/0/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=8&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25"
+      }
+    ],
+    "afterFileSha256": "764f87d5ee9f42f1ab5be37a09e3cc8c3ea3557373493c5edd1a2a233a79b46b",
+    "preservedAnswerOptionFlags": true
+  },
+  {
+    "noticeId": "987a184e-505d-4a94-9487-b8bd8e0a1c56",
+    "packageId": "gpt-20261201-c-987a184e",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/content/questions/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=6&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=27&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=5&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=8&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/4/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=9&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/5/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=7&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/6/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=7&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/7/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=28&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/8/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=5&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/9/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=9&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/10/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=10&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/11/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=10&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/12/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=19&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/13/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=12&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/14/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=15&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/15/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=12&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=18&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=18&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=18&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=18&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/4/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=18&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/5/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=18&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/6/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=18&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/7/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=23&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/8/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=19&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/9/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=19&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/10/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=19&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/11/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=19&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/12/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=19&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/13/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=19&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/14/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=19&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/15/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=20&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/16/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=20&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/17/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=7&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/18/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=5&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/21/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=19&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/22/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=20&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/23/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=20&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/24/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=20&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/25/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=20&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/26/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=20&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/27/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=20&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/28/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=20&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/29/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=20&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/30/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=20&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/31/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=20&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/32/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=20&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/33/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=20&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/34/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=20&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/35/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=16&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=12&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=12&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=12&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=12&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/4/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=12&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/5/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=12&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/6/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=15&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/7/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=15&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/8/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=22&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/9/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=21&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/10/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=22&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/11/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=23&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/reviewIssues/0/evidence/0/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=2&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/reviewIssues/0/evidence/1/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=9&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      },
+      {
+        "op": "replace",
+        "path": "/content/reviewIssues/0/evidence/2/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=12&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f"
+      }
+    ],
+    "afterFileSha256": "1324938f6831bdd7f991e10f2684a325cd3e699efb7e8b27abc235ffe100ac9a",
+    "preservedAnswerOptionFlags": true
+  },
+  {
+    "noticeId": "9a1ee6e4-2572-4ffe-9527-c063c366652b",
+    "packageId": "gpt-20261201-c-9a1ee6e4",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/content/questions/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=1&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=6&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=7&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=3&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/4/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=4&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/5/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=25&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/6/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=5&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/7/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=6&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/8/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=8&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/9/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=6&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/10/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=9&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/11/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=6&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/12/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=7&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/13/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=11&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/14/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=20&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/15/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=10&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/16/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=10&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/17/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=12&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/18/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=20&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/19/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=22&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/20/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=22&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/21/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=15&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/22/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=13&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/23/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=19&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/24/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=5&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/25/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=33&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/26/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=5&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=19&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=19&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=20&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=20&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/4/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=20&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/5/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=20&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/6/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=20&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/7/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=20&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/8/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=20&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/9/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=20&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/10/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=20&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/11/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=20&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/12/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=5&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/13/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=21&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/14/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=21&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/15/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=21&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/16/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=21&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/17/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=21&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/18/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=21&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/19/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=23&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/20/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=21&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/21/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=21&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/22/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=23&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/23/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=22&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/24/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=22&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/25/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=22&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/26/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=22&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/27/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=22&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/28/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=22&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/29/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=23&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/30/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=23&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/31/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=18&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/32/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=19&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/33/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=19&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/34/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=19&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/35/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=5&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/36/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=33&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=13&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=13&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=13&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=15&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/4/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=13&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/5/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=13&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/6/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=13&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/7/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=23&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/reviewIssues/0/evidence/0/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=20&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/reviewIssues/0/evidence/1/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=31&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/reviewIssues/1/evidence/0/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=3&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/reviewIssues/1/evidence/1/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=9&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a"
+      },
+      {
+        "op": "replace",
+        "path": "/content/reviewIssues/1/questionIds",
+        "before": [
+          "applicant-type"
+        ],
+        "value": []
+      }
+    ],
+    "afterFileSha256": "705e1f9a58dfa7c852a909d16b380ea65729e1a18fc81701d92a5dd3a3250c3d",
+    "preservedAnswerOptionFlags": true
+  },
+  {
+    "noticeId": "b23d1f7e-0203-4da4-9045-37d2b405a955",
+    "packageId": "gpt-20261201-c-b23d1f7e",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/content/questions/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=3&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=8&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=9&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=7&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/4/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=10&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/5/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=7&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/6/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=9&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/7/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=9&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/8/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=15&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/9/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=16&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/10/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=12&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/11/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=13&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=14&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=14&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=15&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=15&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/4/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=15&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/5/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=15&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/6/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=15&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/7/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=15&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/8/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=15&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/9/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=15&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/10/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=15&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/11/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=15&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/12/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=15&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/13/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=15&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/14/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=15&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/15/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=15&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/16/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=15&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/17/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=16&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/18/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=16&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/19/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=16&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/20/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=16&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/21/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=16&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/22/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=17&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/23/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=16&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/24/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=16&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/25/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=17&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/26/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=13&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/27/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=13&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/28/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=13&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=12&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=12&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=12&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=13&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      },
+      {
+        "op": "replace",
+        "path": "/confirmedOpenEndedPeriod/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333#page=12&sha256=5dea207104661798c9a543d120f3c903f499f155e47746b6b24370a6634403e2"
+      }
+    ],
+    "afterFileSha256": "725091756935a99a3a0767f2e86b27905ab7b84d3c6338a12b09d1fcd7de46cd",
+    "preservedAnswerOptionFlags": true
+  },
+  {
+    "noticeId": "cbc84bbe-ade4-4d31-892d-913cf335af3e",
+    "packageId": "gpt-20261201-c-cbc84bbe",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/content/questions/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=5&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=5&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=5&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=8&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/4/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=10&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/5/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=11&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/6/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=11&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/7/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=11&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/8/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=12&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/9/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=6&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=10&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=10&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=3&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=10&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/4/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=11&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/5/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=11&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/6/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=11&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/7/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=11&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/8/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=11&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/9/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=11&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/10/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=11&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/11/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=6&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/12/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=11&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/13/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=11&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/14/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=13&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/15/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=18&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/16/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=12&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/17/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=13&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=8&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=8&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=9&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=8&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/4/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=8&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/5/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=8&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/6/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=8&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/7/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=12&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/reviewIssues/0/evidence/0/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=6&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/reviewIssues/0/evidence/1/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=11&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed"
+      }
+    ],
+    "afterFileSha256": "02c04ba4027d0d508374d194e27f656a25f41c1caa6699752243701aa9480396",
+    "preservedAnswerOptionFlags": true
+  },
+  {
+    "noticeId": "f5349a2c-4d5d-4e4e-9738-a54962ffc7c8",
+    "packageId": "gpt-20261201-c-f5349a2c",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/content/questions/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=2&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=2&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=3&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=10&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/4/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=4&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/5/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=4&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/6/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=5&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/7/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=5&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/8/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=5&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/9/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=5&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/questions/10/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=6&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=5&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=5&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=5&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=5&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/4/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=5&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/5/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=5&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/6/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=5&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/7/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=5&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/8/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=3&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/9/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=6&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/10/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=10&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/11/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=5&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/12/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=5&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/13/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=4&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/14/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=4&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/15/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=4&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/documents/16/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=6&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/0/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=4&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/1/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=4&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/2/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=4&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/3/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=5&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/4/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=6&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/5/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=6&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      },
+      {
+        "op": "replace",
+        "path": "/content/schedules/6/evidence/url",
+        "before": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481",
+        "value": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69497481#page=6&sha256=a9b278eba11818ec7047b48507750afda60918feda5b3869e9c1070d2cf1a6ed"
+      }
+    ],
+    "afterFileSha256": "b730e4d200deb8780b585f13855bd4ab8a5c59ced5f7f8a8edb4b262a9236aa8",
+    "preservedAnswerOptionFlags": true
+  }
+]

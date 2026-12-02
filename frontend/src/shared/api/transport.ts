@@ -5,6 +5,7 @@ import {
 } from './client';
 import { pagesDemo } from './environment';
 const READ_TIMEOUT_MS = 8000;
+const VERIFICATION_TIMEOUT_MS = 15000;
 let accessToken: string | null = null;
 let refreshing: Promise<void> | null = null;
 type RequestAdapter = <T>(
@@ -33,14 +34,12 @@ function expire(token: string | null) {
 async function fetchSafely(
     path: string,
     options: RequestInit,
-    bounded: boolean,
+    timeoutMs?: number,
 ) {
     try {
         return await fetch(path, {
             ...options,
-            ...(bounded
-                ? { signal: AbortSignal.timeout(READ_TIMEOUT_MS) }
-                : {}),
+            ...(timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : {}),
         });
     } catch (error) {
         if (
@@ -66,7 +65,7 @@ async function csrf() {
         {
             credentials: 'include',
         },
-        true,
+        READ_TIMEOUT_MS,
     );
     if (!response.ok) throw new ApiError(response.status);
     const body = (await response.json()) as { token: string };
@@ -97,7 +96,11 @@ export async function call<T>(
             credentials: 'include',
             body: body === undefined ? undefined : JSON.stringify(body),
         },
-        method === 'GET',
+        method === 'GET'
+            ? READ_TIMEOUT_MS
+            : path === '/security/visitor'
+              ? VERIFICATION_TIMEOUT_MS
+              : undefined,
     );
     if (response.status === 401 && retry && !path.startsWith('/auth/')) {
         refreshing ??= call<{ accessToken: string }>(

@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { ApplicationBadge } from './NoticeStatusBadges';
+import { StationAccess } from './StationAccess';
 import { NoticeHousingRows } from './NoticeHousingRows';
 import { applicationInterrupted, lifecycleLabel } from './noticeLifecycle';
 import { NoticeLifecycleNotice } from './NoticeLifecycleNotice';
@@ -45,6 +46,7 @@ export function NoticeDetailOverview({
                 {displayDate(notice.publishedDate)}
             </p>
             <NoticeLifecycleNotice notice={notice} />
+            <StationAccess entries={notice.stationAccess} />
             <PartialGuidanceNotice issues={notice.reviewIssues} />
             <div className={styles.scheduleHeader}>
                 <h3 id="notice-schedule-title">

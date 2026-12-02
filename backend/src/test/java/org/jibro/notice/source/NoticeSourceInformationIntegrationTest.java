@@ -148,6 +148,22 @@ class NoticeSourceInformationIntegrationTest {
     }
 
     @Test
+    void parserPolicyChangesSnapshotIdentityWithoutErasingUnchangedRawSource() {
+        UUID oldId = completed(List.of(goodSource()), "READY");
+        var before = repository.latest(id, repository.publishedRevision(id)).orElseThrow();
+        db.update("UPDATE notice_extraction SET parser_policy='legacy' WHERE id=?", oldId);
+        assertFalse(repository.current(before));
+        assertEquals(State.AVAILABLE, service.get(id).state(), "raw source quotations are distinct from certified preparation items");
+        UUID freshId = UUID.fromString(extraction.enqueue(id, false).id());
+        assertNotEquals(oldId, freshId);
+        db.update("UPDATE notice_extraction SET created_at=clock_timestamp()+interval '1 second' WHERE id=?", freshId);
+        assertEquals(Information.pending(id), service.get(id));
+        extraction.finish(extraction.claim(id), List.of(goodSource()), "READY", "새 판독 완료");
+        assertEquals(State.AVAILABLE, service.get(id).state());
+        assertFalse(notices.notice(id).canStart());
+    }
+
+    @Test
     void publishedGuidanceRevisionCannotReuseAnOlderGuidanceExtraction() {
         completed(List.of(goodSource()), "READY");
         db.update("UPDATE notice SET guide_review='PASS', revision=revision+1 WHERE id=?", id);

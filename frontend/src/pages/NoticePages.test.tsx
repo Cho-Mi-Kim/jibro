@@ -8,6 +8,9 @@ import { api } from '../features/housing/api';
 import type { NoticeListItem, Page } from '../features/housing/types';
 import { NoticeVisits, type Visits } from '../features/housing/NoticeListVisit';
 import * as scrolling from '../shared/ui/animateScroll';
+import { useSession } from '../features/auth/useSession';
+
+vi.mock('../features/auth/useSession', () => ({ useSession: vi.fn() }));
 
 vi.mock('../features/housing/api', () => ({
     api: { notices: vi.fn(), filters: vi.fn() },
@@ -93,6 +96,12 @@ function mount(
 
 beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(useSession).mockReturnValue({
+        user: null,
+        loading: false,
+        error: null,
+        refresh: async () => {},
+    });
     vi.stubGlobal('scrollTo', vi.fn());
     vi.stubGlobal('scrollY', 0);
     vi.stubGlobal(
@@ -116,6 +125,49 @@ afterEach(() => {
     delete document.documentElement.dataset.reduceMotion;
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
+});
+
+it('applies preferred regions and lets the member temporarily see all regions', async () => {
+    vi.mocked(useSession).mockReturnValue({
+        user: {
+            id: 'member',
+            name: '회원',
+            email: '',
+            role: 'USER',
+            preferredRegions: ['대구', '경북'],
+        },
+        loading: false,
+        error: null,
+        refresh: async () => {},
+    });
+    const { client } = mount();
+    await screen.findByRole('button', { name: '페이지 1 공고' });
+    const first = new URLSearchParams(vi.mocked(api.notices).mock.calls[0][0]);
+    expect(first.getAll('region')).toEqual(['대구', '경북']);
+    await userEvent.click(
+        screen.getByRole('button', { name: '전체 공고 보기' }),
+    );
+    await waitFor(() =>
+        expect(vi.mocked(api.notices).mock.calls.length).toBe(2),
+    );
+    expect(
+        new URLSearchParams(vi.mocked(api.notices).mock.calls[1][0]).has(
+            'region',
+        ),
+    ).toBe(false);
+    client.clear();
+});
+
+it('waits for the account before fetching an unrestricted list', () => {
+    vi.mocked(useSession).mockReturnValue({
+        user: null,
+        loading: true,
+        error: null,
+        refresh: async () => {},
+    });
+    const { client } = mount();
+    expect(api.notices).not.toHaveBeenCalled();
+    client.clear();
 });
 
 it('다음 페이지가 준비될 때까지 목록 높이를 유지하고 헤더와 검색 도구 아래로 한 번 이동한다', async () => {

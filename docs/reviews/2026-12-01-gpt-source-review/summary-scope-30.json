@@ -1,0 +1,273 @@
+{
+  "scope": "30 canonical local source-review packages; not a live API read",
+  "total": 30,
+  "extraSectionCount": 1,
+  "unstructuredCount": 8,
+  "structuredWithoutExtraCount": 21,
+  "extraSectionIds": [
+    "9a1ee6e4-2572-4ffe-9527-c063c366652b"
+  ],
+  "unstructuredIds": [
+    "5209f989-b5dc-46fa-9531-ffc4b4ae0451",
+    "4788eb85-ca45-4713-b7a3-25032a4654b0",
+    "5732d39c-4228-4c20-b490-cee28bf8e642",
+    "7e24ebde-e0a4-4fe8-8ad1-ff267d1cee98",
+    "987a184e-505d-4a94-9487-b8bd8e0a1c56",
+    "b23d1f7e-0203-4da4-9045-37d2b405a955",
+    "cbc84bbe-ade4-4d31-892d-913cf335af3e",
+    "f5349a2c-4d5d-4e4e-9738-a54962ffc7c8"
+  ],
+  "notes": [
+    "Exactly one package has the reported additional section headings after support content: Namdong.",
+    "Seven other C packages plus Seoul permanent rental have no explicit target/support line labels. C proposals normalize all eight to two labeled lines.",
+    "Other structured packages have 128–215 characters and no extra section headings; their short incidental procedural wording is not the same multi-section overflow.",
+    "No canonical package was changed."
+  ],
+  "packages": [
+    {
+      "id": "33e9f845-e2c2-4f31-b981-9e9c5f537e05",
+      "packagePath": "group-a\\33e9f845-e2c2-4f31-b981-9e9c5f537e05.json",
+      "summaryLength": 170,
+      "hasTwoSupportLabels": true,
+      "extraSections": [],
+      "classification": "STRUCTURED_NO_EXTRA_SECTIONS"
+    },
+    {
+      "id": "4e1d6d79-21c7-43b4-b119-5826332c02ef",
+      "packagePath": "group-a\\4e1d6d79-21c7-43b4-b119-5826332c02ef.json",
+      "summaryLength": 215,
+      "hasTwoSupportLabels": true,
+      "extraSections": [],
+      "classification": "STRUCTURED_NO_EXTRA_SECTIONS"
+    },
+    {
+      "id": "5209f989-b5dc-46fa-9531-ffc4b4ae0451",
+      "packagePath": "group-a\\5209f989-b5dc-46fa-9531-ffc4b4ae0451.json",
+      "summaryLength": 139,
+      "hasTwoSupportLabels": false,
+      "extraSections": [],
+      "classification": "UNSTRUCTURED_TARGET_SUPPORT"
+    },
+    {
+      "id": "5a02e182-4f20-4d97-addd-2ac02094676f",
+      "packagePath": "group-a\\5a02e182-4f20-4d97-addd-2ac02094676f.json",
+      "summaryLength": 151,
+      "hasTwoSupportLabels": true,
+      "extraSections": [],
+      "classification": "STRUCTURED_NO_EXTRA_SECTIONS"
+    },
+    {
+      "id": "7be845b5-413d-40fa-ba6b-d8c159867607",
+      "packagePath": "group-a\\7be845b5-413d-40fa-ba6b-d8c159867607.json",
+      "summaryLength": 164,
+      "hasTwoSupportLabels": true,
+      "extraSections": [],
+      "classification": "STRUCTURED_NO_EXTRA_SECTIONS"
+    },
+    {
+      "id": "9e8e0d44-6a7b-4818-afb7-1250c70541d5",
+      "packagePath": "group-a\\9e8e0d44-6a7b-4818-afb7-1250c70541d5.json",
+      "summaryLength": 178,
+      "hasTwoSupportLabels": true,
+      "extraSections": [],
+      "classification": "STRUCTURED_NO_EXTRA_SECTIONS"
+    },
+    {
+      "id": "a87abeaf-2f59-47c5-a0a2-d3508377e0cf",
+      "packagePath": "group-a\\a87abeaf-2f59-47c5-a0a2-d3508377e0cf.json",
+      "summaryLength": 172,
+      "hasTwoSupportLabels": true,
+      "extraSections": [],
+      "classification": "STRUCTURED_NO_EXTRA_SECTIONS"
+    },
+    {
+      "id": "ab0e7dbc-f3aa-4cd3-8c91-4b9951859f53",
+      "packagePath": "group-a\\ab0e7dbc-f3aa-4cd3-8c91-4b9951859f53.json",
+      "summaryLength": 173,
+      "hasTwoSupportLabels": true,
+      "extraSections": [],
+      "classification": "STRUCTURED_NO_EXTRA_SECTIONS"
+    },
+    {
+      "id": "cd96af71-515a-424d-96d2-b89d0cce7914",
+      "packagePath": "group-a\\cd96af71-515a-424d-96d2-b89d0cce7914.json",
+      "summaryLength": 170,
+      "hasTwoSupportLabels": true,
+      "extraSections": [],
+      "classification": "STRUCTURED_NO_EXTRA_SECTIONS"
+    },
+    {
+      "id": "dcc70df8-fd62-40f5-b6a0-4081ab40f928",
+      "packagePath": "group-a\\dcc70df8-fd62-40f5-b6a0-4081ab40f928.json",
+      "summaryLength": 183,
+      "hasTwoSupportLabels": true,
+      "extraSections": [],
+      "classification": "STRUCTURED_NO_EXTRA_SECTIONS"
+    },
+    {
+      "id": "f2154093-2988-41a1-ac01-9b0fdec9be3c",
+      "packagePath": "group-a\\f2154093-2988-41a1-ac01-9b0fdec9be3c.json",
+      "summaryLength": 189,
+      "hasTwoSupportLabels": true,
+      "extraSections": [],
+      "classification": "STRUCTURED_NO_EXTRA_SECTIONS"
+    },
+    {
+      "id": "fa6398ed-6af7-40b9-895f-6d24f326768c",
+      "packagePath": "group-a\\fa6398ed-6af7-40b9-895f-6d24f326768c.json",
+      "summaryLength": 163,
+      "hasTwoSupportLabels": true,
+      "extraSections": [],
+      "classification": "STRUCTURED_NO_EXTRA_SECTIONS"
+    },
+    {
+      "id": "475fe14b-f0df-4f73-aeec-93b1bca1cc97",
+      "packagePath": "group-b\\475fe14b-f0df-4f73-aeec-93b1bca1cc97\\package.json",
+      "summaryLength": 141,
+      "hasTwoSupportLabels": true,
+      "extraSections": [],
+      "classification": "STRUCTURED_NO_EXTRA_SECTIONS"
+    },
+    {
+      "id": "52d32edb-ecae-4129-9d49-80d99061039e",
+      "packagePath": "group-b\\52d32edb-ecae-4129-9d49-80d99061039e\\package.json",
+      "summaryLength": 165,
+      "hasTwoSupportLabels": true,
+      "extraSections": [],
+      "classification": "STRUCTURED_NO_EXTRA_SECTIONS"
+    },
+    {
+      "id": "63c4b388-f1f2-4551-ba9f-01567a8b177a",
+      "packagePath": "group-b\\63c4b388-f1f2-4551-ba9f-01567a8b177a\\package.json",
+      "summaryLength": 161,
+      "hasTwoSupportLabels": true,
+      "extraSections": [],
+      "classification": "STRUCTURED_NO_EXTRA_SECTIONS"
+    },
+    {
+      "id": "705886fd-7584-40a4-93e0-52ae39d520fe",
+      "packagePath": "group-b\\705886fd-7584-40a4-93e0-52ae39d520fe\\package.json",
+      "summaryLength": 151,
+      "hasTwoSupportLabels": true,
+      "extraSections": [],
+      "classification": "STRUCTURED_NO_EXTRA_SECTIONS"
+    },
+    {
+      "id": "89a79bf0-4396-4926-9131-7411fab8a204",
+      "packagePath": "group-b\\89a79bf0-4396-4926-9131-7411fab8a204\\package.json",
+      "summaryLength": 169,
+      "hasTwoSupportLabels": true,
+      "extraSections": [],
+      "classification": "STRUCTURED_NO_EXTRA_SECTIONS"
+    },
+    {
+      "id": "8d2a925c-f8f4-4267-8cdc-ee217264b625",
+      "packagePath": "group-b\\8d2a925c-f8f4-4267-8cdc-ee217264b625\\package.json",
+      "summaryLength": 141,
+      "hasTwoSupportLabels": true,
+      "extraSections": [],
+      "classification": "STRUCTURED_NO_EXTRA_SECTIONS"
+    },
+    {
+      "id": "c105ba4d-d480-430d-965b-2b9d77d05068",
+      "packagePath": "group-b\\c105ba4d-d480-430d-965b-2b9d77d05068\\package.json",
+      "summaryLength": 128,
+      "hasTwoSupportLabels": true,
+      "extraSections": [],
+      "classification": "STRUCTURED_NO_EXTRA_SECTIONS"
+    },
+    {
+      "id": "c9cd175b-09af-4665-aa2f-a1402cf926e3",
+      "packagePath": "group-b\\c9cd175b-09af-4665-aa2f-a1402cf926e3\\package.json",
+      "summaryLength": 166,
+      "hasTwoSupportLabels": true,
+      "extraSections": [],
+      "classification": "STRUCTURED_NO_EXTRA_SECTIONS"
+    },
+    {
+      "id": "f80876f9-1042-45b8-97e9-25da95021311",
+      "packagePath": "group-b\\f80876f9-1042-45b8-97e9-25da95021311\\package.json",
+      "summaryLength": 194,
+      "hasTwoSupportLabels": true,
+      "extraSections": [],
+      "classification": "STRUCTURED_NO_EXTRA_SECTIONS"
+    },
+    {
+      "id": "4788eb85-ca45-4713-b7a3-25032a4654b0",
+      "packagePath": "group-c\\4788eb85-ca45-4713-b7a3-25032a4654b0.package.json",
+      "summaryLength": 147,
+      "hasTwoSupportLabels": false,
+      "extraSections": [],
+      "classification": "UNSTRUCTURED_TARGET_SUPPORT"
+    },
+    {
+      "id": "5732d39c-4228-4c20-b490-cee28bf8e642",
+      "packagePath": "group-c\\5732d39c-4228-4c20-b490-cee28bf8e642.package.json",
+      "summaryLength": 162,
+      "hasTwoSupportLabels": false,
+      "extraSections": [],
+      "classification": "UNSTRUCTURED_TARGET_SUPPORT"
+    },
+    {
+      "id": "7e24ebde-e0a4-4fe8-8ad1-ff267d1cee98",
+      "packagePath": "group-c\\7e24ebde-e0a4-4fe8-8ad1-ff267d1cee98.package.json",
+      "summaryLength": 156,
+      "hasTwoSupportLabels": false,
+      "extraSections": [],
+      "classification": "UNSTRUCTURED_TARGET_SUPPORT"
+    },
+    {
+      "id": "987a184e-505d-4a94-9487-b8bd8e0a1c56",
+      "packagePath": "group-c\\987a184e-505d-4a94-9487-b8bd8e0a1c56.package.json",
+      "summaryLength": 137,
+      "hasTwoSupportLabels": false,
+      "extraSections": [],
+      "classification": "UNSTRUCTURED_TARGET_SUPPORT"
+    },
+    {
+      "id": "9a1ee6e4-2572-4ffe-9527-c063c366652b",
+      "packagePath": "group-c\\9a1ee6e4-2572-4ffe-9527-c063c366652b.package.json",
+      "summaryLength": 642,
+      "hasTwoSupportLabels": true,
+      "extraSections": [
+        "신청 자격",
+        "선정 순위",
+        "신청 방법",
+        "확인할 부분"
+      ],
+      "classification": "EXTRA_SECTIONS_INSIDE_SUPPORT_CONTENT"
+    },
+    {
+      "id": "b23d1f7e-0203-4da4-9045-37d2b405a955",
+      "packagePath": "group-c\\b23d1f7e-0203-4da4-9045-37d2b405a955.package.json",
+      "summaryLength": 175,
+      "hasTwoSupportLabels": false,
+      "extraSections": [],
+      "classification": "UNSTRUCTURED_TARGET_SUPPORT"
+    },
+    {
+      "id": "cbc84bbe-ade4-4d31-892d-913cf335af3e",
+      "packagePath": "group-c\\cbc84bbe-ade4-4d31-892d-913cf335af3e.package.json",
+      "summaryLength": 132,
+      "hasTwoSupportLabels": false,
+      "extraSections": [],
+      "classification": "UNSTRUCTURED_TARGET_SUPPORT"
+    },
+    {
+      "id": "f5349a2c-4d5d-4e4e-9738-a54962ffc7c8",
+      "packagePath": "group-c\\f5349a2c-4d5d-4e4e-9738-a54962ffc7c8.package.json",
+      "summaryLength": 146,
+      "hasTwoSupportLabels": false,
+      "extraSections": [],
+      "classification": "UNSTRUCTURED_TARGET_SUPPORT"
+    },
+    {
+      "id": "9e8781d0-4df9-4c7a-ac32-9a56df0d6382",
+      "packagePath": "group-root\\9e8781d0-4df9-4c7a-ac32-9a56df0d6382.json",
+      "summaryLength": 179,
+      "hasTwoSupportLabels": true,
+      "extraSections": [],
+      "classification": "STRUCTURED_NO_EXTRA_SECTIONS"
+    }
+  ]
+}

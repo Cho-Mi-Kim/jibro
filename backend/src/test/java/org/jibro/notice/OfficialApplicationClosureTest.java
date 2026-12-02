@@ -12,7 +12,7 @@ import tools.jackson.databind.ObjectMapper;
 class OfficialApplicationClosureTest {
     private final ObjectMapper json = new ObjectMapper();
     private final NoticeService notices = new NoticeService(mock(NoticeRepository.class), mock(NoticeQueryRepository.class),
-            json, mock(NoticeAuditRepository.class));
+            json, mock(NoticeAuditRepository.class), mock(org.jibro.notice.station.StationAccessRepository.class));
     private final Evidence source = new Evidence("공식 상세 · 공고상태 접수마감", "https://apply.lh.or.kr/detail", "2026-11-08");
     private final String reason = "공식 상세에서 접수마감 상태를 확인했습니다. 실제 종료일은 알 수 없습니다.";
 

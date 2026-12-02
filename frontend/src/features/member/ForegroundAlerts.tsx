@@ -81,7 +81,7 @@ export function ForegroundAlerts({ inbox }: { inbox?: Inbox }) {
                 ].slice(-200),
             );
             const options = {
-                body: '공고의 변경 사항과 기한을 알림함에서 확인하세요.',
+                body: '새 공고와 변경 사항, 다가오는 일정을 알림함에서 확인하세요.',
                 tag: 'jibro-foreground',
             };
             if ('serviceWorker' in navigator) {

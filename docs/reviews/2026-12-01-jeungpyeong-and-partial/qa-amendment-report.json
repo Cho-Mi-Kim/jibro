@@ -1,0 +1,570 @@
+{
+  "noticeId": "cd7a9252-620c-468f-9874-7dcbd8b6bbbb",
+  "initialPackageSha256": "8fb1e9aa8a7593e3dfe26e948682ebed12000d0aa00d4ba97a0465a6848421d7",
+  "amendmentSha256": "55a0be272f7a454668800f2ae1991c245d4b6adbaaafd8ac1e52359f269946be",
+  "diff": [
+    {
+      "path": "/content/documents/12/conditionQuestionId",
+      "before": "family",
+      "after": "foreign-registration"
+    },
+    {
+      "path": "/content/documents/12/conditionAnswerValues/0",
+      "before": "FOREIGN",
+      "after": "YES"
+    },
+    {
+      "path": "/content/documents/12/conditionAnswerValues/1",
+      "after": "NO"
+    }
+  ],
+  "onlyForeignProofRuleChanged": true,
+  "previousRule": {
+    "questionId": "family",
+    "values": [
+      "FOREIGN"
+    ]
+  },
+  "newRule": {
+    "questionId": "foreign-registration",
+    "values": [
+      "YES",
+      "NO"
+    ]
+  },
+  "questionExists": true,
+  "valuesExist": true,
+  "checks": [
+    {
+      "label": "등록 요건을 충족하는 외국인 배우자",
+      "family": [
+        "FOREIGN"
+      ],
+      "registration": "YES",
+      "expected": true,
+      "previous": {
+        "visibility": true,
+        "necessity": "CONDITIONAL",
+        "inputIds": [
+          "application-type",
+          "housing-type",
+          "family",
+          "car-child-count",
+          "residence",
+          "channel",
+          "general-size",
+          "nationality",
+          "marriage",
+          "foreign-registration",
+          "house",
+          "car-none",
+          "children-proof",
+          "local-years",
+          "general-points",
+          "newborn-priority",
+          "general-welfare",
+          "past-contract",
+          "sublet",
+          "duplicate",
+          "online-documents",
+          "extra-proof",
+          "renewal"
+        ]
+      },
+      "current": {
+        "visibility": true,
+        "necessity": "CONDITIONAL",
+        "inputIds": [
+          "application-type",
+          "housing-type",
+          "family",
+          "car-child-count",
+          "residence",
+          "channel",
+          "general-size",
+          "nationality",
+          "marriage",
+          "foreign-registration",
+          "house",
+          "car-none",
+          "children-proof",
+          "local-years",
+          "general-points",
+          "newborn-priority",
+          "general-welfare",
+          "past-contract",
+          "sublet",
+          "duplicate",
+          "online-documents",
+          "extra-proof",
+          "renewal"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "label": "등록 요건을 충족하지 못하는 외국인 배우자",
+      "family": [
+        "FOREIGN"
+      ],
+      "registration": "NO",
+      "expected": true,
+      "previous": {
+        "visibility": true,
+        "necessity": "CONDITIONAL",
+        "inputIds": [
+          "application-type",
+          "housing-type",
+          "family",
+          "car-child-count",
+          "residence",
+          "channel",
+          "general-size",
+          "nationality",
+          "marriage",
+          "foreign-registration",
+          "house",
+          "car-none",
+          "children-proof",
+          "local-years",
+          "general-points",
+          "newborn-priority",
+          "general-welfare",
+          "past-contract",
+          "sublet",
+          "duplicate",
+          "online-documents",
+          "extra-proof",
+          "renewal"
+        ]
+      },
+      "current": {
+        "visibility": true,
+        "necessity": "CONDITIONAL",
+        "inputIds": [
+          "application-type",
+          "housing-type",
+          "family",
+          "car-child-count",
+          "residence",
+          "channel",
+          "general-size",
+          "nationality",
+          "marriage",
+          "foreign-registration",
+          "house",
+          "car-none",
+          "children-proof",
+          "local-years",
+          "general-points",
+          "newborn-priority",
+          "general-welfare",
+          "past-contract",
+          "sublet",
+          "duplicate",
+          "online-documents",
+          "extra-proof",
+          "renewal"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "label": "외국인 배우자 없이 다른 외국인 가족만 있음",
+      "family": [
+        "FOREIGN"
+      ],
+      "registration": "FAMILY_ONLY",
+      "expected": false,
+      "previous": {
+        "visibility": true,
+        "necessity": "CONDITIONAL",
+        "inputIds": [
+          "application-type",
+          "housing-type",
+          "family",
+          "car-child-count",
+          "residence",
+          "channel",
+          "general-size",
+          "nationality",
+          "marriage",
+          "foreign-registration",
+          "house",
+          "car-none",
+          "children-proof",
+          "local-years",
+          "general-points",
+          "newborn-priority",
+          "general-welfare",
+          "past-contract",
+          "sublet",
+          "duplicate",
+          "online-documents",
+          "extra-proof",
+          "renewal"
+        ]
+      },
+      "current": {
+        "visibility": false,
+        "necessity": "NOT_APPLICABLE",
+        "inputIds": [
+          "application-type",
+          "housing-type",
+          "family",
+          "car-child-count",
+          "residence",
+          "channel",
+          "general-size",
+          "nationality",
+          "marriage",
+          "foreign-registration",
+          "house",
+          "car-none",
+          "children-proof",
+          "local-years",
+          "general-points",
+          "newborn-priority",
+          "general-welfare",
+          "past-contract",
+          "sublet",
+          "duplicate",
+          "online-documents",
+          "extra-proof",
+          "renewal"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "label": "외국인 배우자 여부 또는 등록 상태 미확인",
+      "family": [
+        "FOREIGN"
+      ],
+      "registration": "UNKNOWN",
+      "expected": true,
+      "previous": {
+        "visibility": true,
+        "necessity": "CONDITIONAL",
+        "inputIds": [
+          "application-type",
+          "housing-type",
+          "family",
+          "car-child-count",
+          "residence",
+          "channel",
+          "general-size",
+          "nationality",
+          "marriage",
+          "foreign-registration",
+          "house",
+          "car-none",
+          "children-proof",
+          "local-years",
+          "general-points",
+          "newborn-priority",
+          "general-welfare",
+          "past-contract",
+          "sublet",
+          "duplicate",
+          "online-documents",
+          "extra-proof",
+          "renewal"
+        ]
+      },
+      "current": {
+        "visibility": true,
+        "necessity": "UNKNOWN",
+        "inputIds": [
+          "application-type",
+          "housing-type",
+          "family",
+          "car-child-count",
+          "residence",
+          "channel",
+          "general-size",
+          "nationality",
+          "marriage",
+          "foreign-registration",
+          "house",
+          "car-none",
+          "children-proof",
+          "local-years",
+          "general-points",
+          "newborn-priority",
+          "general-welfare",
+          "past-contract",
+          "sublet",
+          "duplicate",
+          "online-documents",
+          "extra-proof",
+          "renewal"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "label": "외국인 가족 답변 후 후속 질문 미답변",
+      "family": [
+        "FOREIGN"
+      ],
+      "expected": true,
+      "previous": {
+        "visibility": true,
+        "necessity": "CONDITIONAL",
+        "inputIds": [
+          "application-type",
+          "housing-type",
+          "family",
+          "car-child-count",
+          "residence",
+          "channel",
+          "general-size",
+          "nationality",
+          "marriage",
+          "foreign-registration",
+          "house",
+          "car-none",
+          "children-proof",
+          "local-years",
+          "general-points",
+          "newborn-priority",
+          "general-welfare",
+          "past-contract",
+          "sublet",
+          "duplicate",
+          "online-documents",
+          "extra-proof",
+          "renewal"
+        ]
+      },
+      "current": {
+        "visibility": true,
+        "necessity": "UNKNOWN",
+        "inputIds": [
+          "application-type",
+          "housing-type",
+          "family",
+          "car-child-count",
+          "residence",
+          "channel",
+          "general-size",
+          "nationality",
+          "marriage",
+          "foreign-registration",
+          "house",
+          "car-none",
+          "children-proof",
+          "local-years",
+          "general-points",
+          "newborn-priority",
+          "general-welfare",
+          "past-contract",
+          "sublet",
+          "duplicate",
+          "online-documents",
+          "extra-proof",
+          "renewal"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "label": "외국인 가족 없음",
+      "family": [
+        "NONE"
+      ],
+      "registration": "FAMILY_ONLY",
+      "expected": false,
+      "previous": {
+        "visibility": false,
+        "necessity": "NOT_APPLICABLE",
+        "inputIds": [
+          "application-type",
+          "housing-type",
+          "family",
+          "car-child-count",
+          "residence",
+          "channel",
+          "general-size",
+          "nationality",
+          "marriage",
+          "house",
+          "car-none",
+          "children-proof",
+          "local-years",
+          "general-points",
+          "newborn-priority",
+          "general-welfare",
+          "past-contract",
+          "sublet",
+          "duplicate",
+          "online-documents",
+          "extra-proof",
+          "renewal"
+        ]
+      },
+      "current": {
+        "visibility": false,
+        "necessity": "NOT_APPLICABLE",
+        "inputIds": [
+          "application-type",
+          "housing-type",
+          "family",
+          "car-child-count",
+          "residence",
+          "channel",
+          "general-size",
+          "nationality",
+          "marriage",
+          "house",
+          "car-none",
+          "children-proof",
+          "local-years",
+          "general-points",
+          "newborn-priority",
+          "general-welfare",
+          "past-contract",
+          "sublet",
+          "duplicate",
+          "online-documents",
+          "extra-proof",
+          "renewal"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "label": "세대분리 배우자이며 외국인은 아님",
+      "family": [
+        "SEPARATE"
+      ],
+      "registration": "FAMILY_ONLY",
+      "expected": false,
+      "previous": {
+        "visibility": false,
+        "necessity": "NOT_APPLICABLE",
+        "inputIds": [
+          "application-type",
+          "housing-type",
+          "family",
+          "car-child-count",
+          "residence",
+          "channel",
+          "general-size",
+          "nationality",
+          "marriage",
+          "house",
+          "car-none",
+          "children-proof",
+          "local-years",
+          "general-points",
+          "newborn-priority",
+          "general-welfare",
+          "past-contract",
+          "sublet",
+          "duplicate",
+          "online-documents",
+          "extra-proof",
+          "renewal"
+        ]
+      },
+      "current": {
+        "visibility": false,
+        "necessity": "NOT_APPLICABLE",
+        "inputIds": [
+          "application-type",
+          "housing-type",
+          "family",
+          "car-child-count",
+          "residence",
+          "channel",
+          "general-size",
+          "nationality",
+          "marriage",
+          "house",
+          "car-none",
+          "children-proof",
+          "local-years",
+          "general-points",
+          "newborn-priority",
+          "general-welfare",
+          "past-contract",
+          "sublet",
+          "duplicate",
+          "online-documents",
+          "extra-proof",
+          "renewal"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "label": "외국인 가족 여부 자체가 미확인",
+      "family": [
+        "UNKNOWN"
+      ],
+      "expected": true,
+      "previous": {
+        "visibility": true,
+        "necessity": "UNKNOWN",
+        "inputIds": [
+          "application-type",
+          "housing-type",
+          "family",
+          "car-child-count",
+          "residence",
+          "channel",
+          "general-size",
+          "nationality",
+          "marriage",
+          "foreign-registration",
+          "house",
+          "car-none",
+          "children-proof",
+          "local-years",
+          "general-points",
+          "newborn-priority",
+          "general-welfare",
+          "past-contract",
+          "sublet",
+          "duplicate",
+          "online-documents",
+          "extra-proof",
+          "renewal"
+        ]
+      },
+      "current": {
+        "visibility": true,
+        "necessity": "UNKNOWN",
+        "inputIds": [
+          "application-type",
+          "housing-type",
+          "family",
+          "car-child-count",
+          "residence",
+          "channel",
+          "general-size",
+          "nationality",
+          "marriage",
+          "foreign-registration",
+          "house",
+          "car-none",
+          "children-proof",
+          "local-years",
+          "general-points",
+          "newborn-priority",
+          "general-welfare",
+          "past-contract",
+          "sublet",
+          "duplicate",
+          "online-documents",
+          "extra-proof",
+          "renewal"
+        ]
+      },
+      "pass": true
+    }
+  ],
+  "failures": []
+}

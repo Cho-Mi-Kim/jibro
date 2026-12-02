@@ -75,4 +75,43 @@ class ApplicationPeriodTest {
                 ApplicationPeriod.instant(event("접수 마감 (오전 12시)", day.toString())));
         assertNull(ApplicationPeriod.instant(event("접수 마감 (오후 18시)", day.toString())));
     }
+
+    @Test
+    void confirmedOpenEndedIntakeStartsAtTheReviewedTimeWithoutInventingADeadline() {
+        var opens = Instant.parse("2026-12-31T01:00:00Z");
+        var window = new ApplicationPeriod.Window(opens, null);
+        assertEquals("UPCOMING", ApplicationPeriod.status(day, null, window, opens.minusMillis(1), true));
+        assertEquals(opens, ApplicationPeriod.nextChange(day, null, window, opens.minusMillis(1), true));
+        assertEquals("OPEN", ApplicationPeriod.status(day, null, window, opens, true));
+        assertEquals("OPEN", ApplicationPeriod.status(day, null, window, opens.plusSeconds(86400 * 90), true));
+        assertNull(ApplicationPeriod.nextChange(day, null, window, opens, true));
+        assertEquals("UNKNOWN", ApplicationPeriod.status(day, null, window, opens));
+        assertNull(ApplicationPeriod.nextChange(day, null, window, opens));
+    }
+
+    @Test
+    void openEndedDateOnlyStartUsesSeoulMidnightAndStillRequiresAKnownStart() {
+        var window = new ApplicationPeriod.Window(null, null);
+        var opens = day.atStartOfDay(ApplicationPeriod.SEOUL).toInstant();
+        assertEquals("UPCOMING", ApplicationPeriod.status(day, null, window, opens.minusMillis(1), true));
+        assertEquals(opens, ApplicationPeriod.nextChange(day, null, window, opens.minusMillis(1), true));
+        assertEquals("OPEN", ApplicationPeriod.status(day, null, window, opens, true));
+        assertEquals("UNKNOWN", ApplicationPeriod.status(null, null, window, opens, true));
+        assertEquals("UNKNOWN", ApplicationPeriod.status(null, day, window, opens, true));
+        assertNull(ApplicationPeriod.nextChange(null, null, window, opens, true));
+    }
+
+    @Test
+    void confirmedClosingDateOrInstantTakesPriorityOverOpenEndedMarker() {
+        var closes = Instant.parse("2026-12-31T09:00:00Z");
+        var timed = new ApplicationPeriod.Window(null, closes);
+        assertEquals("OPEN", ApplicationPeriod.status(day.minusDays(1), day, timed, closes.minusMillis(1), true));
+        assertEquals("CLOSED", ApplicationPeriod.status(day.minusDays(1), day, timed, closes, true));
+        assertEquals(closes, ApplicationPeriod.nextChange(day.minusDays(1), day, timed, closes.minusMillis(1), true));
+        assertNull(ApplicationPeriod.nextChange(day.minusDays(1), day, timed, closes, true));
+        assertEquals("CLOSED", ApplicationPeriod.status(day.minusDays(1), null, timed, closes, true));
+        var dateOnly = new ApplicationPeriod.Window(null, null);
+        var nextDay = day.plusDays(1).atStartOfDay(ApplicationPeriod.SEOUL).toInstant();
+        assertEquals("CLOSED", ApplicationPeriod.status(day.minusDays(1), day, dateOnly, nextDay, true));
+    }
 }

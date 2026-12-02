@@ -132,6 +132,22 @@ hook이 추가할 수 있는 파일은 새 자동 수집 기록과 이 문서의
 | 확인 필요 | [문의·개인정보 페이지 로고와 공통 하단 정리](entries/2026-11-24-public-page-branding.md) | 확인 필요 |
 | 확인 필요 | [사이트 기본 운영 항목 점검](entries/2026-11-24-site-basics-audit.md) | 확인 필요 |
 | 확인 필요 | [첫 접속 Cloudflare 사람 확인](entries/2026-11-24-visitor-verification.md) | 확인 필요 |
+| 확인 필요 | [모집 완료 시 마감 공고의 접수 상태](entries/2026-12-02-open-ended-intake-status.md) | 확인 필요 |
+| 2026-12-02 | [새 공고 확인 필요 사유의 쉬운 요약 자동 적용](entries/2026-12-02-automatic-review-reason-summary.md) | 근거 정리·담당자 검토 전 |
+| 2026-12-02 | [핵심 요약의 평면도·주택형별 임대조건](entries/2026-12-02-housing-supply-summary.md) | 완료 |
+| 2026-12-02 | [증평 송산5 최신 정정본 검토와 확인 필요 사유 목록](entries/2026-12-02-jeungpyeong-review-partial-inventory.md) | 근거 정리·담당자 검토 전 |
+| 2026-12-02 | [공고 상세 진입 시 확인 필요 사유 팝업](entries/2026-12-02-notice-review-issues-dialog.md) | 근거 정리·담당자 검토 전 |
+| 2026-12-02 | [포항블루밸리 보증금·월 임대료 누락 보완](entries/2026-12-02-pohang-housing-rent.md) | 완료 |
+| 2026-12-02 | [2026-12-02 수정사항 검토 PR](entries/2026-12-02-review-pull-request.md) | 완료 |
+| 2026-12-01 | [보류 공고 30건의 GPT 일회성 원문 검토](entries/2026-12-01-gpt-source-review.md) | 근거 정리·담당자 검토 전 |
+| 2026-12-01 | [가입 후 관심 지역과 새 공고 알림 함께 설정](entries/2026-12-01-region-alert-onboarding.md) | 근거 정리·담당자 검토 전 |
+| 2026-12-01 | [관심 지역 새 공고 알림과 운영 반영](entries/2026-12-01-regional-notice-alerts.md) | 근거 정리·담당자 검토 전 |
+| 2026-12-01 | [자동 검수의 오래된 발췌 재사용과 일정표 오인 보완](entries/2026-12-01-review-parser-refresh.md) | 근거 정리·담당자 검토 전 |
+| 2026-12-01 | [실제 도보 1km 미만 역세권 표시와 TMAP 연결](entries/2026-12-01-walking-station-access.md) | 근거 정리·담당자 검토 전 |
+| 2026-11-30 | [관심 지역과 로그인 옵션 운영 배포](entries/2026-11-30-account-login-production-deploy.md) | 근거 정리·담당자 검토 전 |
+| 2026-11-30 | [가입 후 관심 지역 설정과 로그인 옵션](entries/2026-11-30-account-regions-login-options.md) | 근거 정리·담당자 검토 전 |
+| 2026-11-30 | [로그인 시도 제한의 남은 대기 시간 표시](entries/2026-11-30-login-limit-wait-message.md) | 근거 정리·담당자 검토 전 |
+| 2026-11-27 | [사람 인증 실패 후 재시도 복구](entries/2026-11-27-visitor-verification-recovery.md) | 근거 정리·담당자 검토 전 |
 | 2026-11-24 | [새 검사 서버에서 요청 한도가 한 건 빨리 소진되는 문제 수정](entries/2026-11-24-edge-rate-limit-initialization.md) | 근거 정리·담당자 검토 전 |
 | 2026-11-24 | [최종 검토본과 운영 사이트 일치 확인](entries/2026-11-24-final-production-verification.md) | 근거 정리·담당자 검토 전 |
 | 2026-11-24 | [Iron Laws 실제 실행과 상위 지적 대조](entries/2026-11-24-iron-laws-audit.md) | 검토 완료 |

@@ -1,0 +1,30 @@
+{
+  "whole": {
+    "label": "공임50년예비입주자모집공고문(26.11.25.).hwpx",
+    "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69522940",
+    "sha256": "ae43fd2eb990f3c7307de3c66e8b80d34c834af43e7a420aaf0acb5de220594d",
+    "status": "EXTRACTED",
+    "message": "current parser",
+    "excerpts": [],
+    "context": [
+      {
+        "location": "HWPX Contents/section0.xml (쪽 번호 확인 필요)",
+        "text": "⟦HWPX:TABLE id=8 rows=2 cols=5⟧\n⟦HWPX:CELL table=8 row=1 col=1 rowspan=1 colspan=1⟧\n단지명\n⟦HWPX:/CELL⟧\n⟦HWPX:CELL table=8 row=1 col=2 rowspan=1 colspan=2⟧\n단 지 위 치 \n⟦HWPX:/CELL⟧\n⟦HWPX:CELL table=8 row=1 col=4 rowspan=1 colspan=1⟧\n건설호수\n⟦HWPX:/CELL⟧\n⟦HWPX:CELL table=8 row=1 col=5 rowspan=1 colspan=1⟧\n최초입주\n⟦HWPX:/CELL⟧\n⟦HWPX:CELL table=8 row=2 col=1 rowspan=1 colspan=1⟧\n익산어양4단지\n⟦HWPX:/CELL⟧\n⟦HWPX:CELL table=8 row=2 col=2 rowspan=1 colspan=1 left=DRAWN right=NONE⟧\n전북특별자치도 익산시 부송1로 17\n⟦HWPX:/CELL⟧\n⟦HWPX:CELL table=8 row=2 col=3 rowspan=1 colspan=1 left=NONE right=DRAWN⟧\n\n⟦HWPX:/CELL⟧\n⟦HWPX:CELL table=8 row=2 col=4 rowspan=1 colspan=1⟧\n5개동 427호\n⟦HWPX:/CELL⟧\n⟦HWPX:CELL table=8 row=2 col=5 rowspan=1 colspan=1⟧\n'98.08\n⟦HWPX:/CELL⟧\n⟦HWPX:/TABLE⟧"
+      }
+    ]
+  },
+  "fragments": {
+    "label": "공임50년예비입주자모집공고문(26.11.25.).pdf",
+    "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69522946",
+    "sha256": "2b93c3bed2402a066a8b1792beaede27a612274d7f9e589b7a2c5dfad88bc05c",
+    "status": "EXTRACTED",
+    "message": "current parser",
+    "excerpts": [],
+    "context": [
+      {
+        "location": "공고문 2쪽",
+        "text": "⟦PDF:TABLE id=2 rows=2 cols=4⟧\n⟦PDF:CELL table=2 row=1 col=1 rowspan=1 colspan=1⟧\n⟦PDF:LINE y0=371.83 y1=371.83⟧\n단지명\r\n⟦PDF:/CELL⟧\n⟦PDF:CELL table=2 row=1 col=2 rowspan=1 colspan=1⟧\n⟦PDF:LINE y0=371.83 y1=371.83⟧\n단 지 위 치 \r\n⟦PDF:/CELL⟧\n⟦PDF:CELL table=2 row=1 col=3 rowspan=1 colspan=1⟧\n⟦PDF:LINE y0=371.83 y1=371.83⟧\n건설호수\r\n⟦PDF:/CELL⟧\n⟦PDF:CELL table=2 row=1 col=4 rowspan=1 colspan=1⟧\n⟦PDF:LINE y0=371.83 y1=371.83⟧\n최초입주\r\n⟦PDF:/CELL⟧\n⟦PDF:CELL table=2 row=2 col=1 rowspan=1 colspan=1⟧\n⟦PDF:LINE y0=401.68 y1=401.68⟧\n익산어양4단지\r\n⟦PDF:/CELL⟧\n⟦PDF:CELL table=2 row=2 col=2 rowspan=1 colspan=1⟧\n⟦PDF:LINE y0=401.68 y1=401.68⟧\n전북특별자치도 익산시 부송1로 17\r\n⟦PDF:/CELL⟧\n⟦PDF:CELL table=2 row=2 col=3 rowspan=1 colspan=1⟧\n⟦PDF:LINE y0=401.68 y1=401.68⟧\n5개동 427호\r\n⟦PDF:/CELL⟧\n⟦PDF:CELL table=2 row=2 col=4 rowspan=1 colspan=1⟧\n⟦PDF:LINE y0=401.68 y1=401.68⟧\n'98.08\r\n⟦PDF:/CELL⟧\n⟦PDF:/TABLE⟧"
+      }
+    ]
+  }
+}

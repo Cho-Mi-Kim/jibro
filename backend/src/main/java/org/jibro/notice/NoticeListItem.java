@@ -12,5 +12,6 @@ import org.jibro.notice.HousingModels.NoticeLifecycle;
 public record NoticeListItem(String id, String title, String agency, String region, String type,
                              String status, LocalDate startDate, LocalDate endDate, LocalDate publishedDate,
                              String guideState, boolean partialGuidance, Instant collectedAt,
-                             NoticeLifecycle lifecycle, ApplicationTiming applicationTiming) {
+                             NoticeLifecycle lifecycle, ApplicationTiming applicationTiming,
+                             java.util.List<org.jibro.notice.station.StationAccess> stationAccess) {
 }

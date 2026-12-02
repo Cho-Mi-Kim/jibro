@@ -2,12 +2,17 @@ import type {
     FollowUpRecord,
     NoticeLifecycle,
     NoticeListItem,
+    User,
 } from '../housing/types';
 import { call } from '../../shared/api/transport';
 export interface Settings {
     enabled: boolean;
     leadDays: number;
     includeSaved: boolean;
+}
+export interface RegionPreferences {
+    regions: string[];
+    enableNewNoticeAlerts?: boolean;
 }
 export interface AlertItem {
     key: string;
@@ -36,7 +41,6 @@ export interface Experience {
 export interface Profile {
     name: string;
     email: string;
-    region: string;
     verified: boolean;
     passwordLogin: boolean;
     mailMode: string;
@@ -78,8 +82,9 @@ export const memberApi = {
     editions: (id: string) =>
         call<Edition[]>('/notices/' + encodeURIComponent(id) + '/versions'),
     profile: () => call<Profile>(member + '/profile'),
-    edit: (name: string, region: string) =>
-        call<Profile>(member + '/profile', 'PUT', { name, region }),
+    edit: (name: string) => call<Profile>(member + '/profile', 'PUT', { name }),
+    regions: (preferences: RegionPreferences) =>
+        call<User>(member + '/regions', 'PUT', preferences),
     password: (current: string, password: string) =>
         call<void>(member + '/password', 'PUT', { current, password }),
     mailMode: () => call<{ mode: string }>('/auth/mail-mode'),

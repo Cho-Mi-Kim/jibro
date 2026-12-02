@@ -9,7 +9,7 @@ import java.util.concurrent.*;
 /**
  * Enforces the response bound while receiving, before allocating an unrestricted response body.
  */
-final class LimitedJsonSubscriber implements HttpResponse.BodySubscriber<byte[]> {
+public final class LimitedJsonSubscriber implements HttpResponse.BodySubscriber<byte[]> {
     static final class TooLarge extends IllegalStateException {
     }
 

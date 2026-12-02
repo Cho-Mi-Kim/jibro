@@ -32,8 +32,8 @@ public final class ApplicationPeriod {
     private static Instant boundary(LocalDate day, List<ScheduleTemplate> schedules, boolean closing) {
         if (day == null || schedules == null) return null;
         var candidates = schedules.stream()
-            .filter(event -> event != null && basicTitle(event.title(), closing) && day.equals(day(event.date())))
-            .map(ApplicationPeriod::instant).filter(java.util.Objects::nonNull).distinct().toList();
+                .filter(event -> event != null && basicTitle(event.title(), closing) && day.equals(day(event.date())))
+                .map(ApplicationPeriod::instant).filter(java.util.Objects::nonNull).distinct().toList();
         // Conflicting times require review; do not silently choose the first/earliest one.
         return candidates.size() == 1 ? candidates.get(0) : null;
     }
@@ -41,7 +41,7 @@ public final class ApplicationPeriod {
     public static boolean basicTitle(String title, boolean closing) {
         if (title == null) return false;
         String plain = title.replaceAll("\\([^)]*(?:\\d{1,2}:\\d{2}|\\d{1,2}시|조기\\s*중단)[^)]*\\)", "")
-            .replaceAll("\\s", "");
+                .replaceAll("\\s", "");
         return plain.matches(closing ? "(?:신청접수|신청|접수)마감" : "(?:신청접수|신청|접수)(?:시작|개시)");
     }
 
@@ -61,11 +61,11 @@ public final class ApplicationPeriod {
         try {
             if (event.date().length() > 10) {
                 return hasOffset(event.date()) ? OffsetDateTime.parse(event.date()).toInstant()
-                    : LocalDateTime.parse(event.date()).atZone(SEOUL).toInstant();
+                        : LocalDateTime.parse(event.date()).atZone(SEOUL).toInstant();
             }
             var match = TIME.matcher(event.title());
             if (event.title().endsWith(" (24:00)") && !match.find()
-                && (basicTitle(event.title(), true) || event.id().startsWith("auto-scoped-") && event.id().endsWith("-end")))
+                    && (basicTitle(event.title(), true) || event.id().startsWith("auto-scoped-") && event.id().endsWith("-end")))
                 return day(event.date()).plusDays(1).atStartOfDay(SEOUL).toInstant();
             match.reset();
             if (!match.find()) return null;
@@ -90,18 +90,31 @@ public final class ApplicationPeriod {
     }
 
     public static String status(LocalDate start, LocalDate end, Window window, Instant now) {
-        if (start == null || end == null) return "UNKNOWN";
-        Instant closes = window.endsAt() == null ? end.plusDays(1).atStartOfDay(SEOUL).toInstant() : window.endsAt();
+        return status(start, end, window, now, false);
+    }
+
+    public static String status(LocalDate start, LocalDate end, Window window, Instant now, boolean untilFilled) {
+        if (start == null || end == null && !untilFilled) return "UNKNOWN";
+        Instant closes = closingInstant(end, window);
         Instant opens = window.startsAt() == null ? start.atStartOfDay(SEOUL).toInstant() : window.startsAt();
-        if (!now.isBefore(closes)) return "CLOSED";
+        if (closes != null && !now.isBefore(closes)) return "CLOSED";
         return now.isBefore(opens) ? "UPCOMING" : "OPEN";
     }
 
     public static Instant nextChange(LocalDate start, LocalDate end, Window window, Instant now) {
-        if (start == null || end == null) return null;
+        return nextChange(start, end, window, now, false);
+    }
+
+    public static Instant nextChange(LocalDate start, LocalDate end, Window window, Instant now, boolean untilFilled) {
+        if (start == null || end == null && !untilFilled) return null;
         Instant opens = window.startsAt() == null ? start.atStartOfDay(SEOUL).toInstant() : window.startsAt();
-        Instant closes = window.endsAt() == null ? end.plusDays(1).atStartOfDay(SEOUL).toInstant() : window.endsAt();
-        if (now.isBefore(opens) && opens.isBefore(closes)) return opens;
-        return now.isBefore(closes) ? closes : null;
+        Instant closes = closingInstant(end, window);
+        if (now.isBefore(opens) && (closes == null || opens.isBefore(closes))) return opens;
+        return closes != null && now.isBefore(closes) ? closes : null;
+    }
+
+    private static Instant closingInstant(LocalDate end, Window window) {
+        if (window.endsAt() != null) return window.endsAt();
+        return end == null ? null : end.plusDays(1).atStartOfDay(SEOUL).toInstant();
     }
 }

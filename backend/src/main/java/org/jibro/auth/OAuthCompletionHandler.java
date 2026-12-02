@@ -50,7 +50,8 @@ final class OAuthCompletionHandler implements AuthenticationSuccessHandler, Auth
                     email = Boolean.TRUE.equals(account.get("is_email_valid")) && Boolean.TRUE.equals(account.get("is_email_verified")) ? (String) account.get("email") : null;
                     name = account.get("profile") instanceof Map<?, ?> profile ? (String) profile.get("nickname") : null;
                 }
-                refreshCookie.write(response, auth.social(provider, token.getName(), name, email).refresh());
+                var session = auth.social(provider, token.getName(), name, email, ConnectionOAuthFlow.persistent(request));
+                refreshCookie.write(response, session.refresh(), session.persistent());
                 destination = "/auth/callback";
             }
         } catch (RuntimeException ex) {

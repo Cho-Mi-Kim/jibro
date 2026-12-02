@@ -167,10 +167,12 @@ public final class HousingModels {
                          ApplicationTiming applicationTiming, List<ReviewIssue> reviewIssues,
                          List<DocumentTemplate> documentTemplates,
                          NoticeQualificationSummary.Overview qualificationSummary,
-                         NoticeDocumentSummary.Overview documentSummary) {
+                         NoticeDocumentSummary.Overview documentSummary,
+                         List<org.jibro.notice.station.StationAccess> stationAccess) {
         public Notice {
             reviewIssues = reviewIssues == null ? List.of() : List.copyOf(reviewIssues);
             documentTemplates = documentTemplates == null ? List.of() : List.copyOf(documentTemplates);
+            stationAccess = stationAccess == null ? List.of() : List.copyOf(stationAccess);
         }
 
         public Notice(String id, String title, String agency, String region, String type, String status,
@@ -181,7 +183,7 @@ public final class HousingModels {
                       NoticeLifecycle lifecycle, ApplicationTiming applicationTiming) {
             this(id, title, agency, region, type, status, startDate, endDate, publishedDate, attachments, summary,
                     version, guideVersion, guideState, canStart, evidence, questions, documents, schedules,
-                    basicCheckedAt, guideCheckedAt, collectedAt, lifecycle, applicationTiming, List.of(), List.of(), null, null);
+                    basicCheckedAt, guideCheckedAt, collectedAt, lifecycle, applicationTiming, List.of(), List.of(), null, null, List.of());
         }
 
         public Notice(String id, String title, String agency, String region, String type, String status,

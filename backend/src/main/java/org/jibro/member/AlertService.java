@@ -8,6 +8,7 @@ import org.jibro.global.common.ApiException;
 import org.jibro.notice.HousingModels.Notice;
 import org.jibro.notice.NoticeService;
 import org.jibro.notice.NoticeSchedules;
+import org.jibro.notice.NoticeQueryRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,11 +26,14 @@ public class AlertService {
 
     private final AlertRepository repository;
     private final NoticeService notices;
+    private final NoticeQueryRepository listing;
+    private static final String NEW_REGIONAL_NOTICE = "new-regional-notice";
     private static final ZoneId SEOUL = ZoneId.of("Asia/Seoul");
 
-    public AlertService(AlertRepository repository, NoticeService notices) {
+    public AlertService(AlertRepository repository, NoticeService notices, NoticeQueryRepository listing) {
         this.repository = repository;
         this.notices = notices;
+        this.listing = listing;
     }
 
     public void configure(UUID owner, Settings s) {
@@ -46,6 +50,11 @@ public class AlertService {
         var read = new HashSet<>(repository.findReadKeys(owner));
         var rows = repository.findTargets(owner, settings.includeSaved());
         var result = new ArrayList<Alert>();
+        for (var publication : regionalPublications(owner)) {
+            String key = eventKey(publication.id().toString(), NEW_REGIONAL_NOTICE);
+            result.add(new Alert(key, publication.id(), publication.title(), "관심 지역에 새 공고가 올라왔어요",
+                    null, read.contains(key), publication.listedAt()));
+        }
         var today = LocalDate.now(SEOUL);
         for (var row : rows) {
             UUID id = row.id();
@@ -74,8 +83,28 @@ public class AlertService {
     }
 
     private void add(List<Alert> result, Set<String> read, Notice n, String suffix, String label, LocalDate date, Instant occurredAt) {
-        String key = UUID.nameUUIDFromBytes((n.id() + ":" + suffix).getBytes(java.nio.charset.StandardCharsets.UTF_8)).toString();
+        String key = eventKey(n.id(), suffix);
         result.add(new Alert(key, UUID.fromString(n.id()), n.title(), label, date, read.contains(key), occurredAt));
+    }
+
+    private static String eventKey(String noticeId, String suffix) {
+        return UUID.nameUUIDFromBytes((noticeId + ":" + suffix).getBytes(java.nio.charset.StandardCharsets.UTF_8)).toString();
+    }
+
+    private List<NoticeQueryRepository.RegionalPublication> regionalPublications(UUID owner) {
+        return repository.regionalSubscription(owner)
+                .map(subscription -> listing.regionalPublications(subscription.regions(), subscription.since(), Instant.now()))
+                .orElse(List.of());
+    }
+
+    /**
+     * Recheck region changes, closure and corrections immediately before external delivery.
+     */
+    @Transactional(readOnly = true)
+    public boolean deliveryAllowed(UUID owner, Alert alert) {
+        if (!alert.key().equals(eventKey(alert.noticeId().toString(), NEW_REGIONAL_NOTICE))) return true;
+        return !repository.findReadKeys(owner).contains(alert.key())
+                && regionalPublications(owner).stream().anyMatch(item -> item.id().equals(alert.noticeId()));
     }
 
     @Transactional

@@ -115,6 +115,56 @@ class AutomaticPublicationIntegrationTest {
     }
 
     @Test
+    void parserUpgradeRequeuesUnchangedSourceOnceBeforeGuidanceCanUseIt() {
+        UUID id = imported();
+        publication.basic(id);
+        UUID oldId = draft(id, false);
+        int revision = notices.entity(id).revision;
+        var original = queue.snapshot(oldId);
+        db.update("UPDATE notice_extraction SET parser_policy='legacy' WHERE id=?", oldId);
+        var legacy = queue.snapshot(oldId);
+        assertNotEquals(original.fingerprint(), legacy.fingerprint(), "the parser policy is part of the evidence identity");
+        assertTrue(queue.pendingExtraction().contains(id));
+        assertFalse(queue.pendingGuidance().contains(oldId));
+        assertFalse(queue.matchesCurrentEvidence(id, revision, oldId, legacy.fingerprint()));
+
+        var fresh = extraction.enqueue(id, false);
+        UUID freshId = UUID.fromString(fresh.id());
+        assertNotEquals(oldId, freshId);
+        db.update("UPDATE notice_extraction SET created_at=clock_timestamp()+interval '1 second' WHERE id=?", freshId);
+        assertFalse(queue.pendingExtraction().contains(id), "the current parser's queued job prevents duplicate work");
+        assertFalse(queue.pendingGuidance().contains(freshId));
+        extraction.finish(extraction.claim(id), original.draft().sources(), "READY", "새 판독 완료");
+        var current = queue.snapshot(freshId);
+        assertTrue(queue.pendingGuidance().contains(freshId));
+        assertFalse(queue.pendingGuidance().contains(oldId));
+        assertTrue(queue.matchesCurrentEvidence(id, revision, freshId, current.fingerprint()));
+        assertEquals(fresh.id(), extraction.enqueue(id, false).id());
+        assertFalse(queue.pendingExtraction().contains(id));
+        assertEquals(2, db.queryForObject("SELECT count(*) FROM notice_extraction WHERE notice_id=?", Integer.class, id));
+    }
+
+    @Test
+    void parserUpgradeDoesNotRequeueManuallyProtectedOrClosedNotices() {
+        UUID protectedId = imported();
+        publication.basic(protectedId);
+        UUID protectedDraft = draft(protectedId, false);
+        db.update("UPDATE notice_extraction SET parser_policy='legacy' WHERE id=?", protectedDraft);
+        notices.entity(protectedId).automaticReviewBlocked = true;
+
+        UUID closedId = imported();
+        publication.basic(closedId);
+        UUID closedDraft = draft(closedId, false);
+        db.update("UPDATE notice_extraction SET parser_policy='legacy' WHERE id=?", closedDraft);
+        notices.entity(closedId).endDate = LocalDate.now(ApplicationPeriod.SEOUL).minusDays(1);
+        entities.flush();
+        assertFalse(queue.pendingExtraction().contains(protectedId));
+        assertFalse(queue.pendingExtraction().contains(closedId));
+        assertFalse(queue.pendingGuidance().contains(protectedDraft));
+        assertFalse(queue.pendingGuidance().contains(closedDraft));
+    }
+
+    @Test
     void closedNoticesAreExcludedFromAllAutomaticQueuesAndDirectPublication() {
         UUID basic = imported();
         notices.entity(basic).endDate = LocalDate.now(ApplicationPeriod.SEOUL).minusDays(1);

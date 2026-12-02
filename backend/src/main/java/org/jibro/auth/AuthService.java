@@ -18,10 +18,11 @@ import org.springframework.transaction.support.TransactionTemplate;
 
 @Service
 public class AuthService {
-    public record User(String id, String name, String email, String role, boolean trial) {
+    public record User(String id, String name, String email, String role, boolean trial, List<String> preferredRegions,
+                       boolean regionPromptPending) {
     }
 
-    public record Tokens(String accessToken, User user, String refresh) {
+    public record Tokens(String accessToken, User user, String refresh, boolean persistent) {
     }
 
     private final AuthRepository repository;
@@ -47,7 +48,7 @@ public class AuthService {
 
     public User user(String id) {
         var user = repository.findActiveUser(UUID.fromString(id)).orElseThrow(AuthService::unauthorized);
-        return new User(user.id().toString(), user.name(), user.email(), user.role(), user.trial());
+        return new User(user.id().toString(), user.name(), user.email(), user.role(), user.trial(), PreferredRegions.read(user.regions()), !user.trial() && user.regionPromptPending());
     }
 
     @Transactional
@@ -63,6 +64,10 @@ public class AuthService {
     }
 
     public Tokens login(String email, String password, String remoteAddress) {
+        return login(email, password, remoteAddress, false);
+    }
+
+    public Tokens login(String email, String password, String remoteAddress, boolean persistent) {
         UUID attempt = attempts.begin(email, remoteAddress, LoginAttemptLimiter.Purpose.LOGIN);
         boolean successful = false;
         try {
@@ -71,7 +76,7 @@ public class AuthService {
                 String hash = credentials.map(AuthRepository.Credentials::passwordHash).orElse(null);
                 boolean valid = passwords.matches(password, hash == null ? dummyHash : hash);
                 if (!valid || hash == null) throw unauthorized();
-                return issue(credentials.orElseThrow(AuthService::unauthorized).id().toString());
+                return issue(credentials.orElseThrow(AuthService::unauthorized).id().toString(), null, persistent);
             });
             successful = true;
             return tokens;
@@ -104,7 +109,7 @@ public class AuthService {
         if (refresh.revoked() || refresh.session() == null || refresh.expiresAt().isBefore(Instant.now()))
             throw unauthorized();
         repository.revokeRefreshToken(hash(token));
-        return issue(refresh.user().toString(), refresh.session());
+        return issue(refresh.user().toString(), refresh.session(), false);
     }
 
     @Transactional
@@ -142,6 +147,11 @@ public class AuthService {
 
     @Transactional
     public Tokens social(String provider, String subject, String name, String email) {
+        return social(provider, subject, name, email, false);
+    }
+
+    @Transactional
+    public Tokens social(String provider, String subject, String name, String email, boolean persistent) {
         var existing = repository.findIdentityOwner(provider, subject);
         if (!existing.isEmpty()) {
             var owner = existing.get();
@@ -149,27 +159,27 @@ public class AuthService {
             // same lock so an OAuth login already in flight cannot revive a removed sign-in method.
             if (!repository.lockActiveAccount(owner) || !repository.ownsIdentity(owner, provider, subject))
                 throw unauthorized();
-            return issue(owner.toString());
+            return issue(owner.toString(), null, persistent);
         }
         // Email coincidence never authorizes linking an existing identity.
         if (email == null || email.isBlank()) throw new ApiException(409, "EMAIL_REQUIRED", "제공자의 이메일 동의가 필요합니다.");
         UUID id = UUID.randomUUID();
         String displayName = name == null || name.isBlank() ? "새 사용자" : name.substring(0, Math.min(30, name.length()));
         repository.insertSocialAccount(id, displayName, email.toLowerCase(Locale.ROOT), provider, subject);
-        return issue(id.toString());
+        return issue(id.toString(), null, persistent);
     }
 
     private Tokens issue(String id) {
-        return issue(id, null);
+        return issue(id, null, false);
     }
 
-    private Tokens issue(String id, UUID session) {
+    private Tokens issue(String id, UUID session, boolean persistent) {
         if (!repository.lockActiveAccount(UUID.fromString(id)))
             throw unauthorized();
         User user = user(id);
         UUID owner = UUID.fromString(id);
-        if (session == null) session = sessions.create(owner);
-        else sessions.renew(owner, session);
+        if (session == null) session = sessions.create(owner, persistent);
+        else persistent = sessions.renew(owner, session);
         Instant now = Instant.now();
         var claims = JwtClaimsSet.builder().issuer("jibro").audience(List.of("jibro-web"))
                 .subject(id).issuedAt(now).expiresAt(now.plus(15, ChronoUnit.MINUTES)).claim("sid", session.toString()).claim("role", user.trial() ? "TRIAL" : user.role()).claim("sv", repository.securityVersion(owner)).build();
@@ -178,7 +188,7 @@ public class AuthService {
         new SecureRandom().nextBytes(bytes);
         String refresh = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
         repository.insertRefreshToken(hash(refresh), owner, now.plus(7, ChronoUnit.DAYS), session);
-        return new Tokens(access, user, refresh);
+        return new Tokens(access, user, refresh, persistent);
     }
 
     private static String hash(String value) {

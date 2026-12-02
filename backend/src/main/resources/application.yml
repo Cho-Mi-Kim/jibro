@@ -47,6 +47,10 @@ server:
     include-stacktrace: never
 
 app:
+  housing-supply:
+    enabled: ${HOUSING_SUPPLY_ENABLED:true}
+  station-access:
+    enabled: ${STATION_ACCESS_ENABLED:false}
   turnstile:
     enabled: ${TURNSTILE_ENABLED:false}
     site-key: ${TURNSTILE_SITE_KEY:}

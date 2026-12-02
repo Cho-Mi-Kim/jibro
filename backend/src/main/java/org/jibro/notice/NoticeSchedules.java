@@ -26,7 +26,8 @@ public final class NoticeSchedules {
         var window = notice.applicationTiming() == null
                 ? ApplicationPeriod.resolve(notice.startDate(), notice.endDate(), schedules)
                 : new ApplicationPeriod.Window(notice.applicationTiming().startsAt(), notice.applicationTiming().endsAt());
-        boolean closed = ApplicationPeriod.status(notice.startDate(), notice.endDate(), window, now).equals("CLOSED");
+        boolean untilFilled = notice.applicationTiming() == null ? OpenEndedApplication.confirmed(schedules) : notice.applicationTiming().untilFilled();
+        boolean closed = ApplicationPeriod.status(notice.startDate(), notice.endDate(), window, now, untilFilled).equals("CLOSED");
         return reminders(notice).stream().filter(due -> {
             if (closed && (due.id().equals("end") || isApplicationAction(due.title()))) return false;
             Instant time = due.id().equals("end") ? window.endsAt()

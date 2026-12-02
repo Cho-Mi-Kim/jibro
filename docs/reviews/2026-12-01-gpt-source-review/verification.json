@@ -1,0 +1,1588 @@
+{
+  "checkedAt": "2026-12-01T14:26:16.862111+00:00",
+  "scope": 30,
+  "applied": 30,
+  "summaryEdited": 9,
+  "notices": [
+    {
+      "id": "33e9f845-e2c2-4f31-b981-9e9c5f537e05",
+      "title": "옹진백령 영구임대(마을정비형) 예비입주자 모집 공고",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 4,
+      "version": 3,
+      "startDate": "2026-12-08",
+      "endDate": "2026-12-09",
+      "closed": false,
+      "blocked": true,
+      "questions": 16,
+      "documents": 31,
+      "schedules": 5,
+      "issues": [
+        {
+          "id": "car-child-one-conflict",
+          "area": "CONDITION",
+          "title": "자녀1명 자동차 한도 일부 확인 필요",
+          "detail": "소득70% 적용 유형(보훈·북한이탈·1순위 장애인·시설 퇴소자), 3인 이상 가구, 출생 가산 자녀1명 조합만 해당해요. 공식 PDF·HWPX 5쪽 조합 표는 54,510,000원이나 다른 1자녀 행·예시는 49,960,000원으로 서로 달라요. 차량이 두 값 사이면 접수기관에 적용값을 확인해야 해요. 다른 조합 및 총자산 270,000,000원은 확인돼요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69386326#page=5",
+              "label": "공고문 5쪽 보기",
+              "checkedAt": "2026-12-01"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [
+            "car-child-conflict"
+          ]
+        },
+        {
+          "id": "application-form-residence-label",
+          "area": "DOCUMENT",
+          "title": "신청서 전입일 칸 표기 확인 필요",
+          "detail": "마을정비형 공식 별표1 및 본문 PDF27쪽은 단지명이 옹진백령인데 전입일 칸이 정선군으로 적혀 있어요. 본문2·9쪽의 신청 지역과 거주 가점은 옹진군으로 확인돼요. 자격 자체는 확인됐지만 제출할 양식의 해당 칸 작성 방법·대체 양식은 백령면사무소에 확인해요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69386326#page=27",
+              "label": "공고문 27쪽 보기",
+              "checkedAt": "2026-12-01"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69386318",
+              "label": "별표1영구임대주택공급신청서(마을정비형).hwpx",
+              "checkedAt": "2026-12-01"
+            }
+          ],
+          "documentIds": [
+            "supply"
+          ],
+          "questionIds": []
+        }
+      ],
+      "summary": "지원 대상: 옹진군에 거주하는 무주택 세대로, 수급자·지원대상 한부모 등 1순위 또는 소득·자산 기준을 충족하는 2순위 신청자가 대상이에요.\n지원 내용: 옹진백령 마을정비형 영구임대 예비입주자 26A형 3명을 모집해요. 보증금과 월 임대료는 자격별 가군·나군 조건을 적용하며 공가와 순번에 따라 입주해요.",
+      "packageId": "gpt-20261201-a-33e9f845",
+      "disposition": "PARTIAL",
+      "reviewedAt": "2026-12-01T13:48:15.165153+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": null,
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "8a96564a-79aa-4268-b6f4-cc7b6f46f5b1",
+        "status": "READY",
+        "policy": "document-context-v1",
+        "sourceRevision": 3
+      }
+    },
+    {
+      "id": "475fe14b-f0df-4f73-aeec-93b1bca1cc97",
+      "title": "[정정공고][정정공고]대전광역시 유성구 국민임대 예비입주자모집공고(2026.11.16)",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 4,
+      "version": 3,
+      "startDate": "2026-12-09",
+      "endDate": "2026-12-14",
+      "closed": false,
+      "blocked": true,
+      "questions": 12,
+      "documents": 41,
+      "schedules": 18,
+      "issues": [],
+      "summary": "지원 대상: 소득·총자산·자동차 기준을 충족하는 성년 무주택 세대가 대상이에요. 미성년 세대주 예외와 출산 자녀에 따른 한도 가산이 있어요.\n지원 내용: 대전도안1·10·11단지 국민임대 예비입주자를 모집해요. 단지·주택 크기·순위별 접수일을 확인해요.",
+      "packageId": "gpt-20261201-475fe14b-f0df-4f73-aeec-93b1bca1cc97",
+      "disposition": "PASS",
+      "reviewedAt": "2026-12-01T13:38:56.009182+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": null,
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "0620b8b5-2d16-48c6-a15e-2451ead00ef8",
+        "status": "READY",
+        "policy": "document-context-v1",
+        "sourceRevision": 3
+      }
+    },
+    {
+      "id": "4788eb85-ca45-4713-b7a3-25032a4654b0",
+      "title": "[정정공고]수원당수 1, 2단지 행복주택 입주자격완화 동호지정 입주자 모집[선계약/후검증]('26.11.18.)",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 103,
+      "version": 101,
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-02",
+      "closed": false,
+      "blocked": true,
+      "questions": 16,
+      "documents": 31,
+      "schedules": 7,
+      "issues": [
+        {
+          "id": "duplicate-form",
+          "area": "DOCUMENT",
+          "title": "중복선정 확인서의 이번 모집용 양식 확인",
+          "detail": "공고 12쪽은 예비입주자 중복선정 불가사항 확인서를 필수로 요구하지만 현재 필수·해당자 첨부 묶음에는 해당 양식이 없어요. 필수 제출 대상은 유지하고 LH 수원권지사에 양식만 요청해요. 11월 23일 다른 모집으로 적힌 별도 확약서는 사용하지 않고, 11월 18일 당수 모집으로 적힌 확약서를 연결했어요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=12&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42",
+              "label": "공고문 12쪽 보기",
+              "checkedAt": "2026-12-01"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617327",
+              "label": "필수 제출서류 묶음",
+              "checkedAt": "2026-12-01"
+            }
+          ],
+          "documentIds": [
+            "duplicate"
+          ],
+          "questionIds": []
+        }
+      ],
+      "summary": "지원 대상: 무주택 대학생·미혼 청년과 무주택 세대의 주거급여 수급자가 대상이에요.\n지원 내용: 이번 모집은 소득·총자산 기준 없이 수원당수1·2의 14·26㎡ 행복주택을 공급해요. 자동차 기준은 유지되며 주거급여 수급자는 26형에 신청해요.",
+      "packageId": "gpt-20261201-c-4788eb85",
+      "disposition": "PARTIAL",
+      "reviewedAt": "2026-12-01T14:10:01.537074+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": "SUMMARY_ONLY_EXPLICIT_EDIT",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "7f20d810-bc88-42d6-bd82-9195a236bb9e",
+        "status": "PARTIAL",
+        "policy": "document-context-v1",
+        "sourceRevision": 101
+      }
+    },
+    {
+      "id": "4e1d6d79-21c7-43b4-b119-5826332c02ef",
+      "title": "옹진백령 영구임대(공공실버) 예비입주자 모집 공고",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 4,
+      "version": 3,
+      "startDate": "2026-12-08",
+      "endDate": "2026-12-09",
+      "closed": false,
+      "blocked": true,
+      "questions": 16,
+      "documents": 31,
+      "schedules": 5,
+      "issues": [
+        {
+          "id": "car-child-one-conflict",
+          "area": "CONDITION",
+          "title": "자녀1명 자동차 한도 일부 확인 필요",
+          "detail": "소득70% 적용 유형(보훈·북한이탈·1순위 장애인·시설 퇴소자), 3인 이상 가구, 출생 가산 자녀1명 조합만 해당해요. 공식 PDF·HWPX 5쪽 조합 표는 54,510,000원이나 다른 1자녀 행·예시는 49,960,000원으로 서로 달라요. 차량이 두 값 사이면 접수기관에 적용값을 확인해야 해요. 다른 조합 및 총자산 270,000,000원은 확인돼요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69386179#page=5",
+              "label": "공고문 5쪽 보기",
+              "checkedAt": "2026-12-01"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [
+            "car-child-conflict"
+          ]
+        }
+      ],
+      "summary": "지원 대상: 옹진군에 거주하는 무주택 세대로, 수급자·지원대상 한부모 등 1순위 또는 소득·자산 기준을 충족하는 2순위 신청자가 대상이에요.\n지원 내용: 옹진백령 공공실버 영구임대 예비입주자 26㎡ 5명을 모집해요. 보증금과 월 임대료는 자격별 가군·나군 조건을 적용하며 공가와 순번에 따라 입주해요. 이번 공고는 공공실버에서 일반 영구임대로 전환되어 65세 이상으로 제한하지 않아요.",
+      "packageId": "gpt-20261201-a-4e1d6d79",
+      "disposition": "PARTIAL",
+      "reviewedAt": "2026-12-01T13:48:17.801319+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": null,
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "d4e92b3e-e32c-42ae-991f-f19c81af612f",
+        "status": "READY",
+        "policy": "document-context-v1",
+        "sourceRevision": 3
+      }
+    },
+    {
+      "id": "5209f989-b5dc-46fa-9531-ffc4b4ae0451",
+      "title": "2026년 서울특별시 영구임대주택 예비입주자 모집",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 6,
+      "version": 5,
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-04",
+      "closed": false,
+      "blocked": true,
+      "questions": 15,
+      "documents": 34,
+      "schedules": 4,
+      "issues": [],
+      "summary": "지원 대상: 서울에 사는 무주택 세대 중 생계·의료급여 수급자, 지원대상 한부모 등 공고의 1순위 자격을 갖춘 분이 대상이에요.\n지원 내용: 서울 영구임대 3개 단지의 예비입주자 159명을 모집해요. 거주지 주민센터에서 신청하며, 선정돼도 기존 대기자 다음 순서로 입주해요.",
+      "packageId": "gpt-20261201-a-5209f989",
+      "disposition": "PASS",
+      "reviewedAt": "2026-12-01T13:48:30.194999+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": "SUMMARY_ONLY_EXPLICIT_EDIT",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "42096de0-8c12-4d3e-84b0-3720452f66fb",
+        "status": "READY",
+        "policy": "document-context-v1",
+        "sourceRevision": 4
+      }
+    },
+    {
+      "id": "52d32edb-ecae-4129-9d49-80d99061039e",
+      "title": "[경기북부] 2026년 3차 신혼·신생아 매입임대Ⅱ(전세형) 예비입주자 모집 공고",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 7,
+      "version": 4,
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-03",
+      "closed": false,
+      "blocked": true,
+      "questions": 11,
+      "documents": 24,
+      "schedules": 6,
+      "issues": [],
+      "summary": "지원 대상: 소득·자산 기준을 충족하는 무주택 신혼·예비신혼·한부모·신생아·유자녀 혼인가구가 대상이에요. 그 외 혼인가구도 5순위로 신청할 수 있어요.\n지원 내용: 신혼·신생아 매입임대Ⅱ를 시세의 70~80% 수준의 준전세로 공급해요. 최장 10년, 자녀가 있으면 최장 14년 거주할 수 있어요.",
+      "packageId": "gpt-20261201-52d32edb-ecae-4129-9d49-80d99061039e",
+      "disposition": "PASS",
+      "reviewedAt": "2026-12-01T13:48:31.614604+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": null,
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "737a4610-381c-4eae-b188-927684488575",
+        "status": "READY",
+        "policy": "document-context-v1",
+        "sourceRevision": 6
+      }
+    },
+    {
+      "id": "5732d39c-4228-4c20-b490-cee28bf8e642",
+      "title": "[정정공고]수원시지역 호매실21단지, 고등2단지 행복주택 입주자격완화[선계약 후검증] 입주자 모집(2026.11.23)",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 6,
+      "version": 5,
+      "startDate": "2026-12-03",
+      "endDate": "2026-12-04",
+      "closed": false,
+      "blocked": true,
+      "questions": 20,
+      "documents": 34,
+      "schedules": 9,
+      "issues": [],
+      "summary": "지원 대상: 무주택 미혼 청년과 무주택 세대의 신혼·예비신혼·한부모가족 중 소득·자산 기준을 충족하는 사람이 대상이에요.\n지원 내용: 호매실21·고등2의 36㎡ 행복주택을 보증금과 월 임대료로 공급해요. 청년은 고등2, 신혼·예비신혼·한부모는 두 단지 중 선택해요.",
+      "packageId": "gpt-20261201-c-5732d39c",
+      "disposition": "PASS",
+      "reviewedAt": "2026-12-01T14:12:16.611356+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": "SUMMARY_ONLY_EXPLICIT_EDIT",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "aba7afca-31ef-4a86-ac4d-fd4dff682877",
+        "status": "PARTIAL",
+        "policy": "document-context-v1",
+        "sourceRevision": 4
+      }
+    },
+    {
+      "id": "5a02e182-4f20-4d97-addd-2ac02094676f",
+      "title": "[대구시 달서구,달성군] 일반 매입임대 입주자 모집공고",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 9,
+      "version": 7,
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-08",
+      "closed": false,
+      "blocked": true,
+      "questions": 11,
+      "documents": 18,
+      "schedules": 7,
+      "issues": [],
+      "summary": "지원 대상: 거주 지역 제한 없이 무주택 세대의 수급자·차상위·지원대상 한부모, 소득 기준에 맞는 장애인 또는 일반 가구가 신청해요.\n지원 내용: 대구 달서구·달성군의 일반 매입임대 40호를 시세의 30% 수준 임대료로 공급해요. 신청 유형별 접수일과 우선순위가 달라요.",
+      "packageId": "gpt-20261201-a-5a02e182",
+      "disposition": "PASS",
+      "reviewedAt": "2026-12-01T13:48:32.58963+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": null,
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "64cf1143-5b14-4cfc-bf10-7a6f6665adc6",
+        "status": "READY",
+        "policy": "document-context-v1",
+        "sourceRevision": 8
+      }
+    },
+    {
+      "id": "63c4b388-f1f2-4551-ba9f-01567a8b177a",
+      "title": "익산어양4단지 50년 공공임대주택 예비입주자 모집",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 5,
+      "version": 4,
+      "startDate": "2026-12-09",
+      "endDate": "2026-12-09",
+      "closed": false,
+      "blocked": true,
+      "questions": 8,
+      "documents": 15,
+      "schedules": 6,
+      "issues": [],
+      "summary": "지원 대상: 전북에 사는 성년 무주택 세대가 대상이에요. 미성년 세대주도 공고의 예외에 해당하면 신청할 수 있고 익산 거주자를 먼저 선정해요.\n지원 내용: 익산어양4 39㎡ 50년 공공임대 예비입주자를 모집해요. 기본 보증금은 1,417만 1천 원, 월 임대료는 20만 5,310원이에요.",
+      "packageId": "gpt-20261201-63c4b388-f1f2-4551-ba9f-01567a8b177a",
+      "disposition": "PASS",
+      "reviewedAt": "2026-12-01T14:00:06.630608+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": null,
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "d298ba64-e7b0-42ae-a9ac-19695f53e182",
+        "status": "PARTIAL",
+        "policy": "document-context-v1",
+        "sourceRevision": 4
+      }
+    },
+    {
+      "id": "705886fd-7584-40a4-93e0-52ae39d520fe",
+      "title": "[정정공고][정정공고] 아산 · 천안지역 국민임대주택 자격완화 예비입주자 모집(2026.11.16.)",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 11,
+      "version": 8,
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-02",
+      "closed": false,
+      "blocked": true,
+      "questions": 13,
+      "documents": 40,
+      "schedules": 8,
+      "issues": [],
+      "summary": "지원 대상: 소득·총자산 제한 없이 자동차 기준을 충족하는 성년 세대가 대상이에요. 미성년 세대주 예외와 주택 위치·면적·가격에 따른 무주택 요건 완화가 있어요.\n지원 내용: 아산·천안 국민임대주택 예비입주자를 모집해요. 빈집이 생기면 예비 순번에 따라 입주를 안내해요.",
+      "packageId": "gpt-20261201-705886fd-7584-40a4-93e0-52ae39d520fe",
+      "disposition": "PASS",
+      "reviewedAt": "2026-12-01T13:42:31.686057+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": null,
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "ce85927b-ee2a-4658-9c58-f84a8067e6c4",
+        "status": "PARTIAL",
+        "policy": "document-context-v1",
+        "sourceRevision": 10
+      }
+    },
+    {
+      "id": "7be845b5-413d-40fa-ba6b-d8c159867607",
+      "title": "부산수영구 고령자형 매입임대주택 예비입주자 모집 공고",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 6,
+      "version": 4,
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-02",
+      "closed": false,
+      "blocked": true,
+      "questions": 16,
+      "documents": 23,
+      "schedules": 4,
+      "issues": [],
+      "summary": "지원 대상: 부산 수영구에 거주하는 만 65세 이상 무주택 세대로, 수급자·지원대상 한부모 등 1순위 또는 소득·자산 기준을 충족하는 2순위 신청자가 대상이에요.\n지원 내용: 부산 수영구 고령자 매입임대를 시세의 40% 수준 임대료로 공급해요. 예비입주자는 순번에 따라 공가가 생기면 계약해요.",
+      "packageId": "gpt-20261201-a-7be845b5",
+      "disposition": "PASS",
+      "reviewedAt": "2026-12-01T13:51:41.731805+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": null,
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "d2219a27-40d9-428c-a4d4-2aa583a5ae87",
+        "status": "READY",
+        "policy": "document-context-v1",
+        "sourceRevision": 5
+      }
+    },
+    {
+      "id": "7e24ebde-e0a4-4fe8-8ad1-ff267d1cee98",
+      "title": "인천논현 LH16단지 (인천논현4 1블록) 창업지원주택 입주자 모집[인정업종 확대, 선착순동호지정, 선계약후검증](입주자모집공고일 : 2026.11.19.)",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 5,
+      "version": 4,
+      "startDate": "2026-12-02",
+      "endDate": "2026-12-02",
+      "closed": false,
+      "blocked": true,
+      "questions": 11,
+      "documents": 21,
+      "schedules": 4,
+      "issues": [
+        {
+          "id": "prebusiness-code-date",
+          "area": "DOCUMENT",
+          "title": "예비창업자 주업종코드확인서 제출 시점 확인",
+          "detail": "추천 신청서 양식은 예비창업자의 기업 현황·업종코드 공란을 허용하고 공고는 사업자등록증을 12월 30일까지 유예해요. 하지만 주업종코드확인서는 창업인 전원 제출로만 적혀 있어 예비창업자의 정확한 제출 시점은 LH 확인이 필요해요. 사업계획서와 사업자등록증 기한·다른 서류는 확인됐어요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=8&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25",
+              "label": "공고문 8쪽 보기",
+              "checkedAt": "2026-12-01"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503838",
+              "label": "입주 추천 신청서 · 예비창업인 작성 안내",
+              "checkedAt": "2026-12-01"
+            }
+          ],
+          "documentIds": [
+            "business-code"
+          ],
+          "questionIds": [
+            "prebusiness"
+          ]
+        }
+      ],
+      "summary": "지원 대상: 만 19~39세 창업자·예비창업자 중 남동구 추천 기준과 주택·소득·자산 기준을 충족하는 사람이 대상이에요.\n지원 내용: 인천논현LH16의 25·44㎡ 창업지원 행복주택을 공급해요. 거주지나 사업장 지역 제한은 없어요.",
+      "packageId": "gpt-20261201-c-7e24ebde",
+      "disposition": "PARTIAL",
+      "reviewedAt": "2026-12-01T14:15:02.197553+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": "SUMMARY_ONLY_EXPLICIT_EDIT",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "adf0f6a3-0387-4ac7-a649-214fbaa735be",
+        "status": "PARTIAL",
+        "policy": "document-context-v1",
+        "sourceRevision": 3
+      }
+    },
+    {
+      "id": "89a79bf0-4396-4926-9131-7411fab8a204",
+      "title": "[정정공고]양산시 국민임대주택 예비입주자 완화 모집('26.11.16)_소득, 자산, 무주택 요건 완화 / 계약금 인하",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 10,
+      "version": 7,
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-02",
+      "closed": false,
+      "blocked": true,
+      "questions": 12,
+      "documents": 41,
+      "schedules": 8,
+      "issues": [],
+      "summary": "지원 대상: 소득·총자산 제한 없이 자동차 기준을 충족하는 성년 세대가 대상이에요. 양산 밖 주택과 양산 안의 소형·저가주택 1채는 공고의 무주택 완화 기준을 적용해요.\n지원 내용: 양산 국민임대 예비입주자를 모집하며 계약금은 50만 원으로 고정해요. 단지·주택형에 따른 보증금과 월 임대료를 확인해요.",
+      "packageId": "gpt-20261201-89a79bf0-4396-4926-9131-7411fab8a204",
+      "disposition": "PASS",
+      "reviewedAt": "2026-12-01T13:48:46.6913+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": null,
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "e892e17c-2f83-4dbe-8ff3-59195597de08",
+        "status": "READY",
+        "policy": "document-context-v1",
+        "sourceRevision": 9
+      }
+    },
+    {
+      "id": "8d2a925c-f8f4-4267-8cdc-ee217264b625",
+      "title": "[정정공고]대전광역시 유성구(유성타워)·대덕구(주은반석) 국민임대(매입형)주택 입주자격완화 예비입주자모집",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 3,
+      "version": 2,
+      "startDate": "2026-12-07",
+      "endDate": "2026-12-09",
+      "closed": false,
+      "blocked": true,
+      "questions": 12,
+      "documents": 41,
+      "schedules": 8,
+      "issues": [
+        {
+          "id": "residence-history-city",
+          "area": "DOCUMENT",
+          "title": "거주기간 초본의 지역 표기 확인",
+          "detail": "배점표는 대전광역시 계속거주기간을 평가하지만 초본 제출 대상에 공주시라고 적혀 있어요. 주소·세대주 변경자와 예비신혼 대표의 초본 제출은 확인됐어요. 대전 거주기간을 등본으로 확인할 수 없을 때 초본 제출 여부는 접수처에 확인해요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=8&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+              "label": "공고문 8쪽 보기",
+              "checkedAt": "2026-12-01"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=16&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+              "label": "공고문 16쪽 보기",
+              "checkedAt": "2026-12-01"
+            }
+          ],
+          "documentIds": [
+            "s1-file-54-8-0"
+          ],
+          "questionIds": []
+        }
+      ],
+      "summary": "지원 대상: 성년 무주택 세대가 대상이며 미성년 세대주 예외가 있어요. 소득·총자산 제한은 없지만 자동차 기준은 충족해야 해요.\n지원 내용: 대전 유성타워·주은반석 국민임대 예비입주자를 모집해요. 임대 보증금과 월 임대료로 거주하며 분양전환하지 않아요.",
+      "packageId": "gpt-20261201-8d2a925c-f8f4-4267-8cdc-ee217264b625",
+      "disposition": "PARTIAL",
+      "reviewedAt": "2026-12-01T13:34:11.627256+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": null,
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "77afb701-7fb8-477f-a87e-48ea991ed74a",
+        "status": "PARTIAL",
+        "policy": "document-context-v1",
+        "sourceRevision": 2
+      }
+    },
+    {
+      "id": "987a184e-505d-4a94-9487-b8bd8e0a1c56",
+      "title": "[선계약후검증]이천갈산3 국민임대주택 추가 모집",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 5,
+      "version": 4,
+      "startDate": "2026-12-02",
+      "endDate": "2026-12-04",
+      "closed": false,
+      "blocked": true,
+      "questions": 16,
+      "documents": 36,
+      "schedules": 12,
+      "issues": [
+        {
+          "id": "selection-stage",
+          "area": "CONDITION",
+          "title": "서류·당첨자 선정 단계의 추첨 적용 범위 확인",
+          "detail": "공고 2쪽은 경쟁 시 서류 대상자와 당첨자를 추첨한다고 안내해요. 8~12쪽은 순위→배점→추첨과 순위·배점에 따른 서류 대상자 선정을 안내해요. 어느 단계에 단순 추첨 또는 동점자 추첨이 적용되는지 LH 확인이 필요해요. 거주지·청약 순위와 소득·자산·서류·접수 일정은 확인해 안내해요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=2&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f",
+              "label": "공고문 2쪽 보기",
+              "checkedAt": "2026-12-01"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=9&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f",
+              "label": "공고문 9쪽 보기",
+              "checkedAt": "2026-12-01"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=12&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f",
+              "label": "공고문 12쪽 보기",
+              "checkedAt": "2026-12-01"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [
+            "selection"
+          ]
+        }
+      ],
+      "summary": "지원 대상: 소득·자산 기준을 충족하는 무주택 세대의 성년자가 대상이며, 미성년 세대주 예외가 있어요.\n지원 내용: 이천갈산3 국민임대 46㎡ 14호·51㎡ 8호를 보증금과 월 임대료로 공급해요.",
+      "packageId": "gpt-20261201-c-987a184e",
+      "disposition": "PARTIAL",
+      "reviewedAt": "2026-12-01T14:17:59.309465+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": "SUMMARY_ONLY_EXPLICIT_EDIT",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "9d1a63ca-a29b-46d1-9ed0-c66ef9246252",
+        "status": "PARTIAL",
+        "policy": "document-context-v1",
+        "sourceRevision": 3
+      }
+    },
+    {
+      "id": "9a1ee6e4-2572-4ffe-9527-c063c366652b",
+      "title": "'26년 11월 인천시(남동구) 행복주택 입주자격완화 예비입주자 모집",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 8,
+      "version": 5,
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-03",
+      "closed": false,
+      "blocked": true,
+      "questions": 27,
+      "documents": 37,
+      "schedules": 8,
+      "issues": [
+        {
+          "id": "child-uplift-scope",
+          "area": "CONDITION",
+          "title": "자녀에 따른 소득·자산 가산 범위 확인 필요",
+          "detail": "본문20쪽은 입양자녀 소득·자산 상향 증빙을 요구하고31쪽은 태아·입양 가산의 입주 전 재확인을 안내하지만, 최신 PDF·HWPX에는 가산 대상 출생일·가산율·가산 후 한도표가 없어요. 기본 유형별 소득·자산과 태아 가구원 증빙은 확인됐어요. 자녀 가산을 이용하려는 경우의 적용 범위·한도만 LH에 확인해요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=20&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a",
+              "label": "공고문 20쪽 보기",
+              "checkedAt": "2026-12-01"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=31&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a",
+              "label": "공고문 31쪽 보기",
+              "checkedAt": "2026-12-01"
+            }
+          ],
+          "documentIds": [
+            "adoption"
+          ],
+          "questionIds": [
+            "child-uplift"
+          ]
+        },
+        {
+          "id": "premarriage-form",
+          "area": "DOCUMENT",
+          "title": "예비신혼 서약서의 혼인기간 문구 확인 필요",
+          "detail": "최신 공고는 일반 혼인7년·완화10년을 구분하고 예비신혼은 입주 전 혼인을 증명하도록 해요. 그런데 현재 첨부 양식7은 총혼인7년 초과 시 무효라고 단정해요. 예비신혼의 기본 신청·세대구성 확인서는 필요하며, 재혼 등 혼인기간과 관련된 이 서약 문구의 적용 또는 수정 양식만 LH에 확인해요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=3&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a",
+              "label": "공고문 3쪽 보기",
+              "checkedAt": "2026-12-01"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=9&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a",
+              "label": "공고문 9쪽 보기",
+              "checkedAt": "2026-12-01"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446744",
+              "label": "예비신혼 신청확인서 · 혼인관계 서약",
+              "checkedAt": "2026-12-01"
+            }
+          ],
+          "documentIds": [
+            "premarried"
+          ],
+          "questionIds": []
+        }
+      ],
+      "summary": "지원 대상: 공고의 자격을 충족하는 대학생·미혼 청년, 신혼·예비신혼·한부모, 만 65세 이상, 주거급여 수급자가 대상이에요.\n지원 내용: 인천논현4·15와 서창14의 16·26·36㎡ 행복주택을 보증금과 월 임대료로 공급해요. 예비입주자 60명을 모집하며 입주까지 1년 이상 걸릴 수 있어요.",
+      "packageId": "gpt-20261201-c-9a1ee6e4",
+      "disposition": "PARTIAL",
+      "reviewedAt": "2026-12-01T14:06:58.373446+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": "SUMMARY_ONLY_EXPLICIT_EDIT",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "f6f4b26e-ed3c-493b-ac5c-bdaf6709e535",
+        "status": "PARTIAL",
+        "policy": "document-context-v1",
+        "sourceRevision": 6
+      }
+    },
+    {
+      "id": "9e8781d0-4df9-4c7a-ac32-9a56df0d6382",
+      "title": "충북혁신클러스터 통합공공임대(일자리연계형 지원주택)",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 4,
+      "version": 3,
+      "startDate": "2026-12-07",
+      "endDate": "2026-12-11",
+      "closed": false,
+      "blocked": true,
+      "questions": 24,
+      "documents": 47,
+      "schedules": 10,
+      "issues": [],
+      "summary": "지원 대상: 사업·근로소득이 있는 청년, 신혼·예비신혼부부, 6세 이하 자녀를 둔 한부모가족 또는 공고의 장기종사자가 신청해요. 무주택·소득·자산 기준도 충족해야 해요.\n지원 내용: 음성군 충북혁신클러스터의 통합공공임대 300호(일반 285호·주거약자용 15호)를 소득에 따라 시세의 35~90% 수준 임대료로 공급해요.",
+      "packageId": "gpt-20261201-root-9e8781d0",
+      "disposition": "PASS",
+      "reviewedAt": "2026-12-01T14:02:41.880577+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": null,
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "8db0d9f5-12c7-4112-85ef-692ea6a9f11a",
+        "status": "PARTIAL",
+        "policy": "document-context-v1",
+        "sourceRevision": 3
+      }
+    },
+    {
+      "id": "9e8e0d44-6a7b-4818-afb7-1250c70541d5",
+      "title": "[광주전남지역본부] 고령자 매입임대주택 예비입주자 모집",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 4,
+      "version": 3,
+      "startDate": "2026-12-07",
+      "endDate": "2026-12-11",
+      "closed": false,
+      "blocked": true,
+      "questions": 16,
+      "documents": 23,
+      "schedules": 4,
+      "issues": [],
+      "summary": "지원 대상: 광주 동·서·남·북·광산구 중 신청할 자치구에 거주하는 만 65세 이상 무주택 세대로, 수급자·지원대상 한부모 등 1순위 또는 소득·자산 기준을 충족하는 2순위 신청자가 대상이에요.\n지원 내용: 광주 고령자 매입임대를 시세의 40% 수준 임대료로 공급해요. 예비입주자는 순번에 따라 공가가 생기면 계약해요.",
+      "packageId": "gpt-20261201-a-9e8e0d44",
+      "disposition": "PASS",
+      "reviewedAt": "2026-12-01T13:51:47.47429+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": null,
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "00758dd5-f376-4158-9908-bc15366c26ff",
+        "status": "READY",
+        "policy": "document-context-v1",
+        "sourceRevision": 3
+      }
+    },
+    {
+      "id": "a87abeaf-2f59-47c5-a0a2-d3508377e0cf",
+      "title": "나주용산1 영구임대주택 예비입주자 모집 (입주자모집공고일 : 2026.11.30.)",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 4,
+      "version": 3,
+      "startDate": "2026-12-15",
+      "endDate": "2027-01-15",
+      "closed": false,
+      "blocked": true,
+      "questions": 15,
+      "documents": 31,
+      "schedules": 5,
+      "issues": [],
+      "summary": "지원 대상: 나주시에 거주하는 무주택 세대로, 수급자·지원대상 한부모 등 1순위 또는 소득·자산 기준을 충족하는 2순위 신청자가 대상이에요.\n지원 내용: 나주용산1 영구임대 예비입주자 26형 60명·31형 5명을 모집해요. 보증금과 월 임대료는 자격별 가군·나군 조건을 적용하며 공가와 순번에 따라 입주해요.",
+      "packageId": "gpt-20261201-a-a87abeaf",
+      "disposition": "PASS",
+      "reviewedAt": "2026-12-01T13:49:11.354646+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": null,
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "db979541-01f2-4938-8402-b58fe452e5f1",
+        "status": "READY",
+        "policy": "document-context-v1",
+        "sourceRevision": 3
+      }
+    },
+    {
+      "id": "ab0e7dbc-f3aa-4cd3-8c91-4b9951859f53",
+      "title": "[서울지역본부] 고령자 매입임대주택 예비입주자 모집공고",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 3,
+      "version": 2,
+      "startDate": "2026-12-21",
+      "endDate": "2026-12-23",
+      "closed": false,
+      "blocked": true,
+      "questions": 16,
+      "documents": 23,
+      "schedules": 6,
+      "issues": [],
+      "summary": "지원 대상: 강동·금천·은평구 중 신청할 자치구에 거주하는 만 65세 이상 무주택 세대로, 수급자·지원대상 한부모 등 1순위 또는 소득·자산 기준을 충족하는 2순위 신청자가 대상이에요.\n지원 내용: 서울 고령자 매입임대를 시세의 40% 수준 임대료로 공급해요. 예비입주자는 순번에 따라 공가가 생기면 계약해요.",
+      "packageId": "gpt-20261201-a-ab0e7dbc",
+      "disposition": "PASS",
+      "reviewedAt": "2026-12-01T13:49:11.990624+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": null,
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "7e9b0109-1815-4da2-8eee-d3d35f246882",
+        "status": "READY",
+        "policy": "document-context-v1",
+        "sourceRevision": 2
+      }
+    },
+    {
+      "id": "b23d1f7e-0203-4da4-9045-37d2b405a955",
+      "title": "완주삼례A-1 행복주택 입주자격완화 입주자 모집(동호지정,선계약후검증)",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 5,
+      "version": 4,
+      "startDate": "2026-12-10",
+      "endDate": null,
+      "closed": false,
+      "blocked": true,
+      "questions": 12,
+      "documents": 29,
+      "schedules": 4,
+      "issues": [],
+      "summary": "지원 대상: 공고의 자격을 갖춘 미혼 대학생·청년, 만 65세 이상, 주거급여 수급자가 대상이에요.\n지원 내용: 완주삼례A-1의 21B·26B 행복주택을 소득·총자산 제한 없이 공급해요. 대학생은 자동차가 없어야 하며 해당 유형의 자동차 기준은 유지돼요.",
+      "packageId": "gpt-20261201-c-b23d1f7e",
+      "disposition": "PASS",
+      "reviewedAt": "2026-12-01T14:20:44.481703+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": "SUMMARY_ONLY_EXPLICIT_EDIT",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "5bfbb4b7-4485-4e1c-aeb7-7c6513fad51b",
+        "status": "PARTIAL",
+        "policy": "document-context-v1",
+        "sourceRevision": 3
+      }
+    },
+    {
+      "id": "c105ba4d-d480-430d-965b-2b9d77d05068",
+      "title": "[정정공고][경기북부] 2026년 3차 신혼·신생아 매입임대Ⅰ예비입주자 모집 공고",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 5,
+      "version": 3,
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-03",
+      "closed": false,
+      "blocked": true,
+      "questions": 11,
+      "documents": 24,
+      "schedules": 6,
+      "issues": [],
+      "summary": "지원 대상: 소득·자산 기준을 충족하는 무주택 신혼·예비신혼·한부모·신생아·유자녀 혼인가구가 대상이에요.\n지원 내용: 신혼·신생아 매입임대Ⅰ을 시세의 30~40% 수준으로 공급해요. 자격을 유지하면 최장 20년 거주할 수 있어요.",
+      "packageId": "gpt-20261201-c105ba4d-d480-430d-965b-2b9d77d05068",
+      "disposition": "PASS",
+      "reviewedAt": "2026-12-01T13:49:12.951859+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": null,
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "6cb06588-afad-4818-b379-7ab6ab819ed1",
+        "status": "READY",
+        "policy": "document-context-v1",
+        "sourceRevision": 4
+      }
+    },
+    {
+      "id": "c9cd175b-09af-4665-aa2f-a1402cf926e3",
+      "title": "충북지역본부[음성군] 든든전세주택 입주자 모집공고(분양전환형)",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 3,
+      "version": 2,
+      "startDate": "2026-12-07",
+      "endDate": "2026-12-09",
+      "closed": false,
+      "blocked": true,
+      "questions": 11,
+      "documents": 19,
+      "schedules": 6,
+      "issues": [],
+      "summary": "지원 대상: 충북에 사는 성년 무주택 세대가 대상이에요. 입주 신청에는 소득·자산 제한이 없고 미성년 세대주는 공고의 예외를 확인해요.\n지원 내용: 음성 동문디이스트 든든전세주택을 시세의 90% 이하 전세로 공급해요. 6년 임대 후 분양전환 기회가 있고 우선 분양전환의 소득·자산 기준은 별도예요.",
+      "packageId": "gpt-20261201-c9cd175b-09af-4665-aa2f-a1402cf926e3",
+      "disposition": "PASS",
+      "reviewedAt": "2026-12-01T13:30:08.394491+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": null,
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "c0e3576b-dd9b-48d3-aeab-1b076511c76d",
+        "status": "READY",
+        "policy": "document-context-v1",
+        "sourceRevision": 2
+      }
+    },
+    {
+      "id": "cbc84bbe-ade4-4d31-892d-913cf335af3e",
+      "title": "대구금호5 국민임대주택 입주자격 완화 동호지정 입주자모집",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 5,
+      "version": 4,
+      "startDate": "2026-12-02",
+      "endDate": "2026-12-03",
+      "closed": false,
+      "blocked": true,
+      "questions": 10,
+      "documents": 18,
+      "schedules": 8,
+      "issues": [
+        {
+          "id": "child-document-scope",
+          "area": "DOCUMENT",
+          "title": "태아·입양 증빙 제출 대상 확인 필요",
+          "detail": "이번 공고는 소득·총자산 기준을 배제하지만 제출서류표는 소득 가구원수·소득자산 가산 목적의 임신·입양 증빙을 남겨 두었어요. 자동차 출생가산도 별도로 제시되지 않아 이 목적의 증빙 제출 필요 여부만 LH에 확인해야 해요. 다른 공통·해당 서류와 일정은 확인됐어요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=6&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed",
+              "label": "공고문 6쪽 보기",
+              "checkedAt": "2026-12-01"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=11&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed",
+              "label": "공고문 11쪽 보기",
+              "checkedAt": "2026-12-01"
+            }
+          ],
+          "documentIds": [
+            "pregnancy",
+            "adoption"
+          ],
+          "questionIds": [
+            "child-proof"
+          ]
+        }
+      ],
+      "summary": "지원 대상: 완화된 주택 보유 기준과 자동차 4,542만원 이하 기준을 충족하는 성년자가 대상이며, 미성년 세대주 예외가 있어요.\n지원 내용: 대구금호5의 26·33·46형 국민임대를 소득·총자산 제한 없이 공급해요.",
+      "packageId": "gpt-20261201-c-cbc84bbe",
+      "disposition": "PARTIAL",
+      "reviewedAt": "2026-12-01T14:22:48.879387+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": "SUMMARY_ONLY_EXPLICIT_EDIT",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "6ffd1915-6364-48e6-8a4b-5e28d0535aea",
+        "status": "PARTIAL",
+        "policy": "document-context-v1",
+        "sourceRevision": 3
+      }
+    },
+    {
+      "id": "cd96af71-515a-424d-96d2-b89d0cce7914",
+      "title": "속초청초1 영구임대 예비입주자 모집 공고",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 4,
+      "version": 3,
+      "startDate": "2026-12-14",
+      "endDate": "2026-12-16",
+      "closed": false,
+      "blocked": true,
+      "questions": 15,
+      "documents": 31,
+      "schedules": 5,
+      "issues": [],
+      "summary": "지원 대상: 속초시에 거주하는 무주택 세대로, 수급자·지원대상 한부모 등 1순위 또는 소득·자산 기준을 충족하는 2순위 신청자가 대상이에요.\n지원 내용: 속초청초1 영구임대 예비입주자 두 주택형 각 100명을 모집해요. 보증금과 월 임대료는 자격별 가군·나군 조건을 적용하며 공가와 순번에 따라 입주해요.",
+      "packageId": "gpt-20261201-a-cd96af71",
+      "disposition": "PASS",
+      "reviewedAt": "2026-12-01T13:49:13.44937+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": null,
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "2ce80d4c-2458-4f28-bec2-df5e0b43f008",
+        "status": "READY",
+        "policy": "document-context-v1",
+        "sourceRevision": 3
+      }
+    },
+    {
+      "id": "dcc70df8-fd62-40f5-b6a0-4081ab40f928",
+      "title": "[서울지역본부] 일반 매입임대주택 예비입주자 모집공고",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 3,
+      "version": 2,
+      "startDate": "2026-12-21",
+      "endDate": "2026-12-23",
+      "closed": false,
+      "blocked": true,
+      "questions": 16,
+      "documents": 28,
+      "schedules": 6,
+      "issues": [],
+      "summary": "지원 대상: 강동·강서·금천·노원·동대문·서대문·서초·성북·은평구 중 신청할 자치구에 거주하는 무주택 세대로, 수급자·지원대상 한부모 등 1순위 또는 소득·자산 기준을 충족하는 2순위 신청자가 대상이에요.\n지원 내용: 서울 일반 매입임대를 시세의 30% 수준 임대료로 공급해요. 예비입주자는 순번에 따라 공가가 생기면 계약해요.",
+      "packageId": "gpt-20261201-a-dcc70df8",
+      "disposition": "PASS",
+      "reviewedAt": "2026-12-01T13:49:13.996624+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": null,
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "6c06cf90-59c8-4653-9bab-781b3760438f",
+        "status": "READY",
+        "policy": "document-context-v1",
+        "sourceRevision": 2
+      }
+    },
+    {
+      "id": "f2154093-2988-41a1-ac01-9b0fdec9be3c",
+      "title": "[전남광주통합특별시] 일반 매입임대주택 예비입주자 모집 공고",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 4,
+      "version": 3,
+      "startDate": "2026-12-07",
+      "endDate": "2026-12-11",
+      "closed": false,
+      "blocked": true,
+      "questions": 16,
+      "documents": 28,
+      "schedules": 4,
+      "issues": [],
+      "summary": "지원 대상: 광주 동·서·남·북·광산구, 나주·목포·무안·순천·광양 중 신청할 시·군·구에 거주하는 무주택 세대로, 수급자·지원대상 한부모 등 1순위 또는 소득·자산 기준을 충족하는 2순위 신청자가 대상이에요.\n지원 내용: 전남·광주 일반 매입임대를 시세의 30% 수준 임대료로 공급해요. 예비입주자는 순번에 따라 공가가 생기면 계약해요.",
+      "packageId": "gpt-20261201-a-f2154093",
+      "disposition": "PASS",
+      "reviewedAt": "2026-12-01T13:56:26.331649+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": null,
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "266e6c39-226c-4200-b53c-3998f48bf33a",
+        "status": "READY",
+        "policy": "document-context-v1",
+        "sourceRevision": 3
+      }
+    },
+    {
+      "id": "f5349a2c-4d5d-4e4e-9738-a54962ffc7c8",
+      "title": "학익 SK VIEW(학익 1구역 주택재개발정비사업) 국민임대주택 입주자 모집 공고(당해 사업지구 철거민)",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 5,
+      "version": 4,
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-03",
+      "closed": false,
+      "blocked": true,
+      "questions": 11,
+      "documents": 17,
+      "schedules": 7,
+      "issues": [],
+      "summary": "지원 대상: 학익1구역 철거민·세입자 중 조합이 LH에 우선공급 대상자로 통보한 무주택 세대가 대상이에요. 일반 신청자는 신청할 수 없고 현장에서만 신청해요.\n지원 내용: 학익 SK VIEW 38㎡ 국민임대 80호를 보증금 26,915,000원·월 임대료 230,010원으로 공급해요.",
+      "packageId": "gpt-20261201-c-f5349a2c",
+      "disposition": "PASS",
+      "reviewedAt": "2026-12-01T14:23:01.463117+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": "SUMMARY_ONLY_EXPLICIT_EDIT",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "7620a0be-1de0-4bf0-9398-7c67bb95ae79",
+        "status": "READY",
+        "policy": "document-context-v1",
+        "sourceRevision": 3
+      }
+    },
+    {
+      "id": "f80876f9-1042-45b8-97e9-25da95021311",
+      "title": "서울가좌,휘경 행복주택 예비입주자 모집공고(2026.11.30)",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 4,
+      "version": 3,
+      "startDate": "2026-12-14",
+      "endDate": "2026-12-15",
+      "closed": false,
+      "blocked": true,
+      "questions": 24,
+      "documents": 46,
+      "schedules": 7,
+      "issues": [],
+      "summary": "지원 대상: 해당 소득·자산 기준을 갖춘 무주택 대학생·청년·신혼·예비신혼·한부모와 주거급여 수급자가 대상이에요.\n지원 내용: 서울가좌 16·29·36㎡와 서울휘경 14㎡ 행복주택의 예비입주자를 모집해요. 보증금과 월 임대료를 내며 대학생·청년은 최대 10년, 신혼·한부모는 자녀 유무에 따라 10·14년, 주거급여는 20년까지 거주할 수 있어요.",
+      "packageId": "gpt-20261201-f80876f9-1042-45b8-97e9-25da95021311",
+      "disposition": "PASS",
+      "reviewedAt": "2026-12-01T13:56:29.156108+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": null,
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "e747e97d-0241-435c-9c23-5a668ddaa3d1",
+        "status": "PARTIAL",
+        "policy": "document-context-v1",
+        "sourceRevision": 3
+      }
+    },
+    {
+      "id": "fa6398ed-6af7-40b9-895f-6d24f326768c",
+      "title": "영월주천 고령자복지주택 예비입주자 모집",
+      "guideReview": "PASS",
+      "basicReview": "PASS",
+      "revision": 4,
+      "version": 3,
+      "startDate": "2026-12-16",
+      "endDate": "2026-12-16",
+      "closed": false,
+      "blocked": true,
+      "questions": 13,
+      "documents": 20,
+      "schedules": 5,
+      "issues": [
+        {
+          "id": "age-boundary-date",
+          "area": "CONDITION",
+          "title": "출생일 경계 하루 확인 필요",
+          "detail": "공고일은 2026.11.26이고 만65세 이상을 요구하지만 3쪽은 1961.11.27(포함) 이전 출생이라고 적고 있어 1961.11.27 출생자에 한해 적용 여부가 엇갈려요. 다른 생일 구간은 이 충돌과 무관해요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69549848#page=3",
+              "label": "공고문 3쪽 보기",
+              "checkedAt": "2026-12-01"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [
+            "age-boundary"
+          ]
+        }
+      ],
+      "summary": "지원 대상: 만 65세 이상 무주택 세대 중 생계·의료 수급자 또는 보훈·소득 기준을 충족하고 생계·의료급여 수급자 선정기준의 소득인정액 이하인 가군 신청자가 대상이에요.\n지원 내용: 영월주천 26㎡ 고령자복지주택 예비입주자 20명을 모집해요. 고령자용 임대주택과 복지서비스를 함께 제공해요.",
+      "packageId": "gpt-20261201-a-fa6398ed",
+      "disposition": "PARTIAL",
+      "reviewedAt": "2026-12-01T13:49:43.666935+00:00",
+      "auditMatchesCurrentContent": true,
+      "latestAuditScope": null,
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "extraction": {
+        "id": "11c7807f-03f6-43d0-9864-ae4005a7248e",
+        "status": "READY",
+        "policy": "document-context-v1",
+        "sourceRevision": 3
+      }
+    }
+  ],
+  "publicBrowserCheck": "separate record",
+  "applicationResults": [
+    {
+      "run": "run-20261201T132934Z",
+      "mode": "apply",
+      "file": "c9cd175b-09af-4665-aa2f-a1402cf926e3.json",
+      "noticeId": "c9cd175b-09af-4665-aa2f-a1402cf926e3",
+      "verifiedSources": 5,
+      "disposition": "PASS",
+      "applied": true,
+      "questions": 11,
+      "documents": 19,
+      "unresolved": []
+    },
+    {
+      "run": "run-20261201T133309Z",
+      "mode": "apply",
+      "file": "8d2a925c-f8f4-4267-8cdc-ee217264b625.json",
+      "noticeId": "8d2a925c-f8f4-4267-8cdc-ee217264b625",
+      "verifiedSources": 5,
+      "disposition": "PARTIAL",
+      "applied": true,
+      "questions": 12,
+      "documents": 41,
+      "unresolved": [
+        "residence-history-city"
+      ]
+    },
+    {
+      "run": "run-20261201T140725Z",
+      "mode": "amend",
+      "file": "cbc84bbe-ade4-4d31-892d-913cf335af3e.json",
+      "noticeId": "cbc84bbe-ade4-4d31-892d-913cf335af3e",
+      "verifiedSources": 5,
+      "disposition": "PARTIAL",
+      "applied": true,
+      "questions": 10,
+      "documents": 18,
+      "unresolved": [
+        "child-document-scope"
+      ]
+    },
+    {
+      "run": "run-20261201T133822Z",
+      "mode": "apply",
+      "file": "475fe14b-f0df-4f73-aeec-93b1bca1cc97.json",
+      "noticeId": "475fe14b-f0df-4f73-aeec-93b1bca1cc97",
+      "verifiedSources": 4,
+      "disposition": "PASS",
+      "applied": true,
+      "questions": 12,
+      "documents": 41,
+      "unresolved": []
+    },
+    {
+      "run": "run-20261201T135738Z",
+      "mode": "amend",
+      "file": "63c4b388-f1f2-4551-ba9f-01567a8b177a.json",
+      "noticeId": "63c4b388-f1f2-4551-ba9f-01567a8b177a",
+      "verifiedSources": 3,
+      "disposition": "PASS",
+      "applied": true,
+      "questions": 8,
+      "documents": 15,
+      "unresolved": []
+    },
+    {
+      "run": "run-20261201T134141Z",
+      "mode": "apply",
+      "file": "705886fd-7584-40a4-93e0-52ae39d520fe.json",
+      "noticeId": "705886fd-7584-40a4-93e0-52ae39d520fe",
+      "verifiedSources": 4,
+      "disposition": "PASS",
+      "applied": true,
+      "questions": 13,
+      "documents": 40,
+      "unresolved": []
+    },
+    {
+      "run": "run-20261201T140725Z",
+      "mode": "amend",
+      "file": "7e24ebde-e0a4-4fe8-8ad1-ff267d1cee98.json",
+      "noticeId": "7e24ebde-e0a4-4fe8-8ad1-ff267d1cee98",
+      "verifiedSources": 14,
+      "disposition": "PARTIAL",
+      "applied": true,
+      "questions": 11,
+      "documents": 21,
+      "unresolved": [
+        "prebusiness-code-date"
+      ]
+    },
+    {
+      "run": "run-20261201T140725Z",
+      "mode": "amend",
+      "file": "987a184e-505d-4a94-9487-b8bd8e0a1c56.json",
+      "noticeId": "987a184e-505d-4a94-9487-b8bd8e0a1c56",
+      "verifiedSources": 9,
+      "disposition": "PARTIAL",
+      "applied": true,
+      "questions": 16,
+      "documents": 36,
+      "unresolved": [
+        "selection-stage"
+      ]
+    },
+    {
+      "run": "run-20261201T140725Z",
+      "mode": "amend",
+      "file": "b23d1f7e-0203-4da4-9045-37d2b405a955.json",
+      "noticeId": "b23d1f7e-0203-4da4-9045-37d2b405a955",
+      "verifiedSources": 5,
+      "disposition": "PASS",
+      "applied": true,
+      "questions": 12,
+      "documents": 29,
+      "unresolved": []
+    },
+    {
+      "run": "run-20261201T140725Z",
+      "mode": "amend",
+      "file": "f5349a2c-4d5d-4e4e-9738-a54962ffc7c8.json",
+      "noticeId": "f5349a2c-4d5d-4e4e-9738-a54962ffc7c8",
+      "verifiedSources": 6,
+      "disposition": "PASS",
+      "applied": true,
+      "questions": 11,
+      "documents": 17,
+      "unresolved": []
+    },
+    {
+      "run": "run-20261201T134740Z",
+      "mode": "apply",
+      "file": "33e9f845-e2c2-4f31-b981-9e9c5f537e05.json",
+      "noticeId": "33e9f845-e2c2-4f31-b981-9e9c5f537e05",
+      "verifiedSources": 10,
+      "disposition": "PARTIAL",
+      "applied": true,
+      "questions": 16,
+      "documents": 31,
+      "unresolved": [
+        "car-child-one-conflict",
+        "application-form-residence-label"
+      ]
+    },
+    {
+      "run": "run-20261201T140725Z",
+      "mode": "amend",
+      "file": "4788eb85-ca45-4713-b7a3-25032a4654b0.json",
+      "noticeId": "4788eb85-ca45-4713-b7a3-25032a4654b0",
+      "verifiedSources": 8,
+      "disposition": "PARTIAL",
+      "applied": true,
+      "questions": 16,
+      "documents": 31,
+      "unresolved": [
+        "duplicate-form"
+      ]
+    },
+    {
+      "run": "run-20261201T134740Z",
+      "mode": "apply",
+      "file": "4e1d6d79-21c7-43b4-b119-5826332c02ef.json",
+      "noticeId": "4e1d6d79-21c7-43b4-b119-5826332c02ef",
+      "verifiedSources": 10,
+      "disposition": "PARTIAL",
+      "applied": true,
+      "questions": 16,
+      "documents": 31,
+      "unresolved": [
+        "car-child-one-conflict"
+      ]
+    },
+    {
+      "run": "run-20261201T134740Z",
+      "mode": "apply",
+      "file": "5209f989-b5dc-46fa-9531-ffc4b4ae0451.json",
+      "noticeId": "5209f989-b5dc-46fa-9531-ffc4b4ae0451",
+      "verifiedSources": 4,
+      "disposition": "PASS",
+      "applied": true,
+      "questions": 15,
+      "documents": 34,
+      "unresolved": []
+    },
+    {
+      "run": "run-20261201T134740Z",
+      "mode": "apply",
+      "file": "52d32edb-ecae-4129-9d49-80d99061039e.json",
+      "noticeId": "52d32edb-ecae-4129-9d49-80d99061039e",
+      "verifiedSources": 5,
+      "disposition": "PASS",
+      "applied": true,
+      "questions": 11,
+      "documents": 24,
+      "unresolved": []
+    },
+    {
+      "run": "run-20261201T134740Z",
+      "mode": "apply",
+      "file": "5a02e182-4f20-4d97-addd-2ac02094676f.json",
+      "noticeId": "5a02e182-4f20-4d97-addd-2ac02094676f",
+      "verifiedSources": 4,
+      "disposition": "PASS",
+      "applied": true,
+      "questions": 11,
+      "documents": 18,
+      "unresolved": []
+    },
+    {
+      "run": "run-20261201T134740Z",
+      "mode": "apply",
+      "file": "89a79bf0-4396-4926-9131-7411fab8a204.json",
+      "noticeId": "89a79bf0-4396-4926-9131-7411fab8a204",
+      "verifiedSources": 3,
+      "disposition": "PASS",
+      "applied": true,
+      "questions": 12,
+      "documents": 41,
+      "unresolved": []
+    },
+    {
+      "run": "run-20261201T134740Z",
+      "mode": "apply",
+      "file": "a87abeaf-2f59-47c5-a0a2-d3508377e0cf.json",
+      "noticeId": "a87abeaf-2f59-47c5-a0a2-d3508377e0cf",
+      "verifiedSources": 3,
+      "disposition": "PASS",
+      "applied": true,
+      "questions": 15,
+      "documents": 31,
+      "unresolved": []
+    },
+    {
+      "run": "run-20261201T134740Z",
+      "mode": "apply",
+      "file": "ab0e7dbc-f3aa-4cd3-8c91-4b9951859f53.json",
+      "noticeId": "ab0e7dbc-f3aa-4cd3-8c91-4b9951859f53",
+      "verifiedSources": 4,
+      "disposition": "PASS",
+      "applied": true,
+      "questions": 16,
+      "documents": 23,
+      "unresolved": []
+    },
+    {
+      "run": "run-20261201T134740Z",
+      "mode": "apply",
+      "file": "c105ba4d-d480-430d-965b-2b9d77d05068.json",
+      "noticeId": "c105ba4d-d480-430d-965b-2b9d77d05068",
+      "verifiedSources": 5,
+      "disposition": "PASS",
+      "applied": true,
+      "questions": 11,
+      "documents": 24,
+      "unresolved": []
+    },
+    {
+      "run": "run-20261201T134740Z",
+      "mode": "apply",
+      "file": "cd96af71-515a-424d-96d2-b89d0cce7914.json",
+      "noticeId": "cd96af71-515a-424d-96d2-b89d0cce7914",
+      "verifiedSources": 3,
+      "disposition": "PASS",
+      "applied": true,
+      "questions": 15,
+      "documents": 31,
+      "unresolved": []
+    },
+    {
+      "run": "run-20261201T134740Z",
+      "mode": "apply",
+      "file": "dcc70df8-fd62-40f5-b6a0-4081ab40f928.json",
+      "noticeId": "dcc70df8-fd62-40f5-b6a0-4081ab40f928",
+      "verifiedSources": 4,
+      "disposition": "PASS",
+      "applied": true,
+      "questions": 16,
+      "documents": 28,
+      "unresolved": []
+    },
+    {
+      "run": "run-20261201T134740Z",
+      "mode": "apply",
+      "file": "fa6398ed-6af7-40b9-895f-6d24f326768c.json",
+      "noticeId": "fa6398ed-6af7-40b9-895f-6d24f326768c",
+      "verifiedSources": 3,
+      "disposition": "PARTIAL",
+      "applied": true,
+      "questions": 13,
+      "documents": 20,
+      "unresolved": [
+        "age-boundary-date"
+      ]
+    },
+    {
+      "run": "run-20261201T140725Z",
+      "mode": "amend",
+      "file": "5732d39c-4228-4c20-b490-cee28bf8e642.json",
+      "noticeId": "5732d39c-4228-4c20-b490-cee28bf8e642",
+      "verifiedSources": 10,
+      "disposition": "PASS",
+      "applied": true,
+      "questions": 20,
+      "documents": 34,
+      "unresolved": []
+    },
+    {
+      "run": "run-20261201T135054Z",
+      "mode": "apply",
+      "file": "7be845b5-413d-40fa-ba6b-d8c159867607.json",
+      "noticeId": "7be845b5-413d-40fa-ba6b-d8c159867607",
+      "verifiedSources": 4,
+      "disposition": "PASS",
+      "applied": true,
+      "questions": 16,
+      "documents": 23,
+      "unresolved": []
+    },
+    {
+      "run": "run-20261201T135738Z",
+      "mode": "amend",
+      "file": "9e8781d0-4df9-4c7a-ac32-9a56df0d6382.json",
+      "noticeId": "9e8781d0-4df9-4c7a-ac32-9a56df0d6382",
+      "verifiedSources": 10,
+      "disposition": "PASS",
+      "applied": true,
+      "questions": 24,
+      "documents": 47,
+      "unresolved": []
+    },
+    {
+      "run": "run-20261201T135054Z",
+      "mode": "apply",
+      "file": "9e8e0d44-6a7b-4818-afb7-1250c70541d5.json",
+      "noticeId": "9e8e0d44-6a7b-4818-afb7-1250c70541d5",
+      "verifiedSources": 8,
+      "disposition": "PASS",
+      "applied": true,
+      "questions": 16,
+      "documents": 23,
+      "unresolved": []
+    },
+    {
+      "run": "run-20261201T135556Z",
+      "mode": "apply",
+      "file": "f2154093-2988-41a1-ac01-9b0fdec9be3c.json",
+      "noticeId": "f2154093-2988-41a1-ac01-9b0fdec9be3c",
+      "verifiedSources": 13,
+      "disposition": "PASS",
+      "applied": true,
+      "questions": 16,
+      "documents": 28,
+      "unresolved": []
+    },
+    {
+      "run": "run-20261201T135556Z",
+      "mode": "apply",
+      "file": "f80876f9-1042-45b8-97e9-25da95021311.json",
+      "noticeId": "f80876f9-1042-45b8-97e9-25da95021311",
+      "verifiedSources": 6,
+      "disposition": "PASS",
+      "applied": true,
+      "questions": 24,
+      "documents": 46,
+      "unresolved": []
+    },
+    {
+      "run": "run-20261201T140624Z",
+      "mode": "apply",
+      "file": "9a1ee6e4-2572-4ffe-9527-c063c366652b.json",
+      "noticeId": "9a1ee6e4-2572-4ffe-9527-c063c366652b",
+      "verifiedSources": 12,
+      "disposition": "PARTIAL",
+      "applied": true,
+      "questions": 27,
+      "documents": 37,
+      "unresolved": [
+        "child-uplift-scope",
+        "premarriage-form"
+      ]
+    }
+  ],
+  "summaryResults": [
+    {
+      "run": "run-20261201T142508Z",
+      "mode": "summary",
+      "noticeId": "4788eb85-ca45-4713-b7a3-25032a4654b0",
+      "applied": true,
+      "disposition": "PARTIAL",
+      "verifiedFiles": 7
+    },
+    {
+      "run": "run-20261201T142508Z",
+      "mode": "summary",
+      "noticeId": "5732d39c-4228-4c20-b490-cee28bf8e642",
+      "applied": true,
+      "disposition": "PASS",
+      "verifiedFiles": 9
+    },
+    {
+      "run": "run-20261201T142508Z",
+      "mode": "summary",
+      "noticeId": "7e24ebde-e0a4-4fe8-8ad1-ff267d1cee98",
+      "applied": true,
+      "disposition": "PARTIAL",
+      "verifiedFiles": 13
+    },
+    {
+      "run": "run-20261201T142508Z",
+      "mode": "summary",
+      "noticeId": "987a184e-505d-4a94-9487-b8bd8e0a1c56",
+      "applied": true,
+      "disposition": "PARTIAL",
+      "verifiedFiles": 8
+    },
+    {
+      "run": "run-20261201T142508Z",
+      "mode": "summary",
+      "noticeId": "9a1ee6e4-2572-4ffe-9527-c063c366652b",
+      "applied": true,
+      "disposition": "PARTIAL",
+      "verifiedFiles": 11
+    },
+    {
+      "run": "run-20261201T142508Z",
+      "mode": "summary",
+      "noticeId": "b23d1f7e-0203-4da4-9045-37d2b405a955",
+      "applied": true,
+      "disposition": "PASS",
+      "verifiedFiles": 4
+    },
+    {
+      "run": "run-20261201T142508Z",
+      "mode": "summary",
+      "noticeId": "cbc84bbe-ade4-4d31-892d-913cf335af3e",
+      "applied": true,
+      "disposition": "PARTIAL",
+      "verifiedFiles": 4
+    },
+    {
+      "run": "run-20261201T142508Z",
+      "mode": "summary",
+      "noticeId": "f5349a2c-4d5d-4e4e-9738-a54962ffc7c8",
+      "applied": true,
+      "disposition": "PASS",
+      "verifiedFiles": 5
+    },
+    {
+      "run": "run-20261201T142508Z",
+      "mode": "summary",
+      "noticeId": "5209f989-b5dc-46fa-9531-ffc4b4ae0451",
+      "applied": true,
+      "disposition": "PASS",
+      "verifiedFiles": 3
+    }
+  ]
+}
