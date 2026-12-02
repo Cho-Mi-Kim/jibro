@@ -84,6 +84,35 @@ class ListPayloadIntegrationTest {
     }
 
     @Test
+    void reviewedOpenEndedDescriptionHasTheSameStatusAndTimingInListAndDetail() {
+        var id = notice("rolling-description-" + UUID.randomUUID());
+        var c = notices.content(id);
+        var entity = notices.entity(id);
+        var starts = LocalDate.now(ZoneId.of("Asia/Seoul")).plusDays(8);
+        entity.startDate = starts;
+        entity.endDate = null;
+        entity.applicationStartAt = starts.atTime(10, 0).atZone(ZoneId.of("Asia/Seoul")).toInstant();
+        entity.applicationEndAt = null;
+        var source = new Evidence("공고문 12쪽", "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333", "2026-12-02");
+        var session = new ScheduleTemplate("start", "신청 접수 시작", starts + "T10:00", source,
+                "모집 완료 시 마감 · 월~목 10:00~16:00, 점심 12:00~13:00 제외");
+        entity.content = json.writeValueAsString(new Content(c.summary(), c.evidence(), c.attachments(),
+                c.questions(), c.documents(), List.of(session), List.of()));
+        entities.flush();
+        entities.clear();
+        var detail = notices.notice(id);
+        var item = notices.listByIds(List.of(id)).get(0);
+        assertEquals("UPCOMING", detail.status());
+        assertEquals(detail.status(), item.status());
+        assertEquals(detail.applicationTiming(), item.applicationTiming());
+        assertTrue(item.applicationTiming().untilFilled());
+        assertEquals(entity.applicationStartAt, item.applicationTiming().nextChangeAt());
+        assertEquals("AVAILABLE", item.guideState());
+        assertFalse(item.partialGuidance());
+        assertFalse(detail.questions().isEmpty());
+    }
+
+    @Test
     void preparationListContainsOnlyOwnedActiveMetadataWhileSelectedDetailKeepsAnswersAndNotes() {
         String owner = user();
         String other = user();

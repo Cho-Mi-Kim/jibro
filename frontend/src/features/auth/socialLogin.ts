@@ -11,9 +11,17 @@ export const socialLogin = {
                     : '/my'),
         ),
     savedReturnTo: () => safeReturn(sessionStorage.getItem(returnToKey)),
-    start: (provider: 'google' | 'kakao', returnTo: string) => {
+    start: (
+        provider: 'google' | 'kakao',
+        returnTo: string,
+        keepSignedIn = false,
+    ) => {
         sessionStorage.setItem(returnToKey, safeReturn(returnTo));
-        window.location.assign('/oauth2/authorization/' + provider);
+        window.location.assign(
+            '/oauth2/authorization/' +
+                provider +
+                (keepSignedIn ? '?keepSignedIn=true' : ''),
+        );
     },
     clearReturnTo: () => sessionStorage.removeItem(returnToKey),
 };

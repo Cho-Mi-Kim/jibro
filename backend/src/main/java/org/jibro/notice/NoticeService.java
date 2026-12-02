@@ -17,12 +17,15 @@ public class NoticeService {
     private final NoticeQueryRepository queries;
     private final ObjectMapper json;
     private final NoticeAuditRepository audit;
+    private final org.jibro.notice.station.StationAccessRepository stationAccess;
 
-    public NoticeService(NoticeRepository repo, NoticeQueryRepository queries, ObjectMapper json, NoticeAuditRepository audit) {
+    public NoticeService(NoticeRepository repo, NoticeQueryRepository queries, ObjectMapper json, NoticeAuditRepository audit,
+                         org.jibro.notice.station.StationAccessRepository stationAccess) {
         this.repo = repo;
         this.queries = queries;
         this.json = json;
         this.audit = audit;
+        this.stationAccess = stationAccess;
     }
 
     public Content content(UUID id) {
@@ -65,8 +68,9 @@ public class NoticeService {
         Content c = json.readValue(n.content, Content.class);
         String state = guideState(n.changeReview, n.guideReview);
         var timing = new ApplicationPeriod.Window(n.applicationStartAt, n.applicationEndAt);
+        boolean untilFilled = OpenEndedApplication.confirmed(c.schedules());
         String status = c.applicationClosure() == null && !n.sourceClosed && !n.serviceClosed
-                ? ApplicationPeriod.status(n.startDate, n.endDate, timing, now) : "CLOSED";
+                ? ApplicationPeriod.status(n.startDate, n.endDate, timing, now, untilFilled) : "CLOSED";
         boolean ready = n.basicReview.equals("PASS") && state.equals("AVAILABLE");
         boolean normal = n.lifecycleState.equals("NORMAL");
         boolean showSummaries = ready && !admin && !n.serviceExcluded
@@ -91,11 +95,12 @@ public class NoticeService {
                         n.lifecycleEvidence == null ? null : json.readValue(n.lifecycleEvidence, Evidence.class),
                         n.lifecycleCheckedAt, n.lifecycleRevision),
                 new ApplicationTiming(timing.startsAt(), timing.endsAt(),
-                        c.applicationClosure() == null && !n.sourceClosed && !n.serviceClosed ? ApplicationPeriod.nextChange(n.startDate, n.endDate, timing, now) : null,
-                        c.schedules().stream().anyMatch(s -> ApplicationTiming.UNTIL_FILLED_SESSION.equals(s.title()))),
+                        c.applicationClosure() == null && !n.sourceClosed && !n.serviceClosed ? ApplicationPeriod.nextChange(n.startDate, n.endDate, timing, now, untilFilled) : null,
+                        untilFilled),
                 ready || admin ? c.reviewIssues() : List.of(), documents,
                 showSummaries ? NoticeQualificationSummary.from(summary, c.questions()) : null,
-                showSummaries ? NoticeDocumentSummary.from(c) : null);
+                showSummaries ? NoticeDocumentSummary.from(c) : null,
+                stationAccess.publicFor(List.of(n.id), now).getOrDefault(n.id, List.of()));
     }
 
     private boolean reviewedBeforeDeadline(NoticeEntity n, Content c, Instant now) {
@@ -128,25 +133,26 @@ public class NoticeService {
 
     private List<NoticeListItem> listItems(List<NoticeListSource> items, Instant now) {
         var verified = queries.verifiedRegions(items.stream().map(NoticeListSource::id).toList());
+        var access = stationAccess.publicFor(items.stream().map(NoticeListSource::id).toList(), now);
         return items.stream().map(value -> listItem(value, now,
-                SupplyRegionNames.display(value.region(), verified.getOrDefault(value.id(), List.of())))).toList();
+                SupplyRegionNames.display(value.region(), verified.getOrDefault(value.id(), List.of())), access.getOrDefault(value.id(), List.of()))).toList();
     }
 
     private static String guideState(boolean changed, String review) {
         return changed ? "CHANGE_REVIEW" : review.equals("PASS") ? "AVAILABLE" : review.equals("UNSUPPORTED") ? "UNSUPPORTED" : "REVIEWING";
     }
 
-    private NoticeListItem listItem(NoticeListSource n, Instant now, String region) {
+    private NoticeListItem listItem(NoticeListSource n, Instant now, String region, List<org.jibro.notice.station.StationAccess> access) {
         var timing = new ApplicationPeriod.Window(n.startsAt(), n.endsAt());
         String state = guideState(n.changeReview(), n.guideReview());
         return new NoticeListItem(n.id().toString(), n.title(), n.agency(), region, n.type(),
-                n.officiallyClosed() ? "CLOSED" : ApplicationPeriod.status(n.startDate(), n.endDate(), timing, now),
+                n.officiallyClosed() ? "CLOSED" : ApplicationPeriod.status(n.startDate(), n.endDate(), timing, now, n.untilFilled()),
                 n.startDate(), n.endDate(), n.publishedDate(), state, state.equals("AVAILABLE") && n.partialGuidance(), n.collectedAt(),
                 new NoticeLifecycle(n.lifecycleState(), n.lifecycleReason(),
                         n.lifecycleEvidence() == null ? null : json.readValue(n.lifecycleEvidence(), Evidence.class),
                         n.lifecycleCheckedAt(), n.lifecycleRevision()),
                 new ApplicationTiming(n.startsAt(), n.endsAt(), n.officiallyClosed() ? null
-                        : ApplicationPeriod.nextChange(n.startDate(), n.endDate(), timing, now), n.untilFilled()));
+                        : ApplicationPeriod.nextChange(n.startDate(), n.endDate(), timing, now, n.untilFilled()), n.untilFilled()), access);
     }
 
     public Map<String, List<String>> filters() {

@@ -318,6 +318,14 @@ export async function demoRequest<T>(
                 reviews.find((r) => r.id === n.id)?.basic === 'PASS',
         );
         if (!notice) throw new ApiError(404, '공고를 찾을 수 없습니다.');
+        if (parts[2] === 'housing-supply')
+            return {
+                noticeId: notice.id,
+                checkedAt: null,
+                state: 'UNAVAILABLE',
+                sourceUrl: null,
+                units: [],
+            } as T;
         result = notice.canStart
             ? { ...notice, schedules: demoSchedules(notice) }
             : notice;

@@ -127,6 +127,8 @@ export function NoticeFilters({ regions, types, params, onApply }: Props) {
         const next = new URLSearchParams(params);
         next.delete(key);
         values.forEach((v) => next.append(key, v));
+        if (key === 'region')
+            next.set('regionScope', values.length ? 'custom' : 'all');
         next.set('page', '0');
         onApply(next);
     }
@@ -193,6 +195,7 @@ export function NoticeFilters({ regions, types, params, onApply }: Props) {
                         onClick={() => {
                             const next = new URLSearchParams(params);
                             groups.forEach((item) => next.delete(item.key));
+                            next.set('regionScope', 'all');
                             next.set('page', '0');
                             onApply(next);
                         }}

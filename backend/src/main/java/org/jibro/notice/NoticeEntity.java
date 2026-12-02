@@ -35,6 +35,8 @@ public class NoticeEntity {
     LocalDate startDate, endDate, publishedDate;
     Instant applicationStartAt, applicationEndAt;
     Instant basicCheckedAt, guideCheckedAt, collectedAt;
+    @Column(insertable = false, updatable = false)
+    Instant firstListedAt;
     int version = 1;
     int revision = 1;
     @Column(name = "basic_review")

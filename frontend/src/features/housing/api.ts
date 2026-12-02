@@ -39,11 +39,11 @@ export const api = {
         setToken(result.accessToken);
         return result.user;
     },
-    login: async (email: string, password: string) => {
+    login: async (email: string, password: string, keepSignedIn = false) => {
         const result = await call<{ accessToken: string; user: User }>(
             '/auth/login',
             'POST',
-            { email, password },
+            { email, password, keepSignedIn },
         );
         setToken(result.accessToken);
         return result.user;

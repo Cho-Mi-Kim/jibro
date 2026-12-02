@@ -4,9 +4,11 @@ import { Link, useLocation, useSearchParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../features/housing/api';
 import {
-    regionFilterLabel,
     regionFilterOptions,
+    preferredRegionOptions,
 } from '../features/housing/noticeRegions';
+import { useSession } from '../features/auth/useSession';
+import { preferredNoticeFilters } from '../features/housing/preferredNoticeFilters';
 import { noticeListRefreshInterval } from '../features/housing/noticeRefresh';
 import { Button, Card, State } from '../shared/ui/ui';
 import { Icon } from '../shared/ui/Icon';
@@ -28,14 +30,11 @@ export function NoticesPage() {
     const controls = useRef<HTMLDivElement>(null);
     useNoticeToolbarOffset(controls);
     const [searchParams, setParams] = useSearchParams();
-    const params = new URLSearchParams(searchParams);
-    const regions = params.getAll('region');
-    if (regions.length) {
-        params.delete('region');
-        for (const region of new Set(regions.map(regionFilterLabel))) {
-            params.append('region', region);
-        }
-    }
+    const { user, loading: sessionLoading } = useSession();
+    const { params, usesPreferred } = preferredNoticeFilters(
+        searchParams,
+        user?.preferredRegions,
+    );
     const filters = useQuery({
         queryKey: ['notice-filters'],
         queryFn: api.filters,
@@ -43,6 +42,7 @@ export function NoticesPage() {
     });
     const normalized = new URLSearchParams(params);
     normalized.delete('appearance');
+    normalized.delete('regionScope');
     const sort = params.get('sort') || DEFAULT_NOTICE_SORT;
     normalized.set('sort', sort);
     const page = Math.max(0, Math.floor(Number(params.get('page')) || 0));
@@ -51,6 +51,7 @@ export function NoticesPage() {
     const query = useQuery({
         queryKey: ['notices', normalized.toString()],
         queryFn: () => api.notices(normalized.toString()),
+        enabled: !sessionLoading,
         staleTime: 15_000,
         refetchInterval: (query) =>
             noticeListRefreshInterval(query.state.data?.items ?? []),
@@ -108,7 +109,7 @@ export function NoticesPage() {
         return () => cancelAnimationFrame(frame);
     }, [state, key, query.isSuccess, position]);
     function change(key: string, value: string) {
-        const next = new URLSearchParams(params);
+        const next = new URLSearchParams(searchParams);
         if (value) next.set(key, value);
         else next.delete(key);
         next.set('page', '0');
@@ -125,7 +126,7 @@ export function NoticesPage() {
         preparePageChange(nextPage);
         clear();
         setPreview(null);
-        const next = new URLSearchParams(params);
+        const next = new URLSearchParams(searchParams);
         next.set('page', String(nextPage));
         setParams(next);
     }
@@ -204,13 +205,41 @@ export function NoticesPage() {
                             />
                         </form>
                         <NoticeFilters
-                            regions={regionFilterOptions(
-                                filters.data?.regions ?? [],
-                            )}
+                            regions={regionFilterOptions([
+                                ...preferredRegionOptions,
+                                ...(filters.data?.regions ?? []),
+                            ])}
                             types={filters.data?.types ?? []}
                             params={params}
-                            onApply={setParams}
+                            onApply={(next) => {
+                                if (usesPreferred && !next.has('regionScope'))
+                                    next.delete('region');
+                                setParams(next);
+                            }}
                         />
+                        {usesPreferred && (
+                            <div className={styles.preferred}>
+                                <span>
+                                    관심 지역 ·{' '}
+                                    {user?.preferredRegions?.join('·')} (전국
+                                    모집 포함)
+                                </span>
+                                <Link to="/settings">수정</Link>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        const next = new URLSearchParams(
+                                            searchParams,
+                                        );
+                                        next.set('regionScope', 'all');
+                                        next.set('page', '0');
+                                        setParams(next);
+                                    }}
+                                >
+                                    전체 공고 보기
+                                </button>
+                            </div>
+                        )}
                         {filters.error && (
                             <State
                                 error={filters.error}
@@ -284,7 +313,9 @@ export function NoticesPage() {
                 {query.data?.items.length === 0 && (
                     <Card>
                         <h2>조건에 맞는 공고가 없어요</h2>
-                        <Button onClick={() => setParams({})}>
+                        <Button
+                            onClick={() => setParams({ regionScope: 'all' })}
+                        >
                             검색 조건 초기화
                         </Button>
                         <a

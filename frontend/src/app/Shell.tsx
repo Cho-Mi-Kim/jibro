@@ -3,7 +3,7 @@ import { memberApi } from '../features/member/memberApi';
 import { ForegroundAlerts } from '../features/member/ForegroundAlerts';
 import { AlertSettingsControl } from '../features/member/AlertSettingsControl';
 import { bindClasses } from '../shared/styles/classes';
-import { useEffect, useRef, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useRef, type ReactNode } from 'react';
 import {
     Link,
     NavLink,
@@ -22,6 +22,11 @@ import shellClasses from './Shell.module.css';
 import { SiteFooter } from '../features/site/SiteFooter';
 
 const cx = bindClasses(shellClasses);
+const RegionOnboarding = lazy(() =>
+    import('../features/member/RegionSettings').then((module) => ({
+        default: module.RegionOnboarding,
+    })),
+);
 
 const tabs: [string, string, IconName][] = [
     ['/', '홈', 'home'],
@@ -100,6 +105,11 @@ export function Shell({ children }: { children: ReactNode }) {
                 본문으로 바로가기
             </a>
             <ForegroundAlerts inbox={inbox.data} />
+            {user?.regionPromptPending && !user.trial && (
+                <Suspense fallback={null}>
+                    <RegionOnboarding />
+                </Suspense>
+            )}
             <header
                 data-guide-header={location.pathname === '/guide' || undefined}
                 data-notice-header={

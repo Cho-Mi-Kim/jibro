@@ -1,0 +1,2170 @@
+{
+  "packageId": "gpt-20261201-f80876f9-1042-45b8-97e9-25da95021311",
+  "noticeId": "f80876f9-1042-45b8-97e9-25da95021311",
+  "revision": 3,
+  "extractionId": "e747e97d-0241-435c-9c23-5a668ddaa3d1",
+  "disposition": "PASS",
+  "reviewNotes": "AI_ASSISTED_EDITORIAL · GPT 일회 원문 대조. 2026.11.30 모집 PDF 1~23쪽의 자격·예외·서류·일정과 26·30쪽 거주/입주 사항, HWPX 대응 항목 및 ZIP 6개 서식을 대조했습니다. 학생·청년의 본인 무주택과 세대 소득 범위를 구분하고, 학생·청년·신혼 1순위만 모집한다는 지역 제한을 반영했습니다. 주거급여의 금융·자산 서식 면제와 휘경14B 주거약자 증빙, 입복학·예비신혼·태아의 입주 전 추가 제출을 연결했습니다. 가좌 팸플릿은 2016.03, 휘경 팸플릿은 2025.08.21 기준이므로 과거 자격·신청 방법을 이번 모집에 적용하지 않았습니다. 최신 공고의 현장 신청 허용과 10년 거주 등 명시 기준을 사용했습니다.",
+  "unresolvedFindings": [],
+  "sourceReviews": [
+    {
+      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021145&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+      "sha256": "f7b63f61eb23cf79f9aeb2d573ca23b6ee01f36f627e18825d8050c60226af8e",
+      "label": "공식 상세 본문",
+      "role": "OFFICIAL_DETAIL",
+      "reviewNotes": "공식 상세의 12/14~15 신청, 12/22~24 서류, 2027/3/31 발표 및 이번 모집 식별자를 대조했습니다. 현장 접수 예외와 시각은 상세 모집공고를 사용했습니다. 동일한 공식 상세 본문 항목을 재확인했으며 HTML 원시 바이트만 갱신되어 현재 스냅샷 해시로 연결했어요."
+    },
+    {
+      "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619483",
+      "sha256": "6f13d30cfe7adab0b8953b330fc05986ae4e6d623fb7e1ef533fbd704ace90d2",
+      "label": "서울가좌.휘경행복주택_예비자모집(261130공고).hwpx",
+      "role": "CURRENT_OFFICIAL_ATTACHMENT",
+      "reviewNotes": "HWPX에서 2026.11.30 기준, 대학·청년·신혼 1순위만 모집, 신청/서류 기간, 대학·청년 본인 무주택, 주거급여 금융·자산 서류 면제, 휘경14B 공급 표가 같은 PDF와 일치함을 확인했습니다."
+    },
+    {
+      "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489",
+      "sha256": "9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+      "label": "서울가좌.휘경행복주택_예비자모집(261130공고).pdf",
+      "role": "CURRENT_OFFICIAL_ATTACHMENT",
+      "reviewNotes": "모집 PDF의 유형별 자격, 가족 범위, 출생 가산 금액·30% 우선배정, 필수/조건 서류, 현장 예외, 등기 소인 마감, 개별 계약 순번 및 원문 예외를 읽어 실제 질문·문서·일정으로 작성했습니다. 순위와 일반 공급 모집단위를 구분했습니다."
+    },
+    {
+      "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69602786",
+      "sha256": "67a0d44af7cc05fda495cc1ab0a077c034a98cd25ccb030a34232fdb8b7b7593",
+      "label": "서울가좌행복주택팸플릿.pdf",
+      "role": "CURRENT_OFFICIAL_ATTACHMENT",
+      "reviewNotes": "9MB 원본을 다시 확보한 native 12쪽을 확인했습니다. 1쪽 발행 2016.03, 3쪽에는 당시 6년 거주·혼인5년·옛 소득/자산 자격이 있으므로 2026 모집 판단에 사용하지 않았습니다. 단지·평면·마감재 참고 첨부로만 보존했습니다. 기존 FAILED는 파일 내용 자체를 읽지 못했다는 뜻으로 유지하지 않습니다."
+    },
+    {
+      "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69602816",
+      "sha256": "ffcb03c01e7ba4301866519eea19900ddcad83a46b35b38d1521e128d8bff0a1",
+      "label": "서울휘경행복주택팜플렛.pdf",
+      "role": "CURRENT_OFFICIAL_ATTACHMENT",
+      "reviewNotes": "10MB 원본 native 8쪽을 확인했습니다. 3쪽에서 2025.08.21 모집 기준을 확인했으므로 인터넷 전용 등 과거 신청 안내를 2026.11.30 공고에 덮어쓰지 않았습니다. 단지·평면·시설 설명 참고 첨부로 보존했습니다."
+    },
+    {
+      "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69602879",
+      "sha256": "119dd2efb9f276040391298105606fe1570fc5368c7e06547ef7464f422b7483",
+      "label": "행복주택제출서류.zip",
+      "role": "CURRENT_OFFICIAL_ATTACHMENT",
+      "reviewNotes": "ZIP 안 개인정보·금융·자산·예비자중복·복학·예비신혼 HWP 6개 양식의 대상/서명/추가증빙을 모집공고 17~21쪽과 대조했습니다. 자산 증빙의 비상장주식·출자금·카드론과 복학 후1개월·입주전 혼인 증명을 반영했습니다."
+    }
+  ],
+  "content": {
+    "summary": "지원 대상: 해당 소득·자산 기준을 갖춘 무주택 대학생·청년·신혼·예비신혼·한부모와 주거급여 수급자가 대상이에요.\n지원 내용: 서울가좌 16·29·36㎡와 서울휘경 14㎡ 행복주택의 예비입주자를 모집해요. 보증금과 월 임대료를 내며 대학생·청년은 최대 10년, 신혼·한부모는 자녀 유무에 따라 10·14년, 주거급여는 20년까지 거주할 수 있어요.",
+    "evidence": {
+      "label": "LH 공식 공고 원문",
+      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021145&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+      "checkedAt": "2026-12-01"
+    },
+    "attachments": [
+      {
+        "label": "서울가좌.휘경행복주택_예비자모집(261130공고).hwpx",
+        "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619483",
+        "checkedAt": "2026-12-01"
+      },
+      {
+        "label": "서울가좌.휘경행복주택_예비자모집(261130공고).pdf",
+        "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489",
+        "checkedAt": "2026-12-01"
+      },
+      {
+        "label": "서울가좌행복주택팸플릿.pdf",
+        "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69602786",
+        "checkedAt": "2026-12-01"
+      },
+      {
+        "label": "서울휘경행복주택팜플렛.pdf",
+        "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69602816",
+        "checkedAt": "2026-12-01"
+      },
+      {
+        "label": "행복주택제출서류.zip",
+        "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69602879",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "questions": [
+      {
+        "id": "applicant-type",
+        "title": "2026년 11월 30일에 어떤 상황인가요?",
+        "reason": "해당 유형을 하나 골라요. 대학생·취업준비생·청년·사회초년생은 혼인 중이 아니어야 해요. 신혼은 혼인 7년 이내이거나 6세 이하 자녀가 있는 혼인가구예요. 전 배우자와 재혼했다면 이전 혼인기간도 합쳐요. 한부모는 같은 등본의 6세 이하 자녀(태아 포함)를 둔 부 또는 모예요. 예비신혼은 입주 전까지 혼인 사실을 증명해야 해요. 이번 공급은 이 공고에 적힌 유형만 모집해요.",
+        "evidence": {
+          "label": "공고문 1쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=1&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "STUDENT",
+            "label": "미혼이고 대학에 재학 중이에요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "ENTRANT",
+            "label": "미혼이고 다음 학기 대학 입학 예정이에요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "RETURNING",
+            "label": "미혼이고 다음 학기 대학 복학 예정이에요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "JOBSEEKER",
+            "label": "미혼이고 대학·고교 졸업 또는 중퇴 후 2년 이내예요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "YOUTH",
+            "label": "미혼이고 만 19~39세예요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "WORKER",
+            "label": "미혼이고 소득 있는 업무 경력이 총 5년 이내인 근로자예요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "UNEMPLOYED",
+            "label": "미혼·총 경력 5년 이내이며 퇴직 후 1년 이내 구직급여 수급자격이 있어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "ARTIST",
+            "label": "미혼·총 소득업무 경력 5년 이내이고 예술활동증명을 받았어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NEWLY",
+            "label": "혼인 7년 이내이거나 6세 이하 자녀가 있는 부부예요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "FIANCE",
+            "label": "입주 전까지 혼인할 예비신혼부부예요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "SINGLE",
+            "label": "6세 이하 자녀와 같은 등본인 한부모예요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "BENEFIT",
+            "label": "주거급여 수급자예요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NONE",
+            "label": "어느 유형에도 해당하지 않아요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false
+      },
+      {
+        "id": "housing-type",
+        "title": "어느 주택형을 신청하나요?",
+        "reason": "한 세대 한 주택만 신청해요. 가좌 16형은 대학생 또는 청년, 가좌 29형은 주거급여, 가좌 36형은 신혼·예비신혼·한부모 대상이에요. 휘경 14A·14B는 대학생 계층 대상이고 14B는 주거약자 요건도 갖춰야 해요. 모집 예비자는 가좌 대학생 100명·청년 30명·주거급여 20명·신혼 30명, 휘경 14A 100명·14B 20명이에요.",
+        "evidence": {
+          "label": "공고문 2쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=2&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "GAJWA_STUDENT",
+            "label": "가좌 16형 · 대학생",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "GAJWA_YOUTH",
+            "label": "가좌 16형 · 청년",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "GAJWA_BENEFIT",
+            "label": "가좌 29형 · 주거급여",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "GAJWA_FAMILY",
+            "label": "가좌 36형 · 신혼·한부모",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "HWIGYEONG_A",
+            "label": "휘경 14A · 대학생",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "HWIGYEONG_B",
+            "label": "휘경 14B · 대학생 주거약자",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false,
+        "answerDependencies": [
+          {
+            "questionId": "applicant-type",
+            "answerValues": [
+              "STUDENT",
+              "ENTRANT",
+              "RETURNING",
+              "JOBSEEKER"
+            ],
+            "conflictingValues": [
+              "GAJWA_YOUTH",
+              "GAJWA_BENEFIT",
+              "GAJWA_FAMILY"
+            ],
+            "requiredDocumentIds": [],
+            "message": "대학생 계층은 가좌 대학생 16형 또는 휘경 대학생 14형을 골라요."
+          },
+          {
+            "questionId": "applicant-type",
+            "answerValues": [
+              "YOUTH",
+              "WORKER",
+              "UNEMPLOYED",
+              "ARTIST"
+            ],
+            "conflictingValues": [
+              "GAJWA_STUDENT",
+              "GAJWA_BENEFIT",
+              "GAJWA_FAMILY",
+              "HWIGYEONG_A",
+              "HWIGYEONG_B"
+            ],
+            "requiredDocumentIds": [],
+            "message": "청년 계층은 가좌 청년 16형을 골라요."
+          },
+          {
+            "questionId": "applicant-type",
+            "answerValues": [
+              "NEWLY",
+              "FIANCE",
+              "SINGLE"
+            ],
+            "conflictingValues": [
+              "GAJWA_STUDENT",
+              "GAJWA_YOUTH",
+              "GAJWA_BENEFIT",
+              "HWIGYEONG_A",
+              "HWIGYEONG_B"
+            ],
+            "requiredDocumentIds": [],
+            "message": "신혼·예비신혼·한부모는 가좌 36형을 골라요."
+          },
+          {
+            "questionId": "applicant-type",
+            "answerValues": [
+              "BENEFIT"
+            ],
+            "conflictingValues": [
+              "GAJWA_STUDENT",
+              "GAJWA_YOUTH",
+              "GAJWA_FAMILY",
+              "HWIGYEONG_A",
+              "HWIGYEONG_B"
+            ],
+            "requiredDocumentIds": [
+              "benefit-proof"
+            ],
+            "message": "주거급여 유형은 가좌 29형을 고르고 주거급여 수급 증명을 내요."
+          }
+        ]
+      },
+      {
+        "id": "student-region",
+        "title": "거주지 또는 다니는 대학이 1순위 지역에 있나요?",
+        "reason": "서울·의정부·남양주·하남·구리·성남·과천·안양·광명·부천·인천·김포·고양·양주 중 한 곳에 살거나 실제 재학·입학·복학할 캠퍼스가 있어야 해요. 취업준비생은 현재 다니는 대학이 없으면 거주지로 확인해요. 이번 공고는 대학생 계층 2·3순위를 모집하지 않아요. 같은 순위 경쟁은 추첨해요.",
+        "evidence": {
+          "label": "공고문 7쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=7&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "HOME",
+            "label": "해당 지역에 살아요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "CAMPUS",
+            "label": "해당 지역의 대학에 재학·입학·복학해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NO",
+            "label": "둘 다 해당하지 않아요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false,
+        "applicability": {
+          "questionId": "applicant-type",
+          "answerValues": [
+            "STUDENT",
+            "ENTRANT",
+            "RETURNING",
+            "JOBSEEKER"
+          ]
+        }
+      },
+      {
+        "id": "youth-region",
+        "title": "거주지 또는 직장이 1순위 지역에 있나요?",
+        "reason": "서울·의정부·남양주·하남·구리·성남·과천·안양·광명·부천·인천·김포·고양·양주 중 한 곳이 거주지 또는 실제 소득 근거지여야 해요. 사업자등록 소재지와 근무지가 다르면 재직증명서 등으로 실제 근무지를 증명해요. 이번 공고는 청년 계층 2·3순위를 모집하지 않아요. 같은 순위 경쟁은 추첨해요.",
+        "evidence": {
+          "label": "공고문 9쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=9&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "HOME",
+            "label": "해당 지역에 살아요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "WORK",
+            "label": "해당 지역의 직장·사업장으로 신청해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NO",
+            "label": "둘 다 해당하지 않아요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false,
+        "applicability": {
+          "questionId": "applicant-type",
+          "answerValues": [
+            "YOUTH",
+            "WORKER",
+            "UNEMPLOYED",
+            "ARTIST"
+          ]
+        }
+      },
+      {
+        "id": "family-region",
+        "title": "본인 또는 배우자의 거주지·직장이 1순위 지역에 있나요?",
+        "reason": "서울·의정부·남양주·하남·구리·성남·과천·안양·광명·부천·인천·김포·고양·양주 중 한 곳이 본인 또는 배우자의 거주지·소득 근거지여야 해요. 예비신혼은 대표신청자 또는 예비배우자로 확인해요. 한부모는 본인 기준이에요. 이번 공고는 2·3순위를 모집하지 않으며 같은 순위는 추첨해요.",
+        "evidence": {
+          "label": "공고문 11쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=11&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "HOME",
+            "label": "본인 또는 배우자의 거주지로 신청해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "WORK",
+            "label": "본인 또는 배우자의 직장·사업장으로 신청해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NO",
+            "label": "해당하지 않아요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false,
+        "applicability": {
+          "questionId": "applicant-type",
+          "answerValues": [
+            "NEWLY",
+            "FIANCE",
+            "SINGLE"
+          ]
+        }
+      },
+      {
+        "id": "personal-home",
+        "title": "본인 명의의 집이 있나요?",
+        "reason": "대학생·청년은 신청자 본인만 무주택을 확인하므로 가족이 집을 보유한 것만으로 제외하지 않아요. 공고일부터 입주까지 유지해야 하며 분양권·입주권도 확인해요. 상속·증여로 받은 분양권, 상속 주택 지분을 부적격 통보 후 3개월 안에 처분한 경우 등은 원문의 예외를 확인해요. 무주택으로 인정돼도 자산에는 포함될 수 있어요.",
+        "evidence": {
+          "label": "공고문 22쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=22&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "NONE",
+            "label": "집·분양권·입주권이 없어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "EXCEPTION",
+            "label": "공고에서 인정하는 예외에 해당할 수 있어요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "OWN",
+            "label": "예외가 아닌 집이나 권리가 있어요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false,
+        "applicability": {
+          "questionId": "applicant-type",
+          "answerValues": [
+            "STUDENT",
+            "ENTRANT",
+            "RETURNING",
+            "JOBSEEKER",
+            "YOUTH",
+            "WORKER",
+            "UNEMPLOYED",
+            "ARTIST"
+          ]
+        }
+      },
+      {
+        "id": "family-home",
+        "title": "함께 심사하는 가족 모두 집이 없나요?",
+        "reason": "공고일부터 입주까지 함께 심사할 세대원 모두 무주택이어야 해요. 예비신혼은 혼인 후 구성할 가족을 기준으로 해요. 주소가 다른 배우자도 포함돼요. 분양권·입주권과 원문 22~23쪽의 상속·증여 등 예외도 확인해요. 상속받은 주택 지분은 부적격 통보 후 3개월 안에 처분해야 해당 예외를 인정받고 자산 심사에는 포함돼요.",
+        "evidence": {
+          "label": "공고문 22쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=22&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "NONE",
+            "label": "모두 집·분양권·입주권이 없어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "EXCEPTION",
+            "label": "공고에서 인정하는 예외에 해당할 수 있어요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "OWN",
+            "label": "예외가 아닌 집이나 권리가 있어요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false,
+        "applicability": {
+          "questionId": "applicant-type",
+          "answerValues": [
+            "NEWLY",
+            "FIANCE",
+            "SINGLE",
+            "BENEFIT"
+          ]
+        }
+      },
+      {
+        "id": "student-income",
+        "title": "본인과 부모의 소득이 한도 안인가요?",
+        "reason": "주소가 다른 부모도 소득 확인에 포함해요. 이혼 등으로 관계가 단절됐으면 실제 부양하는 부모와의 관계·주소 이력으로 범위를 확인해요. 평균소득 100% 이하가 기본이고 1인은 120%·2인은 110%예요. 기본 월 한도는 1인 4,576,036원·2인 6,452,897원·3인 8,168,429원·4인 8,802,202원·5인 9,326,985원·6인 9,906,263원이에요. 7인 이상 계산과 자녀 가산은 6쪽 표를 확인해요. 인정 자녀 1명은 10%p·2명 이상은 20%p를 더해요.",
+        "evidence": {
+          "label": "공고문 6쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=6&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "YES",
+            "label": "기준에 맞아요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NO",
+            "label": "기준에 맞지 않아요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false,
+        "applicability": {
+          "questionId": "applicant-type",
+          "answerValues": [
+            "STUDENT",
+            "ENTRANT",
+            "RETURNING",
+            "JOBSEEKER"
+          ]
+        }
+      },
+      {
+        "id": "student-assets",
+        "title": "본인 자산과 자동차가 기준에 맞나요?",
+        "reason": "본인 총자산 1억 800만 원 이하이고 자산가액 산출 대상 자동차를 소유하면 안 돼요. 인정되는 출산 자녀 1명은 1억 1,900만 원·2명 이상은 1억 3,000만 원까지예요. 자산 한도가 올라가도 자동차 소유 금지는 같아요.",
+        "evidence": {
+          "label": "공고문 6쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=6&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "YES",
+            "label": "기준에 맞아요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NO",
+            "label": "기준에 맞지 않아요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false,
+        "applicability": {
+          "questionId": "applicant-type",
+          "answerValues": [
+            "STUDENT",
+            "ENTRANT",
+            "RETURNING",
+            "JOBSEEKER"
+          ]
+        }
+      },
+      {
+        "id": "youth-finance",
+        "title": "청년 소득·자산 기준에 맞나요?",
+        "reason": "세대원이 있는 세대주는 같은 등본의 부모·조부모, 자녀·손주와 그 배우자까지 심사해요. 세대원 또는 단독세대주인 신청자는 본인 기준이에요. 소득은 평균소득 100% 이하, 1인 120%·2인 110%예요. 기본 월 한도는 1인 4,576,036원·2인 6,452,897원·3인 8,168,429원·4인 8,802,202원·5인 9,326,985원·6인 9,906,263원이에요. 총자산 2억 5,100만 원·자동차 4,542만 원 이하가 기본이고, 인정 출산 자녀 1명은 2억 7,600만 원·4,996만 원, 2명 이상은 3억 100만 원·5,451만 원이에요. 소득에도 자녀 1명 10%p·2명 이상 20%p를 가산해요.",
+        "evidence": {
+          "label": "공고문 8쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=8&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "YES",
+            "label": "기준에 맞아요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NO",
+            "label": "기준에 맞지 않아요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false,
+        "applicability": {
+          "questionId": "applicant-type",
+          "answerValues": [
+            "YOUTH",
+            "WORKER",
+            "UNEMPLOYED",
+            "ARTIST"
+          ]
+        }
+      },
+      {
+        "id": "family-finance",
+        "title": "신혼·한부모 소득·자산 기준에 맞나요?",
+        "reason": "함께 심사할 가족 소득은 평균소득 100% 이하, 맞벌이 부부는 120% 이하예요. 2인 가구는 각각 110%·130%예요. 기본 월 한도는 2인 6,452,897원·3인 8,168,429원·4인 8,802,202원·5인 9,326,985원·6인 9,906,263원이며, 맞벌이는 2인 7,626,151원·3인 9,802,115원·4인 10,562,642원·5인 11,192,382원·6인 11,887,516원이에요. 자산 3억 4,500만 원·차량 4,542만 원 이하가 기본이에요. 인정 자녀 1명은 자산 3억 7,900만 원·차량 4,996만 원, 2명 이상은 4억 1,300만 원·5,451만 원으로 올라가요. 소득에도 1명 10%p·2명 이상 20%p를 더해요. 정확한 가구원별 가산 금액은 10쪽 표에서 확인해요.",
+        "evidence": {
+          "label": "공고문 10쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=10&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "YES",
+            "label": "기준에 맞아요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NO",
+            "label": "기준에 맞지 않아요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false,
+        "applicability": {
+          "questionId": "applicant-type",
+          "answerValues": [
+            "NEWLY",
+            "FIANCE",
+            "SINGLE"
+          ]
+        }
+      },
+      {
+        "id": "benefit-status",
+        "title": "주거급여 수급자 증명서를 준비할 수 있나요?",
+        "reason": "공고일 현재 주거급여 수급권자 또는 수급자이면서 무주택세대구성원이어야 해요. 이 유형은 주거급여 수급자 증명서를 내며 금융동의서와 자산보유 사실확인서 작성은 제외돼요. 입주자 선정은 추첨이에요.",
+        "evidence": {
+          "label": "공고문 11쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=11&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "YES",
+            "label": "기준에 맞아요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NO",
+            "label": "기준에 맞지 않아요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false,
+        "applicability": {
+          "questionId": "applicant-type",
+          "answerValues": [
+            "BENEFIT"
+          ]
+        }
+      },
+      {
+        "id": "fiance",
+        "title": "혼인 후 함께 살 가족과 대표신청자를 정했나요?",
+        "reason": "두 사람 중 대표신청자 한 명을 정하며 신청 후 바꿀 수 없어요. 혼인 후 함께 살 세대 모두 무주택이어야 해요. 예비배우자와 각각 등본·가족관계증명서를 내고, 입주 전 혼인관계·가족관계·실제 구성 세대를 다시 증명해요.",
+        "evidence": {
+          "label": "공고문 11쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=11&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "YES",
+            "label": "기준에 맞아요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NO",
+            "label": "기준에 맞지 않아요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false,
+        "applicability": {
+          "questionId": "applicant-type",
+          "answerValues": [
+            "FIANCE"
+          ]
+        }
+      },
+      {
+        "id": "weak-type",
+        "title": "휘경 14B 주거약자 자격을 어떻게 증명하나요?",
+        "reason": "대학생 계층 자격과 주거약자 자격을 함께 충족해야 해요. 14B는 1층 편의시설 주택이에요. 공고의 증빙 표는 등록장애, 상이 1~7급 국가유공자·보훈보상대상자·준하는 군경, 5·18 부상 신체장해 1~14급, 고엽제후유의증 경도 이상을 안내해요.",
+        "evidence": {
+          "label": "공고문 21쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=21&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "DISABLED",
+            "label": "등록장애인이에요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "VETERAN",
+            "label": "상이 1~7급 국가유공자 또는 준하는 군경이에요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "REWARD",
+            "label": "상이 1~7급 보훈보상대상자예요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "MAY18",
+            "label": "5·18 부상 신체장해 1~14급이에요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "AGENT",
+            "label": "고엽제후유의증 경도 이상이에요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NONE",
+            "label": "해당하는 증빙이 없어요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false,
+        "applicability": {
+          "questionId": "housing-type",
+          "answerValues": [
+            "HWIGYEONG_B"
+          ]
+        }
+      },
+      {
+        "id": "child-proof",
+        "title": "자녀 관련 증빙이 필요한 항목을 골라 주세요",
+        "reason": "공고일 현재 2세 미만 자녀·태아가 있으면 유형별 모집호수의 30% 범위에서 먼저 배정하고, 탈락하면 일반 물량에서 다시 경쟁해요. 소득·자산 가산은 2023년 3월 28일 이후 출산·입양 자녀·태아가 있어야 해요. 이 자녀가 있으면 기존 미성년 자녀도 최대 2명까지 함께 세며 본인 또는 배우자와 같은 등본이어야 해요. 대학생·청년은 신청자 등본 기준이에요.",
+        "evidence": {
+          "label": "공고문 5쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=5&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "UNDER_TWO",
+            "label": "2세 미만 자녀 또는 태아가 있어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "BIRTH_BONUS",
+            "label": "출산 자녀 가산을 받아요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "PREGNANT",
+            "label": "임신 중이에요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "ADOPTED",
+            "label": "입양 자녀를 인정받아요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NONE",
+            "label": "해당 없어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "MULTIPLE",
+        "constraints": null,
+        "reviewRequired": false
+      },
+      {
+        "id": "household-proof",
+        "title": "가족·등본에서 추가로 확인할 상황이 있나요?",
+        "reason": "신청자와 배우자는 주소가 달라도 함께 심사해요. 신청자나 배우자와 같은 등본의 부모·조부모 및 신청자의 자녀·손주와 그 배우자를 포함해요. 배우자의 자녀·손주와 그 배우자는 신청자와 같은 등본일 때 포함해요. 등록된 외국인 배우자·직계가족은 공고의 등본·주소 기준을 확인해요. 미등록 외국인 배우자나 국내에 살지 않는 재외국민 배우자가 있으면 신청 제한을 확인해야 해요. 대학생·청년은 주택은 본인만, 소득·자산은 앞 질문의 범위로 심사해요. 신청자 본인은 내국인이어야 해요.",
+        "evidence": {
+          "label": "공고문 4쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=4&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "SPLIT",
+            "label": "배우자와 등본이 달라요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NO_SPOUSE",
+            "label": "등본에서 배우자가 확인되지 않아요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NOT_HEAD",
+            "label": "동거인 등으로 세대구성 확인이 필요해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "FOREIGN",
+            "label": "배우자가 외국인이에요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "CHANGED",
+            "label": "공고 후 주소 또는 세대주가 바뀌었어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "SPLIT_AFTER",
+            "label": "공고 후 당시 세대주와 등본이 분리됐어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "EXCLUDED",
+            "label": "실종·행방불명·생계 분리로 가족 제외를 확인해야 해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NONE",
+            "label": "해당 없어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "MULTIPLE",
+        "constraints": null,
+        "reviewRequired": false
+      },
+      {
+        "id": "student-proof",
+        "title": "대학생 계층에서 추가 증빙이 필요한가요?",
+        "reason": "부모 이혼 등으로 실제 부양하는 부모만 소득 심사에 포함하려면 부모 혼인관계와 본인·부모 주소 이력이 필요해요. 다음 학기 입학·복학 예정자는 입학·복학 후 1개월 안에 증명서를 추가로 내야 해요. 원격대학·사내대학·대학원은 대상 대학에서 제외돼요.",
+        "evidence": {
+          "label": "공고문 6쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=6&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "DIVORCED",
+            "label": "부모 이혼 등으로 부양하는 부모를 구분해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "GRADUATING",
+            "label": "졸업 예정이에요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NONE",
+            "label": "추가 상황은 없어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "MULTIPLE",
+        "constraints": null,
+        "reviewRequired": false,
+        "applicability": {
+          "questionId": "applicant-type",
+          "answerValues": [
+            "STUDENT",
+            "ENTRANT",
+            "RETURNING",
+            "JOBSEEKER"
+          ]
+        }
+      },
+      {
+        "id": "work-proof",
+        "title": "소득 활동을 확인할 서류가 더 필요한가요?",
+        "reason": "현재 일하지만 국민연금이 납부예외·임의가입·미가입·지역가입이면 사업자등록 또는 재직·근로계약 등으로 활동을 증명해요. 사회초년생 5년 계산에서는 고교·대학 재학 중 일한 기간과 병역의무를 위해 일한 기간을 제외할 수 있어요. 공무원·군인·사학연금 가입자는 해당 연금 증명도 내요.",
+        "evidence": {
+          "label": "공고문 20쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=20&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "SELF_BUSINESS",
+            "label": "연금으로 확인이 어려운 사업자 본인이에요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "EMPLOYEE",
+            "label": "연금으로 확인이 어려운 근로자예요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "OTHER_PENSION",
+            "label": "공무원·군인·사학 등 다른 공적연금에 가입했어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "SCHOOL_PERIOD",
+            "label": "재학 중 일한 기간을 경력에서 빼야 해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "MILITARY_PERIOD",
+            "label": "병역의무로 일한 기간을 경력에서 빼야 해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NONE",
+            "label": "해당 없어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "MULTIPLE",
+        "constraints": null,
+        "reviewRequired": false,
+        "applicability": {
+          "questionId": "applicant-type",
+          "answerValues": [
+            "YOUTH",
+            "WORKER",
+            "UNEMPLOYED",
+            "ARTIST",
+            "NEWLY",
+            "FIANCE",
+            "SINGLE"
+          ]
+        }
+      },
+      {
+        "id": "spouse-income",
+        "title": "배우자도 소득이 있나요?",
+        "reason": "맞벌이 한도는 근로·사업소득이 있는지로 확인해요. 배우자의 국민연금 가입내역과 직장·사업자 증빙 등을 제출해요.",
+        "evidence": {
+          "label": "공고문 21쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=21&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "YES",
+            "label": "배우자 또는 예비배우자도 소득이 있어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NO",
+            "label": "없어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false,
+        "applicability": {
+          "questionId": "applicant-type",
+          "answerValues": [
+            "NEWLY",
+            "FIANCE"
+          ]
+        }
+      },
+      {
+        "id": "subscription",
+        "title": "입주 전까지 청약통장 가입을 증명할 수 있나요?",
+        "reason": "청년과 한부모는 본인, 신혼·예비신혼은 본인 또는 배우자 한 사람이 청약통장을 갖춰야 해요. 공고일 현재 미가입이어도 입주 전 안내기간까지 가입 사실을 증명하면 돼요. 미제출하면 당첨·계약이 취소돼요.",
+        "evidence": {
+          "label": "공고문 20쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=20&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "HAVE",
+            "label": "가입했어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "PLAN",
+            "label": "입주 전까지 가입하고 증명할게요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NO",
+            "label": "가입이 어려워요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false,
+        "applicability": {
+          "questionId": "applicant-type",
+          "answerValues": [
+            "YOUTH",
+            "WORKER",
+            "UNEMPLOYED",
+            "ARTIST",
+            "NEWLY",
+            "FIANCE",
+            "SINGLE"
+          ]
+        }
+      },
+      {
+        "id": "application-method",
+        "title": "어떻게 신청할 예정인가요?",
+        "reason": "온라인은 12월 14일 10:00~15일 17:00예요. 현장은 65세 이상·장애 등 인터넷 신청이 어려운 경우만 12월 14일 10:00~16:00, 점심 12:00~13:00를 제외해요. 장소는 종로구 창경궁로 112-7 인의빌딩 10층 LH서울중부권주거복지지사예요. 현장 신청자는 모든 서류를 신청 당일 내고, 온라인 신청자는 서류 대상자로 선정되면 온라인 또는 등기로 내요. 온라인 신청내용은 접수기간 중 수정·삭제할 수 있고 마감 뒤에는 못 바꿔요.",
+        "evidence": {
+          "label": "공고문 12쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=12&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "ONLINE",
+            "label": "인터넷·모바일로 신청해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "SELF",
+            "label": "정보취약계층으로 직접 방문해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "SPOUSE_PROXY",
+            "label": "정보취약계층 신청자를 배우자가 대신 방문해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "OTHER_PROXY",
+            "label": "정보취약계층 신청자를 다른 사람이 대신 방문해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false
+      },
+      {
+        "id": "legal-age",
+        "title": "성년 또는 미성년 신청 예외에 해당하나요?",
+        "reason": "신혼부부·주거급여 유형은 만 19세 이상이 원칙이에요. 같은 등본의 자녀를 부양하는 미성년 세대주, 부모 등의 사망·실종·행방불명으로 형제자매를 부양하는 미성년 세대주, 외국인 부모 한부모가족의 한국 국적 미성년 세대주는 공고 예외를 확인해요. 대학생·청년·예비신혼·한부모 유형은 성년이 아니어도 해당 유형의 조건을 충족하면 신청할 수 있어요.",
+        "evidence": {
+          "label": "공고문 3쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=3&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "ADULT",
+            "label": "만 19세 이상이에요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "MINOR_CHILD",
+            "label": "같은 등본의 자녀를 부양하는 미성년 세대주예요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "MINOR_SIBLING",
+            "label": "부모 등의 사망·실종 등으로 형제자매를 부양해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "MINOR_FOREIGN",
+            "label": "외국인 부모 한부모가족의 내국인 미성년 세대주예요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NO",
+            "label": "예외에도 해당하지 않아요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false,
+        "applicability": {
+          "questionId": "applicant-type",
+          "answerValues": [
+            "NEWLY",
+            "BENEFIT"
+          ]
+        }
+      },
+      {
+        "id": "sublet",
+        "title": "최근 4년 안에 불법 양도·전대 적발 이력이 있나요?",
+        "reason": "신청자 또는 심사할 세대원이 공공임대 불법 양도·전대로 적발된 뒤 4년이 지나지 않았으면 선정할 수 없어요.",
+        "evidence": {
+          "label": "공고문 5쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=5&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "NO",
+            "label": "없어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "YES",
+            "label": "있어요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false
+      },
+      {
+        "id": "data-choice",
+        "title": "행정정보 자동 제출을 이용하나요?",
+        "reason": "선택사항이에요. 세대원 모두 동의해야 이용할 수 있고, 자동 연계가 안 되는 증명서와 별도 서식은 직접 내야 해요.",
+        "evidence": {
+          "label": "공고문 16쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=16&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "YES",
+            "label": "해당해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NO",
+            "label": "해당하지 않아요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false,
+        "answerDependencies": [
+          {
+            "questionId": "household-proof",
+            "answerValues": [
+              "SPLIT",
+              "NO_SPOUSE",
+              "NOT_HEAD",
+              "FOREIGN"
+            ],
+            "conflictingValues": [],
+            "requiredDocumentIds": [
+              "family"
+            ],
+            "message": "등본만으로 가족 관계가 확인되지 않으면 상세 가족관계증명서도 내요."
+          },
+          {
+            "questionId": "child-proof",
+            "answerValues": [
+              "BIRTH_BONUS",
+              "UNDER_TWO",
+              "ADOPTED"
+            ],
+            "conflictingValues": [],
+            "requiredDocumentIds": [
+              "family"
+            ],
+            "message": "자녀 인정에는 가족관계 증명도 필요해요."
+          },
+          {
+            "questionId": "youth-region",
+            "answerValues": [
+              "WORK"
+            ],
+            "conflictingValues": [],
+            "requiredDocumentIds": [
+              "pension",
+              "health"
+            ],
+            "message": "청년 소득근거지 신청은 연금·건강보험 전체 이력도 필요해요."
+          },
+          {
+            "questionId": "spouse-income",
+            "answerValues": [
+              "YES"
+            ],
+            "conflictingValues": [],
+            "requiredDocumentIds": [
+              "family-work"
+            ],
+            "message": "배우자 소득이 있으면 배우자의 소득 근거 자료를 내요."
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "id": "privacy",
+        "title": "개인정보 수집·이용·제공 동의서",
+        "conditionQuestionId": null,
+        "method": "전체 신청자. 대학생은 본인과 부모, 예비신혼은 혼인 후 세대, 그 외는 해당 심사 세대원이 서명해요. 14세 미만은 법정대리인이 서명해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69602879",
+        "evidence": {
+          "label": "공고문 17쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=17&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": null,
+        "issueLabel": "공식 양식 보기"
+      },
+      {
+        "id": "finance",
+        "title": "금융정보 등 제공 동의서",
+        "conditionQuestionId": "applicant-type",
+        "method": "주거급여 수급자 유형을 제외한 신청자. 유형별 해당 대상자가 서명하고 제공 동의·미통보 칸을 확인해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69602879",
+        "evidence": {
+          "label": "공고문 17쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=17&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "STUDENT",
+          "ENTRANT",
+          "RETURNING",
+          "JOBSEEKER",
+          "YOUTH",
+          "WORKER",
+          "UNEMPLOYED",
+          "ARTIST",
+          "NEWLY",
+          "FIANCE",
+          "SINGLE"
+        ],
+        "issueLabel": "공식 양식 보기"
+      },
+      {
+        "id": "assets-form",
+        "title": "자산보유 사실확인서·증빙",
+        "conditionQuestionId": "applicant-type",
+        "method": "주거급여 수급자 유형은 제외해요. 임차·임대보증금·분양권·주식·출자금·카드론 등 해당 내역을 적고 계약서·납부확인서 등을 붙여요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69602879",
+        "evidence": {
+          "label": "공고문 17쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=17&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "STUDENT",
+          "ENTRANT",
+          "RETURNING",
+          "JOBSEEKER",
+          "YOUTH",
+          "WORKER",
+          "UNEMPLOYED",
+          "ARTIST",
+          "NEWLY",
+          "FIANCE",
+          "SINGLE"
+        ],
+        "issueLabel": "공식 양식 보기"
+      },
+      {
+        "id": "duplicate",
+        "title": "예비입주자 중복선정 불가사항 확인서",
+        "conditionQuestionId": null,
+        "method": "전체 신청자. 본인이 서명하며 예비신혼은 대표신청자가 서명해요. 동일 유형 예비자 선정 시 종전 지위가 상실되고 공공임대 입주 시 다른 대기명부에서 제외돼요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69602879",
+        "evidence": {
+          "label": "공고문 17쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=17&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": null,
+        "issueLabel": "공식 양식 보기"
+      },
+      {
+        "id": "resident",
+        "title": "주민등록표등본(상세·전부표기)",
+        "conditionQuestionId": null,
+        "method": "전체 신청자. 공고일 11월 30일 이후 발급하고 주민번호·세대관계·전입일·변동 사유를 모두 표시해요.",
+        "issuer": "행정복지센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=18&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": null
+      },
+      {
+        "id": "family",
+        "title": "가족관계증명서(상세)",
+        "conditionQuestionId": "applicant-type",
+        "method": "대학생·청년·한부모는 제출해요. 예비신혼은 두 사람 각각 준비하고 함께 살 가족 관계가 나타나도록 발급해요. 다른 유형도 배우자 미확인·외국인·동거인·자녀 가산 등에 해당하면 제출해요.",
+        "issuer": "가족관계등록 관서",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=18&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "STUDENT",
+          "ENTRANT",
+          "RETURNING",
+          "JOBSEEKER",
+          "YOUTH",
+          "WORKER",
+          "UNEMPLOYED",
+          "ARTIST",
+          "SINGLE",
+          "FIANCE"
+        ]
+      },
+      {
+        "id": "spouse-resident",
+        "title": "따로 사는 배우자의 등본",
+        "conditionQuestionId": "household-proof",
+        "method": "세대 분리 배우자의 상세·전부표기 등본을 추가해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=18&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "SPLIT"
+        ]
+      },
+      {
+        "id": "changed-history",
+        "title": "주민등록표초본(상세·전부표기)",
+        "conditionQuestionId": "household-proof",
+        "method": "공고일 이후 주소 또는 세대주가 바뀐 해당 세대원은 과거 주소·세대주 관계가 모두 표시된 초본을 내요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=18&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "CHANGED"
+        ]
+      },
+      {
+        "id": "old-head",
+        "title": "공고 당시 세대주의 등본",
+        "conditionQuestionId": "household-proof",
+        "method": "공고 후 세대를 분리했다면 공고일 당시 세대주 등본도 추가해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=18&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "SPLIT_AFTER"
+        ]
+      },
+      {
+        "id": "foreign",
+        "title": "외국인등록사실증명서 등",
+        "conditionQuestionId": "household-proof",
+        "method": "외국인 배우자의 등록·거소와 가족관계를 확인하는 증명서를 내요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=18&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "FOREIGN"
+        ]
+      },
+      {
+        "id": "excluded",
+        "title": "세대원 제외 입증자료",
+        "conditionQuestionId": "household-proof",
+        "method": "실종 절차·행방불명 신고 후 1개월 경과 또는 지자체의 생계·주거 분리 확인 등 실제 사유를 증명해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 4쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=4&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "EXCLUDED"
+        ]
+      },
+      {
+        "id": "pregnancy",
+        "title": "임신진단서·입주 전 확인자료",
+        "conditionQuestionId": "child-proof",
+        "method": "공고일 이후 의료기관에서 발급해요. 태아로 자격·가산을 인정받았다면 입주 전까지 임신·출산 관련 서류를 다시 제출해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=18&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "PREGNANT"
+        ]
+      },
+      {
+        "id": "birth",
+        "title": "출생 증명·가족관계 증빙",
+        "conditionQuestionId": "child-proof",
+        "method": "자녀 가산·2세 미만 우선배정은 실제 자녀 및 등본을 확인해요. 출생 신고 전이면 출생증명서를 준비해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=18&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "UNDER_TWO",
+          "BIRTH_BONUS"
+        ]
+      },
+      {
+        "id": "adoption",
+        "title": "입양관계증명서",
+        "conditionQuestionId": "child-proof",
+        "method": "입양 자녀 가산을 인정받으려면 제출해요. 선정되면 입주지정기간 시작 후 발급한 가족관계증명서와 입양관계증명서를 다시 내요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=18&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "ADOPTED"
+        ]
+      },
+      {
+        "id": "student-current",
+        "title": "재학증명서",
+        "conditionQuestionId": "applicant-type",
+        "method": "현재 다니는 대학에서 발급해요. 실제 캠퍼스가 확인되어야 해요.",
+        "issuer": "해당 대학",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=18&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "STUDENT"
+        ]
+      },
+      {
+        "id": "student-entry",
+        "title": "입학 증빙·입학 후 확인서류",
+        "conditionQuestionId": "applicant-type",
+        "method": "공고일 현재 합격증명 등으로 입학 예정임을 증명하고, 입학 후 1개월 안에 입학증명서 또는 등록금 납부확인서를 내요.",
+        "issuer": "해당 대학",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 6쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=6&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "ENTRANT"
+        ]
+      },
+      {
+        "id": "student-return",
+        "title": "휴학증명서·복학예정 확인서",
+        "conditionQuestionId": "applicant-type",
+        "method": "휴학증명서와 LH 복학 각서를 내고 복학 후 1개월 안에 재학증명서를 추가해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69602879",
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=18&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "RETURNING"
+        ],
+        "issueLabel": "공식 양식 보기"
+      },
+      {
+        "id": "student-graduate",
+        "title": "졸업증명서 또는 제적증명서",
+        "conditionQuestionId": "applicant-type",
+        "method": "졸업·중퇴 후 2년 이내인 대학·고교에서 발급해요.",
+        "issuer": "해당 학교",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=18&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "JOBSEEKER"
+        ]
+      },
+      {
+        "id": "graduating",
+        "title": "졸업예정증명서",
+        "conditionQuestionId": "student-proof",
+        "method": "졸업 예정자는 학교에서 발급한 증명서를 준비해요.",
+        "issuer": "해당 학교",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=18&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "GRADUATING"
+        ]
+      },
+      {
+        "id": "parent-separate",
+        "title": "부모 혼인관계증명서·본인과 부모 등초본",
+        "conditionQuestionId": "student-proof",
+        "method": "부모 이혼 등으로 실제 부양하는 부모를 구분하려면 이혼 사실과 함께 거주한 이력을 증명해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 19쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=19&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "DIVORCED"
+        ]
+      },
+      {
+        "id": "pension",
+        "title": "국민연금 가입증명서(전체 이력)",
+        "conditionQuestionId": "applicant-type",
+        "method": "사회초년생은 전체 이력으로 발급해요. 연금 미가입자도 발급할 수 있어요. 거주지가 아닌 소득근거지로 신청하거나 배우자 소득을 확인할 때도 필요해요.",
+        "issuer": "국민연금공단",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 19쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=19&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "WORKER",
+          "UNEMPLOYED",
+          "ARTIST"
+        ]
+      },
+      {
+        "id": "health",
+        "title": "건강보험 자격득실확인서",
+        "conditionQuestionId": "applicant-type",
+        "method": "사회초년생은 가입일부터 현재까지 전체 내역으로 발급해요. 청년 소득근거지 신청에도 필요해요.",
+        "issuer": "국민건강보험공단",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 19쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=19&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "WORKER",
+          "UNEMPLOYED",
+          "ARTIST"
+        ]
+      },
+      {
+        "id": "unemployed",
+        "title": "구직급여 수급자격증·인정명세서",
+        "conditionQuestionId": "applicant-type",
+        "method": "퇴직 후 공고일 이전 1년 이내의 수급 자격을 증명해요.",
+        "issuer": "고용센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 19쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=19&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "UNEMPLOYED"
+        ]
+      },
+      {
+        "id": "artist",
+        "title": "예술활동증명서",
+        "conditionQuestionId": "applicant-type",
+        "method": "한국예술인복지재단에서 인정한 예술활동을 증명해요.",
+        "issuer": "한국예술인복지재단",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 19쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=19&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "ARTIST"
+        ]
+      },
+      {
+        "id": "work-location",
+        "title": "직장 사업자등록증·근무지 증빙",
+        "conditionQuestionId": "youth-region",
+        "method": "실제 소득 근거지로 순위를 확인하면 사업자등록증·법인등기부를 내요. 실제 근무지가 다르면 재직·근로계약·위촉증명 등을 추가해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 20쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=20&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "WORK"
+        ]
+      },
+      {
+        "id": "family-work",
+        "title": "본인·배우자 소득 근거지 증빙",
+        "conditionQuestionId": "family-region",
+        "method": "거주지 대신 직장으로 신청하거나 배우자가 소득이 있으면 국민연금 전체 이력과 직장 사업자등록·법인등기부 등을 내요. 실제 근무지가 다르면 재직·근로계약 증명을 추가해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 21쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=21&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "WORK"
+        ]
+      },
+      {
+        "id": "business-proof",
+        "title": "사업자등록증명",
+        "conditionQuestionId": "work-proof",
+        "method": "국민연금으로 현재 활동이 확인되지 않고 사업자등록 대표가 본인이면 제출해요.",
+        "issuer": "국세청",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 20쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=20&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "SELF_BUSINESS"
+        ]
+      },
+      {
+        "id": "employment-proof",
+        "title": "재직·근로계약·사업소득 증빙",
+        "conditionQuestionId": "work-proof",
+        "method": "국민연금으로 현재 활동이 확인되지 않는 근로자는 재직증명·근로계약·위촉증명·사업소득 지급명세 등 해당 자료를 내요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 20쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=20&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "EMPLOYEE"
+        ]
+      },
+      {
+        "id": "other-pension",
+        "title": "타 공적연금 가입증명서",
+        "conditionQuestionId": "work-proof",
+        "method": "공무원·군인·사학 등 해당 공적연금의 가입 증명서를 추가해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 19쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=19&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "OTHER_PENSION"
+        ]
+      },
+      {
+        "id": "school-work",
+        "title": "최종 학력 졸업증명서",
+        "conditionQuestionId": "work-proof",
+        "method": "사회초년생 5년 계산에서 재학 중 소득활동 기간을 제외해야 하면 최종 학교 졸업증명서를 내요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 20쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=20&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "SCHOOL_PERIOD"
+        ]
+      },
+      {
+        "id": "military-work",
+        "title": "복무확인서 또는 병적증명서",
+        "conditionQuestionId": "work-proof",
+        "method": "병역의무로 일한 기간을 제외해야 하면 복무 중에는 복무확인서, 완료했으면 병적증명서를 내요.",
+        "issuer": "병무청",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 20쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=20&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "MILITARY_PERIOD"
+        ]
+      },
+      {
+        "id": "subscription-proof",
+        "title": "주택청약종합저축 통장 사본",
+        "conditionQuestionId": "applicant-type",
+        "method": "청년·한부모는 본인, 신혼·예비신혼은 본인 또는 배우자 한 명이 입주 전까지 가입을 증명해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 20쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=20&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "YOUTH",
+          "WORKER",
+          "UNEMPLOYED",
+          "ARTIST",
+          "NEWLY",
+          "FIANCE",
+          "SINGLE"
+        ]
+      },
+      {
+        "id": "marriage",
+        "title": "혼인관계증명서(상세)",
+        "conditionQuestionId": "applicant-type",
+        "method": "혼인기간이 확인되는 신청자 기준 상세 증명서를 내요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 20쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=20&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "NEWLY"
+        ]
+      },
+      {
+        "id": "fiance-forms",
+        "title": "예비신혼 신청·세대구성 확인서",
+        "conditionQuestionId": "applicant-type",
+        "method": "LH 양식에 대표신청자와 예비배우자가 서명하고 혼인 후 구성할 세대원을 적어요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69602879",
+        "evidence": {
+          "label": "공고문 20쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=20&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "FIANCE"
+        ],
+        "issueLabel": "공식 양식 보기"
+      },
+      {
+        "id": "fiance-id",
+        "title": "예비배우자 신분증 사본·등본",
+        "conditionQuestionId": "applicant-type",
+        "method": "대표가 아닌 예비배우자의 신분증 사본과 등본을 내요. 두 사람 모두 상세 가족관계증명서도 준비해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 20쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=20&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "FIANCE"
+        ]
+      },
+      {
+        "id": "fiance-after",
+        "title": "입주 전 혼인·가족관계·세대 확인자료",
+        "conditionQuestionId": "applicant-type",
+        "method": "입주 전까지 신청 때의 예비배우자와 혼인한 사실을 상세 혼인관계증명서, 등본, 가족관계증명서로 다시 증명해요. 등본이 다르면 각각 제출해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 20쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=20&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "FIANCE"
+        ]
+      },
+      {
+        "id": "benefit-proof",
+        "title": "주거급여 수급자증명서",
+        "conditionQuestionId": "applicant-type",
+        "method": "주거급여 유형 신청자는 공고일 기준 수급 자격을 증명해요.",
+        "issuer": "행정복지센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 21쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=21&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "BENEFIT"
+        ]
+      },
+      {
+        "id": "weak-disability",
+        "title": "장애인등록증",
+        "conditionQuestionId": "weak-type",
+        "method": "휘경 14B에 등록장애 자격으로 신청할 때 제출해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 21쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=21&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "DISABLED"
+        ]
+      },
+      {
+        "id": "weak-veteran",
+        "title": "상이·보훈·5·18·고엽제 해당 확인서",
+        "conditionQuestionId": "weak-type",
+        "method": "국가유공자 확인원, 보훈보상·지원대상자 확인원, 5·18민주유공자 확인원, 고엽제 적용대상 확인원, 준하는 군경 확인서 중 해당 증명서를 내요. 공고의 인정 등급이 확인돼야 해요.",
+        "issuer": "국가보훈부",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 21쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=21&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "VETERAN",
+          "REWARD",
+          "MAY18",
+          "AGENT"
+        ]
+      },
+      {
+        "id": "onsite-id",
+        "title": "본인 신분증·도장",
+        "conditionQuestionId": "application-method",
+        "method": "본인 현장 신청은 주민등록증·운전면허증·여권 중 하나와 도장(서명 가능)을 준비해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 17쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=17&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "SELF"
+        ]
+      },
+      {
+        "id": "spouse-proxy",
+        "title": "배우자 대리신청 확인서류",
+        "conditionQuestionId": "application-method",
+        "method": "본인·배우자 신분증, 본인 도장, 등본 등 관계 증빙을 준비해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 17쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=17&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "SPOUSE_PROXY"
+        ]
+      },
+      {
+        "id": "other-proxy",
+        "title": "대리신청 위임장·인감 또는 본인서명 증빙",
+        "conditionQuestionId": "application-method",
+        "method": "본인·대리인 신분증은 공통이에요. 인감증명서·해당 인감 위임장·도장 또는 본인서명사실확인서·자필 위임장 중 한 방식으로 준비해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 17쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=17&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "OTHER_PROXY"
+        ]
+      },
+      {
+        "id": "minor-proof",
+        "title": "미성년 예외·법정대리 증빙",
+        "conditionQuestionId": "legal-age",
+        "method": "부양 자녀·형제자매, 부모 사망·실종, 외국인 부모의 등록·가족관계와 법정대리 등 해당 신청 예외를 증명해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 3쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=3&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "MINOR_CHILD",
+          "MINOR_SIBLING",
+          "MINOR_FOREIGN"
+        ]
+      },
+      {
+        "id": "personal-home-proof",
+        "title": "본인 주택 판정 예외 증빙",
+        "conditionQuestionId": "personal-home",
+        "method": "상속·증여·처분 등 해당 예외를 입증해요. 상속 지분 처분은 부적격 통보 뒤 3개월 기한을 확인해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 22쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=22&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "EXCEPTION"
+        ]
+      },
+      {
+        "id": "family-home-proof",
+        "title": "가족 주택 판정 예외 증빙",
+        "conditionQuestionId": "family-home",
+        "method": "주택·분양권·입주권의 예외와 심사 가족 범위를 공식 증빙으로 확인해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 22쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=22&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "EXCEPTION"
+        ]
+      },
+      {
+        "id": "data",
+        "title": "본인 행정정보 제공요구서(선택)",
+        "conditionQuestionId": "data-choice",
+        "method": "자동 제출을 선택한 경우 세대원 전원이 제공 요구에 동의해요. 미연계 서류는 직접 제출해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489",
+        "evidence": {
+          "label": "공고문 17쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=17&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "YES"
+        ],
+        "issueLabel": "공식 양식 보기"
+      }
+    ],
+    "schedules": [
+      {
+        "id": "start",
+        "title": "신청 접수 시작",
+        "date": "2026-12-14T10:00",
+        "evidence": {
+          "label": "공고문 12쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=12&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "timingDescription": null
+      },
+      {
+        "id": "end",
+        "title": "신청 접수 마감",
+        "date": "2026-12-15T17:00",
+        "evidence": {
+          "label": "공고문 12쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=12&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "timingDescription": null
+      },
+      {
+        "id": "onsite",
+        "title": "현장 신청 · 정보취약계층",
+        "date": "2026-12-14T10:00",
+        "evidence": {
+          "label": "공고문 12쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=12&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "timingDescription": "10:00~16:00, 점심 12:00~13:00 제외. 종로구 창경궁로 112-7 인의빌딩 10층. 신청서류를 함께 제출해요."
+      },
+      {
+        "id": "doc-result",
+        "title": "서류 제출 대상자 발표",
+        "date": "2026-12-21T14:00",
+        "evidence": {
+          "label": "공고문 12쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=12&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "timingDescription": null
+      },
+      {
+        "id": "doc-start",
+        "title": "온라인·등기 서류 제출 시작",
+        "date": "2026-12-22",
+        "evidence": {
+          "label": "공고문 12쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=12&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "timingDescription": null
+      },
+      {
+        "id": "doc-end",
+        "title": "서류 제출 마감",
+        "date": "2026-12-24",
+        "evidence": {
+          "label": "공고문 12쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=12&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "timingDescription": "등기는 마감일 우체국 소인까지 유효해요. 일반우편·일반 현장 제출은 불가하며 현장 청약자는 신청 때 낸 서류로 갈음해요. 온라인 제출 시각은 이 공고에서 확정해 적지 않았어요."
+      },
+      {
+        "id": "result",
+        "title": "예비입주자 발표",
+        "date": "2027-03-31T14:00",
+        "evidence": {
+          "label": "공고문 21쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489#page=21&sha256=9aa6974aa8aab1dc66b5869d55db3d52bee6c33d8ca559e74bc5dfcf55376eda",
+          "checkedAt": "2026-12-01"
+        },
+        "timingDescription": "예비입주자 발표일이에요. 계약·입주는 공가 발생과 예비 순번에 따라 이후 개별 안내해요."
+      }
+    ],
+    "reviewIssues": [],
+    "applicationClosure": null
+  },
+  "startDate": "2026-12-14",
+  "endDate": "2026-12-15",
+  "applicationPeriodIssueId": null,
+  "supplementalReferences": [],
+  "confirmedOpenEndedPeriod": null
+}

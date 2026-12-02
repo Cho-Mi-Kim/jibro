@@ -1,0 +1,214 @@
+{
+  "checkedOptions": 18,
+  "failedOptions": 0,
+  "optionChecks": [
+    {
+      "noticeId": "4788eb85-ca45-4713-b7a3-25032a4654b0",
+      "questionId": "household",
+      "value": "NO",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "expectedState": "followUp",
+      "actualState": "followUp",
+      "runtimePass": true
+    },
+    {
+      "noticeId": "4788eb85-ca45-4713-b7a3-25032a4654b0",
+      "questionId": "car",
+      "value": "NO",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "expectedState": "followUp",
+      "actualState": "followUp",
+      "runtimePass": true
+    },
+    {
+      "noticeId": "4788eb85-ca45-4713-b7a3-25032a4654b0",
+      "questionId": "subscription",
+      "value": "NO",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "expectedState": "followUp",
+      "actualState": "followUp",
+      "runtimePass": true
+    },
+    {
+      "noticeId": "4788eb85-ca45-4713-b7a3-25032a4654b0",
+      "questionId": "unit",
+      "value": "NO",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "expectedState": "followUp",
+      "actualState": "followUp",
+      "runtimePass": true
+    },
+    {
+      "noticeId": "5732d39c-4228-4c20-b490-cee28bf8e642",
+      "questionId": "family-home",
+      "value": "NO",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "expectedState": "followUp",
+      "actualState": "followUp",
+      "runtimePass": true
+    },
+    {
+      "noticeId": "5732d39c-4228-4c20-b490-cee28bf8e642",
+      "questionId": "unit",
+      "value": "NO",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "expectedState": "followUp",
+      "actualState": "followUp",
+      "runtimePass": true
+    },
+    {
+      "noticeId": "5732d39c-4228-4c20-b490-cee28bf8e642",
+      "questionId": "youth-assets",
+      "value": "NO",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "expectedState": "followUp",
+      "actualState": "followUp",
+      "runtimePass": true
+    },
+    {
+      "noticeId": "5732d39c-4228-4c20-b490-cee28bf8e642",
+      "questionId": "family-assets",
+      "value": "NO",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "expectedState": "followUp",
+      "actualState": "followUp",
+      "runtimePass": true
+    },
+    {
+      "noticeId": "5732d39c-4228-4c20-b490-cee28bf8e642",
+      "questionId": "subscription",
+      "value": "NO",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "expectedState": "followUp",
+      "actualState": "followUp",
+      "runtimePass": true
+    },
+    {
+      "noticeId": "7e24ebde-e0a4-4fe8-8ad1-ff267d1cee98",
+      "questionId": "family-home",
+      "value": "NO",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "expectedState": "followUp",
+      "actualState": "followUp",
+      "runtimePass": true
+    },
+    {
+      "noticeId": "7e24ebde-e0a4-4fe8-8ad1-ff267d1cee98",
+      "questionId": "income",
+      "value": "NO",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "expectedState": "followUp",
+      "actualState": "followUp",
+      "runtimePass": true
+    },
+    {
+      "noticeId": "7e24ebde-e0a4-4fe8-8ad1-ff267d1cee98",
+      "questionId": "assets",
+      "value": "NO",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "expectedState": "followUp",
+      "actualState": "followUp",
+      "runtimePass": true
+    },
+    {
+      "noticeId": "7e24ebde-e0a4-4fe8-8ad1-ff267d1cee98",
+      "questionId": "subscription",
+      "value": "NO",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "expectedState": "followUp",
+      "actualState": "followUp",
+      "runtimePass": true
+    },
+    {
+      "noticeId": "7e24ebde-e0a4-4fe8-8ad1-ff267d1cee98",
+      "questionId": "prebusiness",
+      "value": "NO",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "expectedState": "followUp",
+      "actualState": "followUp",
+      "runtimePass": true
+    },
+    {
+      "noticeId": "987a184e-505d-4a94-9487-b8bd8e0a1c56",
+      "questionId": "income",
+      "value": "NO",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "expectedState": "followUp",
+      "actualState": "followUp",
+      "runtimePass": true
+    },
+    {
+      "noticeId": "987a184e-505d-4a94-9487-b8bd8e0a1c56",
+      "questionId": "assets",
+      "value": "NO",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "expectedState": "followUp",
+      "actualState": "followUp",
+      "runtimePass": true
+    },
+    {
+      "noticeId": "b23d1f7e-0203-4da4-9045-37d2b405a955",
+      "questionId": "subscription",
+      "value": "NO",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "expectedState": "followUp",
+      "actualState": "followUp",
+      "runtimePass": true
+    },
+    {
+      "noticeId": "9e8781d0-4df9-4c7a-ac32-9a56df0d6382",
+      "questionId": "dual-income",
+      "value": "NO",
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "expectedState": "complete",
+      "actualState": "complete",
+      "runtimePass": true
+    }
+  ],
+  "premarriageIssueScope": {
+    "noticeId": "9a1ee6e4-2572-4ffe-9527-c063c366652b",
+    "issueId": "premarriage-form",
+    "questionIds": [],
+    "documentIds": [
+      "premarried"
+    ],
+    "pass": true
+  },
+  "failedRuntimeChecks": 0
+}

@@ -1,0 +1,1348 @@
+{
+  "packageId": "gpt-20261201-8d2a925c-f8f4-4267-8cdc-ee217264b625",
+  "noticeId": "8d2a925c-f8f4-4267-8cdc-ee217264b625",
+  "revision": 2,
+  "extractionId": "77afb701-7fb8-477f-a87e-48ea991ed74a",
+  "disposition": "PARTIAL",
+  "reviewNotes": "AI_ASSISTED_EDITORIAL · GPT 일회 원문 대조. PDF 1·4~9·12·14~18쪽의 실제 자격·완화·배점·접수 및 제출서류를 읽었습니다. 소득·총자산 배제에도 금융동의서가 명시된 점을 보존했습니다. 7쪽 절차도의 2026년 결과 표기는 9쪽 상세 모집일정의 2027년 3월 31일로 대조했습니다. 대전 거주 배점과 공주시 초본 제출 대상의 지역 표기 차이만 남겼습니다.",
+  "unresolvedFindings": [
+    "residence-history-city"
+  ],
+  "sourceReviews": [
+    {
+      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021111&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
+      "sha256": "4fab5a4d5b467fac693c10a3602af4f4487c678e9557ecf701779f8f858e3ce9",
+      "label": "공식 상세 본문",
+      "role": "OFFICIAL_DETAIL",
+      "reviewNotes": "공식 상세의 정정 공고 식별자와 첨부 목록을 확인했습니다."
+    },
+    {
+      "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487721",
+      "sha256": "7781598e3e878f4a6c858a85f64af23663a07e217ce8c24b66d2ab43efbc4e26",
+      "label": "(정정공고)대전광역시유성구ㆍ대덕구국민임대입주자모집공고(2026.11.16.).hwpx",
+      "role": "CURRENT_OFFICIAL_ATTACHMENT",
+      "reviewNotes": "동일 정정 한글본의 소득·총자산 배제/자동차 기준과 접수·제출서류 표를 PDF와 대조했습니다."
+    },
+    {
+      "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722",
+      "sha256": "246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+      "label": "(정정공고)대전광역시유성구ㆍ대덕구국민임대입주자모집공고(2026.11.16.).pdf",
+      "role": "CURRENT_OFFICIAL_ATTACHMENT",
+      "reviewNotes": "PDF 자격·배점·모집일정·제출서류를 직접 읽었습니다. 자산 가산은 자동차에만 적용하고 현장 신청 대상과 점심시간을 구분했습니다."
+    },
+    {
+      "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69482771",
+      "sha256": "afb2d7d0a4a6ae81045e4d8d6769931be26b39a67b32f1e9064b8243f91869be",
+      "label": "(게시용)국민임대유성타워,주은반석신청시제출양식(공고일2026.11.16.).pdf",
+      "role": "CURRENT_OFFICIAL_ATTACHMENT",
+      "reviewNotes": "8쪽 현장 양식에서 공급신청서, 개인정보, 중복선정, 예비신혼 신청/세대, 위임장 및 기준완화 각서를 확인했습니다."
+    },
+    {
+      "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69482826",
+      "sha256": "d56109e8eb7093450d471b957dfcffcb9aaf83adde2e55d57d5850eea486a6f8",
+      "label": "대전주은반석(32㎡)세대내부(예시1,2).zip",
+      "role": "CURRENT_OFFICIAL_ATTACHMENT",
+      "reviewNotes": "대전주은반석 32㎡ 세대 내부 예시 ZIP: 새로 확보한 실제 SHA입니다. 내부 MP4 2개로 분류되었으며 최종 영상 프레임 점검 결과는 root 담당 검토자가 보완합니다. 이 파일을 신청 자격·서류·접수 일정의 근거로 사용하지 않았습니다."
+    }
+  ],
+  "content": {
+    "summary": "지원 대상: 성년 무주택 세대가 대상이며 미성년 세대주 예외가 있어요. 소득·총자산 제한은 없지만 자동차 기준은 충족해야 해요.\n지원 내용: 대전 유성타워·주은반석 국민임대 예비입주자를 모집해요. 임대 보증금과 월 임대료로 거주하며 분양전환하지 않아요.",
+    "evidence": {
+      "label": "LH 공식 공고 원문",
+      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021111&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
+      "checkedAt": "2026-12-01"
+    },
+    "attachments": [
+      {
+        "label": "(정정공고)대전광역시유성구ㆍ대덕구국민임대입주자모집공고(2026.11.16.).hwpx",
+        "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487721",
+        "checkedAt": "2026-12-01"
+      },
+      {
+        "label": "(정정공고)대전광역시유성구ㆍ대덕구국민임대입주자모집공고(2026.11.16.).pdf",
+        "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722",
+        "checkedAt": "2026-12-01"
+      },
+      {
+        "label": "(게시용)국민임대유성타워,주은반석신청시제출양식(공고일2026.11.16.).pdf",
+        "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69482771",
+        "checkedAt": "2026-12-01"
+      },
+      {
+        "label": "대전주은반석(32㎡)세대내부(예시1,2).zip",
+        "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69482826",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "questions": [
+      {
+        "id": "applicant-age",
+        "title": "공고일에 어떤 신청자에 해당하나요?",
+        "reason": "2026년 11월 16일 기준 만 19세 이상이 원칙이에요. 미성년 세대주는 아래 예외를 증명하고 법정대리인의 동의·대리를 받아요. 외국인은 신청할 수 없어요.",
+        "evidence": {
+          "label": "공고문 4쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=4&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "ADULT",
+            "label": "만 19세 이상이에요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "MINOR_CHILD",
+            "label": "미성년 세대주로 같은 등본의 자녀를 부양해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "MINOR_SIBLING",
+            "label": "부모 등의 사망·실종·행방불명으로 같은 등본의 형제자매를 부양하는 미성년 세대주예요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "MINOR_FOREIGN",
+            "label": "외국인 부모가 있는 한부모가족의 한국 국적 미성년 세대주예요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NONE",
+            "label": "어느 경우에도 해당하지 않아요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false
+      },
+      {
+        "id": "household",
+        "title": "함께 심사할 가족을 확인했나요?",
+        "reason": "신청자와 배우자는 주소가 달라도 함께 심사해요. 신청자나 배우자와 같은 등본의 부모·조부모 및 신청자의 자녀·손주와 그 배우자를 포함해요. 배우자의 자녀·손주와 그 배우자는 신청자와 같은 등본일 때 포함해요. 등록된 외국인 배우자·직계가족은 공고의 등본·주소 기준을 확인해요. 미등록 외국인 배우자나 국내에 살지 않는 재외국민 배우자가 있으면 신청 제한을 확인해야 해요. 예비신혼부부는 혼인 후 함께 살 세대와 대표 신청자로 심사해요. 실종·행방불명·생계 및 주거 분리로 가족을 제외하려면 기관 확인 증빙이 필요해요.",
+        "evidence": {
+          "label": "공고문 4쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=4&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "YES",
+            "label": "가족 범위를 확인했어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "FOLLOWUP",
+            "label": "가족 범위의 예외를 확인해야 해요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false
+      },
+      {
+        "id": "home",
+        "title": "집이나 분양권·입주권이 있나요?",
+        "reason": "공고일부터 입주까지 심사할 가족 모두 무주택을 유지해야 해요. 매매로 취득한 분양권·입주권도 주택으로 봐요. 상속·증여로 받은 분양권 등 공고의 예외는 별도 증빙으로 확인해요.",
+        "evidence": {
+          "label": "공고문 4쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=4&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "NONE",
+            "label": "없어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "EXCEPTION",
+            "label": "공고의 무주택 예외에 해당할 수 있어요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "OWN",
+            "label": "예외가 아닌 집이나 권리가 있어요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false
+      },
+      {
+        "id": "s1-rank32-0",
+        "title": "거주·청약·자녀·혼인 가점을 확인했나요?",
+        "reason": "① 당해 주택건설지역 계속거주기간 (대전광역시에 계속 거주한 기간 / 가. 1년 이상 3년 미만 : 1점 나. 3년 이상 5년 미만 : 2점 다. 5년 이상 : 3점\n② 청약저축(주택청약종합저축) 납입횟수 / 가. 6회 이상 12회 이하 : 1점 / 나. 13회 이상 24회 이하 : 2점 다. 25회 이상 36회 이하 : 3점 / 라. 37회 이상 48회 이하 : 4점 마. 49회 이상 60회 이하 : 5점 / 바. 61회 이상 : 6점\n③ 미성년자녀수(태아 및 배우자의 전혼자녀, 조부모와 손자녀로만 구성된 세대의 손자녀 포함) * 만19세미만(2007.11.17 이후 출생자녀) / 가. 2자녀 : 2점 / 나. 3자녀 이상 : 3점\n④ 신혼부부, 예비신혼부부, 한부모가족, 유자녀혼인가구 * 중복 대상은 하나만 인정 / 가. 신혼부부（혼인중인 사람으로서 혼인기간이 7년 이내인 사람） : 3점 * 전 배우자였던 사람과 재혼하는 경우에는 이전 혼인기간 포함 나. 예비신혼부부（혼인을 계획 중이며 해당 주택의 입주 전까지 혼인사실을 증명할 수 있는 사람）: 3점 * 예비신혼부부의 경우 입주 전에 혼인관계증명서, 계약자의 세대별 주민등록표 등본(배우자가 세대 분리된 경우 배우자의 세대별 주민등록표 등본 및 계약자의 가족관계증명서 추가 제출)을 제출하여야 하고, 미제출하거나 ‘혼인한 배우자’가 ‘신청시 기재한 배우자’와 불일치 시 계약 해제 가능 다. 한부모가족(6세 이하의 자녀를 둔 경우, 태아포함) : 3점 라. 유자녀혼인가구(6세 이하의 자녀를 둔 혼인가구, 태아포함) : 3점\n⑤ 부모·자녀간 육아 지원세대 (동일단지에 한함) / 혼인기간이 7년 이내이고, 미성년자녀(임신중이거나 입양한자, 전혼자녀 포함)가 있는 신혼부부세대 및 부모세대가 신청자인 경우 : 각 3점 * 전 배우자였던 사람과 재혼하는 경우에는 이전 혼인기간 포함 ※ 배우자의 부모 포함 ※ 부모(자녀)가 기거주중인 국민임대단지로 자녀(부모)가 이전을 원하는 경우, 부모세대 자녀세대가 별개 세대로 한 단지를 각각 신청하는 경우, 한단지내에서 부모 자녀가 같이 거주하다 이중 한세대가 동일 단지를 신청하고 입주 시 세대 분리하는 경우 포함 ※ 가산점 부여는 신청한 2세대가 모두 당첨 시에만 부여하며 한세대라도 당첨이 되지 않는 경우는 가산점 미부여",
+        "evidence": {
+          "label": "공고문 8쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=8&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "YES",
+            "label": "내 순위·가점을 확인했어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NO",
+            "label": "해당하는 가점이 없어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false
+      },
+      {
+        "id": "s1-rank32-1",
+        "title": "취약계층 가점과 과거 계약 감점을 확인했나요?",
+        "reason": "⑥ 사회취약계층 * 중복 대상은 하나만 인정 / ·「공공주택 특별법 시행규칙」 별표3 제1호 가목부터 마목까지, 사목, 아목, 자목, 카목에 해당하는 자※ : 3점 ※ 가. 생계·의료급여 수급자(가구원 포함) 나. 국가유공자(보훈보상대상자, 5.18민주유공자, 특수임무유공자, 국가유공자에 준하는 군경 포함) 또는 그 유족 및 참전유공자로서 도시근로자 가구원수별 가구당 월평균소득 70%((1인가구는 90%, 2인가구는 80%)이하이고 영구임대주택자산요건을 충족하는 자 다. 일본군위안부피해자 라. 지원대상 한부모가족 마. 북한이탈주민으로서 도시근로자 가구원수별 가구당 월평균소득 70%이하(1인가구는 90%, 2인가구는 80%)이고 영구임대주택자산요건을 충족하는 자 사. 만65세이상의 직계존속(배우자 직계존속 포함)을 부양하는 자(피부양자의 배우자도 무주택자이어야 함)로서 생계·의료급여수급자 선정기준의 소득인정액 이하인 자 아. 아동복지시설에서 퇴소하는 자로서 아동복지시설의 장이 추천하고 도시근로자 가구원수별 가구당 월평균소득 70%(1인가구는 90%, 2인가구는 80%)이하이며 영구임대주택자산요건을 충족하는 자 자. 만65세 이상인 사람으로서 국민기초생활보장법상 수급권자 또는 차상위계층에 해당하는 자 카. 기타 국토교통부장관, 시∙도지사가 영구임대주택의 입주가 필요하다고 인정하는 자\n⑥ 사회취약계층 * 중복 대상은 하나만 인정 / ·「국민기초생활 보장법」 제2조제10호에 따른 차상위계층에 속한 사람(생계‧의료급여 이외의 수급자 및 그 가구원 포함) : 3점\n⑥ 사회취약계층 * 중복 대상은 하나만 인정 / ·영구임대주택에 거주하는 자(계약자에 한함)중 주택청약종합저축(종전 청약저축 포함)가입자 : 3점\n⑦ 공사 국민임대주택에 과거 계약사실이 있는 경우 감점 산정기준 가. 최근 1년 이내에 계약한 사실이 있는 경우 : -5점 나. 최근 3년 이내에 계약한 사실이 있는 경우 : -3점 * (기간산정) 과거 공사 국민임대주택 계약일로부터 당해 공급하는 국민임대주택의 예비입주자 모집공고일 * 다수의 국민임대주택에 계약한 사실이 있는 경우에는 가장 최근 계약일 적용(갱신계약은 제외) * 명의변경이 이루어진 후 양도인 또는 양수인이 국민임대 신청시 명의변경 대상 임대주택의 최초계약일이 감점 산정기준일(예를 들면 ‘22.5.1. 국민임대 최초계약 후 입주, ’23.3.1. 명의변경, ‘23.4.1. 국민임대 재신청시 양도인 양수인 모두 1년 이내이므로 –5점, 만약 ’23.5.3. 신청한다면 1년 초과하였으므로 –3점) ※ 단, 입주자가 출산, 노부모부양, 사망 등의 사유로 가구원 수가 변동되어 다른 면적으로 재신청하는 경우 감점 적용을 배제",
+        "evidence": {
+          "label": "공고문 9쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=9&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "YES",
+            "label": "내 순위·가점을 확인했어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NO",
+            "label": "해당하는 가점이 없어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false
+      },
+      {
+        "id": "s1-docs-1",
+        "title": "내 가족·신청 상황에 해당하는 것을 골라 주세요",
+        "reason": "해당하는 상황이나 신청하려는 배점·자격 증빙을 고르세요. 정확한 제출 대상과 발급 방법은 각 서류에 표시됩니다.",
+        "evidence": {
+          "label": "공고문 15쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=15&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "D1",
+            "label": "현장으로 신청해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "D2",
+            "label": "공공 마이데이터 제공을 선택해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "D3",
+            "label": "등본에 배우자가 없거나 외국인 배우자·육아지원·노부모·예비신혼 가족관계를 증명해야 해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "D4",
+            "label": "공고 후 주소·세대주 변경 또는 거주기간 확인이 필요하거나 예비신혼 대표 신청자예요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "D5",
+            "label": "배우자와 등본이 달라요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "D6",
+            "label": "태아·입양 자녀를 자녀 수나 가점에 넣어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "D7",
+            "label": "신혼·예비신혼·부모자녀 육아지원 가점을 받아요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "D8",
+            "label": "가족 수가 바뀌어 다른 면적으로 재신청하며 감점 제외를 받아요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "D9",
+            "label": "배우자가 외국인이에요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "D10",
+            "label": "청약 순위·납입 가점을 인정받아요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "D11",
+            "label": "생계·의료급여 수급자(세대원 포함)",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "D12",
+            "label": "국가유공자(보훈보상대상자, 5.18민주유공자, 특수임무유공자, 국가유공자에 준하는 군경 등 포함) 또는 그 유족 및 참전유공자로서 해당 세대의 월평균소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 70퍼센트(1인가구 90%, 2인가구 80%) 이하이고 영구임대주택의 자산요건을 충족한 자",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "D13",
+            "label": "일본군위안부 피해자",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "D14",
+            "label": "지원대상 한부모가족",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "D15",
+            "label": "북한이탈주민으로서 해당 세대의 월평균소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 70퍼센트(1인가구 90%, 2인가구 80%) 이하이고 영구임대주택의 자산요건을 충족한 자",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NONE",
+            "label": "해당 사항 없음",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "MULTIPLE",
+        "constraints": null,
+        "reviewRequired": false
+      },
+      {
+        "id": "s1-docs-2",
+        "title": "추가 가점이나 대리 신청에 해당하나요?",
+        "reason": "해당하는 상황이나 신청하려는 배점·자격 증빙을 고르세요. 정확한 제출 대상과 발급 방법은 각 서류에 표시됩니다.",
+        "evidence": {
+          "label": "공고문 17쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=17&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "D1",
+            "label": "65세 이상의 직계존속(배우자의 직계존속을 포함) 부양자 중 생계·의료급여 수급자 선정기준 소득인정액 이하인 자 (피부양자의 배우자도 무주택자이어야 함)",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "D2",
+            "label": "아동복지시설에서 퇴소하는 자 중 아동복지시설의 장이 추천하는 자로서 해당 세대의 월평균소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 70퍼센트(1인가구 90%, 2인가구 80%) 이하이고 영구임대주택의 자산요건을 충족한 자",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "D3",
+            "label": "65세 이상인 사람으로서 「국민기초생활 보장법」 제2조제1호에 따른 수급권자 또는 같은 조 제10호에 따른 차상위계층에 해당하는 사람",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "D4",
+            "label": "국토교통부장관 또는 시·도지사가 영구임대주택의 입주가 필요하다고 인정하는 자",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "D5",
+            "label": "「국민기초생활 보장법」 제2조제10호에 따른 차상위계층에 속한 사람(「국민기초생활 보장법」 제2조제2호에 따른 수급자로서 같은법 제7조제1항제1호에 따른 생계급여 수급자 또는 같은 항 제3호에 따른 의료급여수급자가 아닌 자와 그 가구원을 포함한다)",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "D6",
+            "label": "영구임대주택에 거주하는 자(계약자에 한함) 중 청약저축가입자",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "D7",
+            "label": "본인 직접 신청할 때",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "D8",
+            "label": "배우자가 대리 신청할 때",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "D9",
+            "label": "기타 대리인이 대리 신청할 때",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NONE",
+            "label": "해당 사항 없음",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "MULTIPLE",
+        "constraints": null,
+        "reviewRequired": false
+      },
+      {
+        "id": "sublet",
+        "title": "중복 신청·입주 또는 불법 전대 이력이 있나요?",
+        "reason": "한 세대 한 주택만 신청해요. 기존 임대 거주 가족 일부가 신청하면 입주 전 세대를 분리하되 기존 임차인의 배우자는 분리해도 중복 입주할 수 없어요. 불법 양도·전대 적발 후 4년이 지나지 않은 가족이 있으면 선정되지 않아요.",
+        "evidence": {
+          "label": "공고문 4쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=4&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "NO",
+            "label": "해당 없어요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "YES",
+            "label": "해당 여부를 확인해야 해요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false
+      },
+      {
+        "id": "target",
+        "title": "어느 단지를 신청하나요?",
+        "reason": "50㎡ 미만으로 거주지 순위→배점→추첨 순이에요. 유성타워는 유성구 거주자 1순위, 서구·대덕구·계룡·공주·세종·청주 2순위예요. 주은반석은 대덕구 거주자 1순위, 유성구·서구·중구·동구·청주 2순위예요. 그 외는 3순위예요.",
+        "evidence": {
+          "label": "공고문 7쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=7&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "TOWER",
+            "label": "유성타워에 신청해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "BANSUK",
+            "label": "주은반석에 신청해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false
+      },
+      {
+        "id": "car",
+        "title": "자동차 가액이 공고 기준 안에 있나요?",
+        "reason": "소득·총자산 제한은 없고 자동차 기준은 적용해요. 기본 한도는 4,542만 원이며 2023년 3월 28일 이후 출생·입양 자녀·태아가 있으면 가산해요. 같은 등본의 인정 자녀 1명은 4,996만 원, 2명 이상은 5,451만 원이에요. 기준일 이후 자녀가 있으면 이전에 태어난 미성년 자녀도 최대 2명까지 함께 세요. 장애인·국가유공자 보철용 차량 등은 공고의 제외 기준을 확인해요.",
+        "evidence": {
+          "label": "공고문 5쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=5&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "YES",
+            "label": "가족의 차량이 해당 한도 안이에요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "EXEMPT",
+            "label": "공고에서 제외하는 차량이에요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NO",
+            "label": "한도를 넘어요",
+            "requiresFollowUp": true
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false
+      },
+      {
+        "id": "application-method",
+        "title": "온라인 신청인가요, 현장 신청인가요?",
+        "reason": "온라인은 12월 7일 10:00~9일 16:00예요. 현장 신청은 만 65세 이상 고령자·장애인만 12월 9일 10:00~16:00, 점심 12:00~13:00 제외예요. 현장 신청자는 신청 때 서류를 내고, 온라인 대상자는 12월 29~31일 인터넷 또는 등기우편으로 내요.",
+        "evidence": {
+          "label": "공고문 9쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=9&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "ONLINE",
+            "label": "인터넷·모바일로 신청해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "VISIT",
+            "label": "만 65세 이상 또는 장애인으로 현장 신청해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false
+      },
+      {
+        "id": "contract-stage",
+        "title": "계약 순번을 안내받았나요?",
+        "reason": "빈집과 예비 순번에 따라 계약을 별도 안내해요. 기준 완화 입주자는 첨부 각서의 갱신계약 조건을 확인해요.",
+        "evidence": {
+          "label": "공고문 19쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=19&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "options": [
+          {
+            "value": "YES",
+            "label": "해당해요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "NO",
+            "label": "해당하지 않아요",
+            "requiresFollowUp": false
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "잘 모르겠어요",
+            "requiresFollowUp": true
+          }
+        ],
+        "inputKind": "SINGLE",
+        "constraints": null,
+        "reviewRequired": false
+      }
+    ],
+    "documents": [
+      {
+        "id": "s1-file-54-1-0",
+        "title": "국민임대주택 공급신청서",
+        "conditionQuestionId": "s1-docs-1",
+        "method": "• (제출대상) 현장방문 신청자 • (제출시점) 청약신청 시 제출",
+        "issuer": "관할 사무소 또는 LH 청약 센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 15쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=15&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D1"
+        ]
+      },
+      {
+        "id": "s1-file-54-2-0",
+        "title": "개인정보수집 ·이용 및 제3자 제공 동의서",
+        "conditionQuestionId": null,
+        "method": "• (제출대상) 모든 신청자 • (작성방법) 공고 시에 첨부된 동의서에 세대구성원 전원(예비신혼부부의 경우 혼인으로 구성될 세대의 세대원)이 서명 * 14세 미만의 세대구성원은 보호자(법정대리인)가 서명 • (제출시점) - 현장방문 신청자 : 접수시점에 제출 - 인터넷‧모바일 신청자 : 서류제출대상자로 확정된 후 서류 제출시점에 제출 ※ (주의) 동의서를 제출하지 않는 경우 임대주택 입주자 신청접수가 거부됨",
+        "issuer": "관할 사무소 또는 LH 청약 센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 15쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=15&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": null
+      },
+      {
+        "id": "s1-file-54-3-0",
+        "title": "예비입주자 중복선정 불가사항확인서",
+        "conditionQuestionId": null,
+        "method": "• (제출대상) 모든 신청자 • (작성방법) LH 홈페이지에서 확인서를 내려받은 후, 내용을 확인하고 신청자가 서명 또는 날인 (예비신혼부부의 경우 대표신청자) ※ (주의) 동의서를 제출하지 않을 경우 입주자 모집 신청･접수가 거부됨",
+        "issuer": "관할 사무소 또는 LH 청약 센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 15쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=15&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": null
+      },
+      {
+        "id": "s1-file-54-5-0",
+        "title": "[선택] 본인 행정정보 제공요구서",
+        "conditionQuestionId": "s1-docs-1",
+        "method": "• (제출대상) 공공 마이데이터를 활용하여 서류를 제출을 희망하는 자 • (제출방법) 온라인(청약플러스) / 오프라인 두가지 방식 모두 가능 ※ (주의) 세대원은 전원이 본인정보 제3자 제공 요구서를 제출하는 경우(=공공마이데이터 활용 동의) 에만 공공 마이데이터를 활용할 수 있습니다.",
+        "issuer": "관할 사무소 또는 LH 청약 센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 15쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=15&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D2"
+        ]
+      },
+      {
+        "id": "s1-file-54-6-0",
+        "title": "주민등록표등본 (전부표기, 상세)",
+        "conditionQuestionId": null,
+        "method": "• (제출대상) 모든 신청자 • (발급방법) 세대구성원과 세대주와의 상세 가족관계, 세대구성원의 전입일/변동일 사유, 세대구성 사유, 세대주 및 세대구성원 전원의 주민등록번호, 세대구성원 이름 등이 전부 표기되도록 발급 * 입주자 모집공고일 이후 ‘입주자 모집공고일 현재의 세대주’와 주민등록표등본이 분리된 공급신청자는 ‘입주자 모집공고일 현재의 세대주'의 주민등록표등본 1통 추가 제출 * 예비신혼부부의 경우 신청자 및 예비배우자 2인 모두 각각 제출",
+        "issuer": "행정복지센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 15쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=15&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": null
+      },
+      {
+        "id": "s1-file-54-7-0",
+        "title": "가족관계증명서 (상세)",
+        "conditionQuestionId": "s1-docs-1",
+        "method": "• (제출대상) 아래 해당자 - 주민등록표등본에서 배우자 확인이 불가한 경우(예. 세대분리, 미혼, 이혼, 사별 등) - 배우자가 외국인인 경우 - 부모·자녀간 육아지원세대 배점을 받고자 할 경우 - 65세 이상 직계존속(배우자의 직계존속 포함) 부양으로 사회취약계층 가산점을 받고자 하는 신청자 중 주민등록표등본상 피부양자의 배우자를 확인할 수 없는 경우에는 “피부양자의 가족관계증명서\" 제출 - 예비신혼부부 신청자 중 혼인으로 구성될 세대에 신청자와 예비배우자 외의 사람을 포함하는 경우 해당 세대원과의 관계를 확인할 수 있는 “신청자 또는 예비배우자의 가족관계증명서” 제출",
+        "issuer": "행정복지센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 16쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=16&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D3"
+        ]
+      },
+      {
+        "id": "s1-file-54-8-0",
+        "title": "신청자의 주민등록표초본 (전부표기, 상세)",
+        "conditionQuestionId": "s1-docs-1",
+        "method": "공고일 이후 주소·세대주가 바뀌었거나 대전광역시 거주기간을 등본으로 확인할 수 없으면 제출해요. 과거 주소·세대주 이름·관계를 모두 표시해요. 예비신혼부부는 대표 신청자의 초본을 내요.",
+        "issuer": "행정복지센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 16쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=16&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D4"
+        ]
+      },
+      {
+        "id": "s1-file-54-9-0",
+        "title": "(신청자의 배우자) 주민등록표등본 (전부표기, 상세)",
+        "conditionQuestionId": "s1-docs-1",
+        "method": "• (제출대상) 신청자와 주민등록표가 분리된 신청자의 배우자 • (발급방법) 세대구성원과 세대주와의 상세 가족관계, 세대구성원의 전입일/변동일 사유, 세대구성 사유, 세대주 및 세대구성원 전원의 주민등록번호, 세대구성원의 이름 등이 전부 표기되도록 발급",
+        "issuer": "행정복지센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 16쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=16&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D5"
+        ]
+      },
+      {
+        "id": "s1-file-54-10-0",
+        "title": "임신진단서 /입양관계증명서",
+        "conditionQuestionId": "s1-docs-1",
+        "method": "태아·입양 자녀를 가구원·자녀 수·가점 또는 소득·자산 가산에 포함하려면 공고일 이후 의료기관의 임신진단서 또는 입양관계증명서를 내요.",
+        "issuer": "의료법에 의한 의료기관 /행정복지센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 16쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=16&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D6"
+        ]
+      },
+      {
+        "id": "s1-file-54-11-0",
+        "title": "혼인관계서류",
+        "conditionQuestionId": "s1-docs-1",
+        "method": "• (제출대상) 신혼부부 또는 부모·자녀간 육아지원 신혼부부세대 배점을 받으려는 자\n• (발급방법) - 신혼부부 또는 육아지원 신혼부부세대 : 혼인관계증명서(상세)\n- 예비신혼부부 : 예비신혼부부용 신청확인서 및 세대구성확인서(공사양식),대표신청자의 예비배우자 신분증 사본",
+        "issuer": "행정복지센터 /관할 사무소, LH 청약 센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 16쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=16&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D7"
+        ]
+      },
+      {
+        "id": "s1-file-54-14-0",
+        "title": "감점 적용 배제 관련 서류",
+        "conditionQuestionId": "s1-docs-1",
+        "method": "<아래 해당자만 제출> 입주자가 출산, 노부모부양, 사망 등의 사유로 가구원 수가 변동되어 다른 면적으로 재신청하는 경우\n• 출산 : 기본증명서 등 세대구성원의 출생사실을 확인할 수 있는 서류\n• 사망 : 기본증명서 등 세대구성원의 사망사실을 확인할 수 있는 서류\n• 노부모부양 : 주민등록표등본",
+        "issuer": "행정복지센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 16쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=16&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D8"
+        ]
+      },
+      {
+        "id": "s1-file-54-18-0",
+        "title": "외국인등록사실 증명서",
+        "conditionQuestionId": "s1-docs-1",
+        "method": "< 해당자만 제출 > • 배우자가 외국인인 경우",
+        "issuer": "출입국 관리 사무소",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 17쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=17&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D9"
+        ]
+      },
+      {
+        "id": "s1-file-54-19-0",
+        "title": "청약순위확인서",
+        "conditionQuestionId": "s1-docs-1",
+        "method": "청약 순위나 납입 가점을 인정받으려면 11월 17일 이후 청약홈 또는 가입 은행에서 발급해요. 통장에 찍힌 횟수가 아닌 인정 횟수를 확인해요.",
+        "issuer": "한국 부동산원",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 17쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=17&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D10"
+        ]
+      },
+      {
+        "id": "s1-file-55-1-0",
+        "title": "국민기초생활수급자 증명서,",
+        "conditionQuestionId": "s1-docs-1",
+        "method": "생계·의료급여 수급자(세대원 포함)에 해당할 때 공고에 열거된 증빙을 준비합니다. 제출서류: 국민기초생활수급자 증명서,",
+        "issuer": "행정복지센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 17쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=17&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D11"
+        ]
+      },
+      {
+        "id": "s1-file-55-2-0",
+        "title": "국가유공자 등 확인서",
+        "conditionQuestionId": "s1-docs-1",
+        "method": "국가유공자(보훈보상대상자, 5.18민주유공자, 특수임무유공자, 국가유공자에 준하는 군경 등 포함) 또는 그 유족 및 참전유공자로서 해당 세대의 월평균소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 70퍼센트(1인가구 90%, 2인가구 80%) 이하이고 영구임대주택의 자산요건을 충족한 자에 해당할 때 공고에 열거된 증빙을 준비합니다. 제출서류: 국가유공자 등 확인서",
+        "issuer": "지방보훈청",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 17쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=17&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D12"
+        ]
+      },
+      {
+        "id": "s1-file-55-3-0",
+        "title": "영구임대아파트 지원대상자 증명서",
+        "conditionQuestionId": "s1-docs-1",
+        "method": "국가유공자(보훈보상대상자, 5.18민주유공자, 특수임무유공자, 국가유공자에 준하는 군경 등 포함) 또는 그 유족 및 참전유공자로서 해당 세대의 월평균소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 70퍼센트(1인가구 90%, 2인가구 80%) 이하이고 영구임대주택의 자산요건을 충족한 자에 해당할 때 공고에 열거된 증빙을 준비합니다. 제출서류: 영구임대아파트 지원대상자 증명서",
+        "issuer": "지방보훈청",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 17쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=17&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D12"
+        ]
+      },
+      {
+        "id": "s1-file-55-4-0",
+        "title": "국가유공자에 준하는 군경 등(유족 또는 가족)확인서",
+        "conditionQuestionId": "s1-docs-1",
+        "method": "국가유공자(보훈보상대상자, 5.18민주유공자, 특수임무유공자, 국가유공자에 준하는 군경 등 포함) 또는 그 유족 및 참전유공자로서 해당 세대의 월평균소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 70퍼센트(1인가구 90%, 2인가구 80%) 이하이고 영구임대주택의 자산요건을 충족한 자에 해당할 때 공고에 열거된 증빙을 준비합니다. 제출서류: 국가유공자에 준하는 군경 등(유족 또는 가족)확인서",
+        "issuer": "지방보훈청",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 17쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=17&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D12"
+        ]
+      },
+      {
+        "id": "s1-file-55-5-0",
+        "title": "일본군위안부 결정통지서 사본",
+        "conditionQuestionId": "s1-docs-1",
+        "method": "일본군위안부 피해자에 해당할 때 공고에 열거된 증빙을 준비합니다. 제출서류: 일본군위안부 결정통지서 사본",
+        "issuer": "성평등가족부",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 17쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=17&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D13"
+        ]
+      },
+      {
+        "id": "s1-file-55-6-0",
+        "title": "한부모가족 증명서",
+        "conditionQuestionId": "s1-docs-1",
+        "method": "지원대상 한부모가족에 해당할 때 공고에 열거된 증빙을 준비합니다. 제출서류: 한부모가족 증명서",
+        "issuer": "행정복지센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 17쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=17&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D14"
+        ]
+      },
+      {
+        "id": "s1-file-55-7-0",
+        "title": "북한이탈주민등록확인서",
+        "conditionQuestionId": "s1-docs-1",
+        "method": "북한이탈주민으로서 해당 세대의 월평균소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 70퍼센트(1인가구 90%, 2인가구 80%) 이하이고 영구임대주택의 자산요건을 충족한 자에 해당할 때 공고에 열거된 증빙을 준비합니다. 제출서류: 북한이탈주민등록확인서",
+        "issuer": "시·군·구청",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 17쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=17&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D15"
+        ]
+      },
+      {
+        "id": "s1-file-55-8-0",
+        "title": "사회보장급여통지서에 첨부된 “소득인정액 산정결과서”(수급자 신청 후 사회보장급여통지서를 수령하는데 시간이 통상 2달이 소요되므로 미리 발급신청 요망)",
+        "conditionQuestionId": "s1-docs-2",
+        "method": "65세 이상의 직계존속(배우자의 직계존속을 포함) 부양자 중 생계·의료급여 수급자 선정기준 소득인정액 이하인 자 (피부양자의 배우자도 무주택자이어야 함)에 해당할 때 공고에 열거된 증빙을 준비합니다. 제출서류: 사회보장급여통지서에 첨부된 “소득인정액 산정결과서”(수급자 신청 후 사회보장급여통지서를 수령하는데 시간이 통상 2달이 소요되므로 미리 발급신청 요망)",
+        "issuer": "행정복지센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 17쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=17&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D1"
+        ]
+      },
+      {
+        "id": "s1-file-55-9-0",
+        "title": "추천서, 아동복지시설신고증 사본",
+        "conditionQuestionId": "s1-docs-2",
+        "method": "아동복지시설에서 퇴소하는 자 중 아동복지시설의 장이 추천하는 자로서 해당 세대의 월평균소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 70퍼센트(1인가구 90%, 2인가구 80%) 이하이고 영구임대주택의 자산요건을 충족한 자에 해당할 때 공고에 열거된 증빙을 준비합니다. 제출서류: 추천서, 아동복지시설신고증 사본",
+        "issuer": "아동복지시설",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 17쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=17&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D2"
+        ]
+      },
+      {
+        "id": "s1-file-55-10-0",
+        "title": "국민기초생활수급자 증명서, 차상위계층임을 입증하는 서류",
+        "conditionQuestionId": "s1-docs-2",
+        "method": "65세 이상인 사람으로서 「국민기초생활 보장법」 제2조제1호에 따른 수급권자 또는 같은 조 제10호에 따른 차상위계층에 해당하는 사람에 해당할 때 공고에 열거된 증빙을 준비합니다. 제출서류: 국민기초생활수급자 증명서, 차상위계층임을 입증하는 서류",
+        "issuer": "행정복지센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 17쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=17&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D3"
+        ]
+      },
+      {
+        "id": "s1-file-55-11-0",
+        "title": "해당증빙서류",
+        "conditionQuestionId": "s1-docs-2",
+        "method": "국토교통부장관 또는 시·도지사가 영구임대주택의 입주가 필요하다고 인정하는 자에 해당할 때 공고에 열거된 증빙을 준비합니다. 제출서류: 해당증빙서류",
+        "issuer": "관련기관",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=18&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D4"
+        ]
+      },
+      {
+        "id": "s1-file-55-12-0",
+        "title": "복지대상급여(변경)신청결과 통보서",
+        "conditionQuestionId": "s1-docs-2",
+        "method": "「국민기초생활 보장법」 제2조제10호에 따른 차상위계층에 속한 사람(「국민기초생활 보장법」 제2조제2호에 따른 수급자로서 같은법 제7조제1항제1호에 따른 생계급여 수급자 또는 같은 항 제3호에 따른 의료급여수급자가 아닌 자와 그 가구원을 포함한다)에 해당할 때 공고에 열거된 증빙을 준비합니다. 제출서류: 복지대상급여(변경)신청결과 통보서",
+        "issuer": "건강보험공단/ 행정복지센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=18&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D5"
+        ]
+      },
+      {
+        "id": "s1-file-55-13-0",
+        "title": "차상위 본인부담 경감 대상자 증명서",
+        "conditionQuestionId": "s1-docs-2",
+        "method": "「국민기초생활 보장법」 제2조제10호에 따른 차상위계층에 속한 사람(「국민기초생활 보장법」 제2조제2호에 따른 수급자로서 같은법 제7조제1항제1호에 따른 생계급여 수급자 또는 같은 항 제3호에 따른 의료급여수급자가 아닌 자와 그 가구원을 포함한다)에 해당할 때 공고에 열거된 증빙을 준비합니다. 제출서류: 차상위 본인부담 경감 대상자 증명서",
+        "issuer": "건강보험공단/ 행정복지센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=18&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D5"
+        ]
+      },
+      {
+        "id": "s1-file-55-14-0",
+        "title": "자활급여대상자 증명서(자활근로자 확인서)",
+        "conditionQuestionId": "s1-docs-2",
+        "method": "「국민기초생활 보장법」 제2조제10호에 따른 차상위계층에 속한 사람(「국민기초생활 보장법」 제2조제2호에 따른 수급자로서 같은법 제7조제1항제1호에 따른 생계급여 수급자 또는 같은 항 제3호에 따른 의료급여수급자가 아닌 자와 그 가구원을 포함한다)에 해당할 때 공고에 열거된 증빙을 준비합니다. 제출서류: 자활급여대상자 증명서(자활근로자 확인서)",
+        "issuer": "건강보험공단/ 행정복지센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=18&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D5"
+        ]
+      },
+      {
+        "id": "s1-file-55-15-0",
+        "title": "장애수당 대상자 확인서,",
+        "conditionQuestionId": "s1-docs-2",
+        "method": "「국민기초생활 보장법」 제2조제10호에 따른 차상위계층에 속한 사람(「국민기초생활 보장법」 제2조제2호에 따른 수급자로서 같은법 제7조제1항제1호에 따른 생계급여 수급자 또는 같은 항 제3호에 따른 의료급여수급자가 아닌 자와 그 가구원을 포함한다)에 해당할 때 공고에 열거된 증빙을 준비합니다. 제출서류: 장애수당 대상자 확인서,",
+        "issuer": "건강보험공단/ 행정복지센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=18&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D5"
+        ]
+      },
+      {
+        "id": "s1-file-55-16-0",
+        "title": "장애아동수당 대상자 확인서",
+        "conditionQuestionId": "s1-docs-2",
+        "method": "「국민기초생활 보장법」 제2조제10호에 따른 차상위계층에 속한 사람(「국민기초생활 보장법」 제2조제2호에 따른 수급자로서 같은법 제7조제1항제1호에 따른 생계급여 수급자 또는 같은 항 제3호에 따른 의료급여수급자가 아닌 자와 그 가구원을 포함한다)에 해당할 때 공고에 열거된 증빙을 준비합니다. 제출서류: 장애아동수당 대상자 확인서",
+        "issuer": "건강보험공단/ 행정복지센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=18&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D5"
+        ]
+      },
+      {
+        "id": "s1-file-55-17-0",
+        "title": "장애인연금 대상자 확인서(차상위초과부가급여 제외)",
+        "conditionQuestionId": "s1-docs-2",
+        "method": "「국민기초생활 보장법」 제2조제10호에 따른 차상위계층에 속한 사람(「국민기초생활 보장법」 제2조제2호에 따른 수급자로서 같은법 제7조제1항제1호에 따른 생계급여 수급자 또는 같은 항 제3호에 따른 의료급여수급자가 아닌 자와 그 가구원을 포함한다)에 해당할 때 공고에 열거된 증빙을 준비합니다. 제출서류: 장애인연금 대상자 확인서(차상위초과부가급여 제외)",
+        "issuer": "건강보험공단/ 행정복지센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=18&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D5"
+        ]
+      },
+      {
+        "id": "s1-file-55-18-0",
+        "title": "한부모가족 증명서",
+        "conditionQuestionId": "s1-docs-2",
+        "method": "「국민기초생활 보장법」 제2조제10호에 따른 차상위계층에 속한 사람(「국민기초생활 보장법」 제2조제2호에 따른 수급자로서 같은법 제7조제1항제1호에 따른 생계급여 수급자 또는 같은 항 제3호에 따른 의료급여수급자가 아닌 자와 그 가구원을 포함한다)에 해당할 때 공고에 열거된 증빙을 준비합니다. 제출서류: 한부모가족 증명서",
+        "issuer": "건강보험공단/ 행정복지센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=18&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D5"
+        ]
+      },
+      {
+        "id": "s1-file-55-19-0",
+        "title": "차상위계층확인서(중위소득 50%이하자로서 신청후 발급에 60일 소요 되므로 미리 확인 요망) 등 차상위계층임을 확인할 수 있는 서류",
+        "conditionQuestionId": "s1-docs-2",
+        "method": "「국민기초생활 보장법」 제2조제10호에 따른 차상위계층에 속한 사람(「국민기초생활 보장법」 제2조제2호에 따른 수급자로서 같은법 제7조제1항제1호에 따른 생계급여 수급자 또는 같은 항 제3호에 따른 의료급여수급자가 아닌 자와 그 가구원을 포함한다)에 해당할 때 공고에 열거된 증빙을 준비합니다. 제출서류: 차상위계층확인서(중위소득 50%이하자로서 신청후 발급에 60일 소요 되므로 미리 확인 요망) 등 차상위계층임을 확인할 수 있는 서류",
+        "issuer": "건강보험공단/ 행정복지센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=18&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D5"
+        ]
+      },
+      {
+        "id": "s1-file-55-20-0",
+        "title": "국민기초생활수급자 증명서,",
+        "conditionQuestionId": "s1-docs-2",
+        "method": "「국민기초생활 보장법」 제2조제10호에 따른 차상위계층에 속한 사람(「국민기초생활 보장법」 제2조제2호에 따른 수급자로서 같은법 제7조제1항제1호에 따른 생계급여 수급자 또는 같은 항 제3호에 따른 의료급여수급자가 아닌 자와 그 가구원을 포함한다)에 해당할 때 공고에 열거된 증빙을 준비합니다. 제출서류: 국민기초생활수급자 증명서,",
+        "issuer": "건강보험공단/ 행정복지센터",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=18&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D5"
+        ]
+      },
+      {
+        "id": "s1-file-55-21-0",
+        "title": "임대차계약서 사본 또는 계약사실확인원, 청약통장1면 사본",
+        "conditionQuestionId": "s1-docs-2",
+        "method": "영구임대주택에 거주하는 자(계약자에 한함) 중 청약저축가입자에 해당할 때 공고에 열거된 증빙을 준비합니다. 제출서류: 임대차계약서 사본 또는 계약사실확인원, 청약통장1면 사본",
+        "issuer": "공식 모집공고 제출서류 표",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=18&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D6"
+        ]
+      },
+      {
+        "id": "s1-file-56-1-0",
+        "title": "본인 직접 신청할 때 · 현장 지참 서류",
+        "conditionQuestionId": "s1-docs-2",
+        "method": "① 본인 신분증(주민등록증, 운전면허증, 여권만 인정) ② 본인 도장(서명으로 대체 가능)",
+        "issuer": "신청자 준비",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=18&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D7"
+        ]
+      },
+      {
+        "id": "s1-file-56-2-0",
+        "title": "배우자가 대리 신청할 때 · 현장 지참 서류",
+        "conditionQuestionId": "s1-docs-2",
+        "method": "① 본인(신청자) 및 배우자의 신분증(주민등록증, 운전면허증, 여권만 인정) ② 본인(신청자) 도장 ③ 본인(신청자)과의 관계 입증서류(주민등록표등본 등)",
+        "issuer": "신청자 준비",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=18&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D8"
+        ]
+      },
+      {
+        "id": "s1-file-56-3-0",
+        "title": "기타 대리인이 대리 신청할 때 · 현장 지참 서류",
+        "conditionQuestionId": "s1-docs-2",
+        "method": "① (인감증명방식) 본인(신청자)의 인감증명서, 위임장(인감증명서상의 도장일 것), 본인(신청자)의 인감도장 ② (본인서명방식) 본인(신청자)의 본인서명사실확인서, 본인(신청자)이 자필 서명한 위임장(본인서명사실확인서상의 서명일 것), * 수임인 서명란에 대리인 성명을 반드시 명기 ③ 공통 : 본인(신청자) 및 대리인의 신분증(주민등록증, 운전면허증, 여권만 인정)",
+        "issuer": "신청자 준비",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 18쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=18&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "D9"
+        ]
+      },
+      {
+        "id": "minor-proof",
+        "title": "미성년 세대주 예외 증빙",
+        "conditionQuestionId": "applicant-age",
+        "method": "같은 등본의 자녀·형제자매 부양, 부모의 사망·실종·행방불명 또는 외국인 부모가 있는 한부모가족의 내국인 미성년 세대주 해당 사실과 법정대리를 증명해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 4쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=4&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "MINOR_CHILD",
+          "MINOR_SIBLING",
+          "MINOR_FOREIGN"
+        ]
+      },
+      {
+        "id": "home-proof",
+        "title": "무주택 인정 예외 증빙",
+        "conditionQuestionId": "home",
+        "method": "상속·증여·주택 처분 등 본인에게 해당하는 예외의 사실관계를 공식 서류로 확인해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 4쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=4&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "EXCEPTION"
+        ]
+      },
+      {
+        "id": "finance",
+        "title": "금융정보 등 제공 동의서",
+        "conditionQuestionId": null,
+        "method": "공고 제출서류 표에 모든 신청자의 서류로 기재되어 있어요. 세대원이 서명한 동의서를 준비해요. 소득·총자산 기준 배제와 제출서류 의무는 구분해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": null,
+        "evidence": {
+          "label": "공고문 15쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=15&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": null
+      },
+      {
+        "id": "waiver",
+        "title": "기준 완화 입주자 각서",
+        "conditionQuestionId": "contract-stage",
+        "method": "계약 순번을 안내받으면 첨부 서식 8쪽의 각서 내용을 확인하고 서명해요.",
+        "issuer": "LH · 공고 지정 발급처",
+        "issueUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69482771",
+        "evidence": {
+          "label": "공고문 19쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=19&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "conditionAnswerValues": [
+          "YES"
+        ],
+        "issueLabel": "공식 양식 보기"
+      }
+    ],
+    "schedules": [
+      {
+        "id": "start",
+        "title": "신청 접수 시작",
+        "date": "2026-12-07T10:00",
+        "evidence": {
+          "label": "공고문 9쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=9&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "timingDescription": null
+      },
+      {
+        "id": "end",
+        "title": "신청 접수 마감",
+        "date": "2026-12-09T16:00",
+        "evidence": {
+          "label": "공고문 9쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=9&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "timingDescription": null
+      },
+      {
+        "id": "visit",
+        "title": "접수 회차 · 방문 접수 시작",
+        "date": "2026-12-09T10:00",
+        "evidence": {
+          "label": "공고문 9쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=9&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "timingDescription": "LH대전북부권주거복지지사 · 점심 12:00~13:00 제외. 65세 이상·장애인만 현장 접수."
+      },
+      {
+        "id": "visit-end",
+        "title": "접수 회차 · 방문 접수 종료",
+        "date": "2026-12-09T16:00",
+        "evidence": {
+          "label": "공고문 9쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=9&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "timingDescription": null
+      },
+      {
+        "id": "doc-result",
+        "title": "서류 제출 대상자 발표",
+        "date": "2026-12-23T14:00",
+        "evidence": {
+          "label": "공고문 9쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=9&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "timingDescription": null
+      },
+      {
+        "id": "doc-start",
+        "title": "서류 제출 시작",
+        "date": "2026-12-29",
+        "evidence": {
+          "label": "공고문 7쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=7&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "timingDescription": null
+      },
+      {
+        "id": "doc-end",
+        "title": "서류 제출 마감",
+        "date": "2026-12-31",
+        "evidence": {
+          "label": "공고문 7쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=7&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "timingDescription": null
+      },
+      {
+        "id": "result",
+        "title": "예비입주자 발표",
+        "date": "2027-03-31T14:00",
+        "evidence": {
+          "label": "공고문 9쪽 보기",
+          "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=9&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+          "checkedAt": "2026-12-01"
+        },
+        "timingDescription": null
+      }
+    ],
+    "reviewIssues": [
+      {
+        "id": "residence-history-city",
+        "area": "DOCUMENT",
+        "title": "거주기간 초본의 지역 표기 확인",
+        "detail": "배점표는 대전광역시 계속거주기간을 평가하지만 초본 제출 대상에 공주시라고 적혀 있어요. 주소·세대주 변경자와 예비신혼 대표의 초본 제출은 확인됐어요. 대전 거주기간을 등본으로 확인할 수 없을 때 초본 제출 여부는 접수처에 확인해요.",
+        "questionIds": [],
+        "documentIds": [
+          "s1-file-54-8-0"
+        ],
+        "evidence": [
+          {
+            "label": "공고문 8쪽 보기",
+            "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=8&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+            "checkedAt": "2026-12-01"
+          },
+          {
+            "label": "공고문 16쪽 보기",
+            "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=16&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+            "checkedAt": "2026-12-01"
+          }
+        ]
+      }
+    ],
+    "applicationClosure": null
+  },
+  "startDate": "2026-12-07",
+  "endDate": "2026-12-09",
+  "applicationPeriodIssueId": null,
+  "supplementalReferences": [],
+  "confirmedOpenEndedPeriod": null
+}

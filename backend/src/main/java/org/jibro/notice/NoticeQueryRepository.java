@@ -30,6 +30,9 @@ public class NoticeQueryRepository {
     private static final String OTHER_REGIONS_SUFFIX = " 외";
     private final JPAQueryFactory query;
 
+    public record RegionalPublication(UUID id, String title, Instant listedAt) {
+    }
+
     private static String filterRegion(String region) {
         return region.endsWith(OTHER_REGIONS_SUFFIX)
                 ? region.substring(0, region.length() - OTHER_REGIONS_SUFFIX.length()) : region;
@@ -54,13 +57,25 @@ public class NoticeQueryRepository {
         return issues.isNotNull().and(issues.ne(Expressions.stringTemplate("'[]'")));
     }
 
+    private BooleanExpression untilFilled(QNoticeEntity n) {
+        return Expressions.booleanTemplate(
+                "function('jsonb_path_exists', {0}, '{1s}') = true", n.content, OpenEndedApplication.JSON_PATH);
+    }
+
+    private BooleanExpression knownApplicationPeriod(QNoticeEntity n) {
+        return n.startDate.isNotNull().and(n.endDate.isNotNull().or(untilFilled(n)));
+    }
+
+    private BooleanExpression applicationNotEnded(QNoticeEntity n, Instant now) {
+        var today = now.atZone(ApplicationPeriod.SEOUL).toLocalDate();
+        return n.applicationEndAt.gt(now).or(n.applicationEndAt.isNull().and(
+                n.endDate.goe(today).or(n.endDate.isNull().and(untilFilled(n)))));
+    }
+
     private JPAQuery<NoticeListSource> listQuery(QNoticeEntity n) {
-        var untilFilled = Expressions.booleanTemplate(
-                "function('jsonb_path_exists', {0}, '$.schedules[*] ? (@.title == \""
-                        + HousingModels.ApplicationTiming.UNTIL_FILLED_SESSION + "\")')", n.content);
         return query.select(Projections.constructor(NoticeListSource.class,
                 n.id, n.title, n.agency, n.region, n.supportType, n.startDate, n.endDate, n.publishedDate,
-                n.changeReview, n.guideReview, hasReviewIssues(n), officialClosure(n), untilFilled, n.collectedAt,
+                n.changeReview, n.guideReview, hasReviewIssues(n), officialClosure(n), untilFilled(n), n.collectedAt,
                 n.lifecycleState, n.lifecycleReason, n.lifecycleEvidence, n.lifecycleCheckedAt, n.lifecycleRevision,
                 n.applicationStartAt, n.applicationEndAt)).from(n).where(publicNotice(n));
     }
@@ -78,35 +93,26 @@ public class NoticeQueryRepository {
         var n = QNoticeEntity.noticeEntity;
         var where = new BooleanBuilder(currentListing(n));
         if (statuses.isEmpty()) where.and(DefaultNoticeScope.visible(n, now));
-        if (!regions.isEmpty()) {
-            var sourceRegions = new LinkedHashSet<String>();
-            sourceRegions.add("전국");
-            for (String region : regions) {
-                String base = filterRegion(region);
-                sourceRegions.add(base);
-                sourceRegions.add(base + OTHER_REGIONS_SUFFIX);
-            }
-            where.and(n.region.in(sourceRegions).or(hasVerifiedRegion(n, sourceRegions)));
-        }
+        if (!regions.isEmpty()) where.and(matchesRegions(n, regions));
         if (!types.isEmpty()) where.and(n.supportType.in(types));
         if (!keyword.isBlank())
             where.and(n.title.containsIgnoreCase(keyword).or(n.agency.containsIgnoreCase(keyword)).or(n.region.containsIgnoreCase(keyword)));
         LocalDate today = now.atZone(ApplicationPeriod.SEOUL).toLocalDate();
         var closed = officialClosure(n);
         var officiallyClosed = n.lifecycleState.eq("NORMAL").and(closed);
-        var dated = n.startDate.isNotNull().and(n.endDate.isNotNull());
+        var knownPeriod = knownApplicationPeriod(n);
         var started = n.applicationStartAt.loe(now).or(n.applicationStartAt.isNull().and(n.startDate.loe(today)));
         var ended = n.applicationEndAt.loe(now).or(n.applicationEndAt.isNull().and(n.endDate.lt(today)));
         var notStarted = n.applicationStartAt.gt(now).or(n.applicationStartAt.isNull().and(n.startDate.gt(today)));
-        var notEnded = n.applicationEndAt.gt(now).or(n.applicationEndAt.isNull().and(n.endDate.goe(today)));
-        var normal = n.lifecycleState.eq("NORMAL").and(dated).and(closed.not());
+        var notEnded = applicationNotEnded(n, now);
+        var normal = n.lifecycleState.eq("NORMAL").and(knownPeriod).and(closed.not());
         if (!statuses.isEmpty()) {
             var s = new BooleanBuilder();
             if (statuses.contains("CLOSED")) s.or(officiallyClosed.or(normal.and(ended)));
             if (statuses.contains("UPCOMING")) s.or(normal.and(notStarted).and(notEnded));
             if (statuses.contains("OPEN")) s.or(normal.and(started).and(notEnded));
             if (statuses.contains("UNKNOWN"))
-                s.or(n.lifecycleState.eq("NORMAL").and(closed.not()).and(n.startDate.isNull().or(n.endDate.isNull())));
+                s.or(n.lifecycleState.eq("NORMAL").and(closed.not()).and(knownPeriod.not()));
             if (statuses.contains("EARLY_CLOSED")) s.or(n.lifecycleState.eq("EARLY_CLOSED"));
             if (statuses.contains("CANCELLED")) s.or(n.lifecycleState.eq("CANCELLED"));
             where.and(s);
@@ -144,6 +150,40 @@ public class NoticeQueryRepository {
         var supply = QNoticeSupplyRegionEntity.noticeSupplyRegionEntity;
         return JPAExpressions.selectOne().from(supply)
                 .where(supply.noticeId.eq(n.id), supply.sourceFingerprint.eq(n.sourceFingerprint), supply.region.in(regions)).exists();
+    }
+
+    private BooleanExpression matchesRegions(QNoticeEntity n, Collection<String> regions) {
+        var sourceRegions = new LinkedHashSet<String>();
+        sourceRegions.add("전국");
+        var aliases = SupplyRegionNames.officialNames();
+        for (String region : regions) {
+            String base = filterRegion(region);
+            sourceRegions.add(base);
+            sourceRegions.add(base + OTHER_REGIONS_SUFFIX);
+            String official = aliases.get(base);
+            if (official != null) aliases.forEach((alias, name) -> {
+                if (name.equals(official)) {
+                    sourceRegions.add(alias);
+                    sourceRegions.add(alias + OTHER_REGIONS_SUFFIX);
+                }
+            });
+        }
+        return n.region.in(sourceRegions).or(hasVerifiedRegion(n, sourceRegions));
+    }
+
+    /**
+     * Only lightweight listing metadata is read; no question/document JSON hydration.
+     */
+    public List<RegionalPublication> regionalPublications(List<String> regions, Instant since, Instant now) {
+        if (regions.isEmpty()) return List.of();
+        var n = QNoticeEntity.noticeEntity;
+        Instant oldest = now.minus(java.time.Duration.ofDays(30));
+        Instant after = since.isAfter(oldest) ? since : oldest;
+        return query.select(Projections.constructor(RegionalPublication.class, n.id, n.title, n.firstListedAt))
+                .from(n).where(publicNotice(n), currentListing(n), matchesRegions(n, regions),
+                        n.firstListedAt.gt(after), n.firstListedAt.loe(now), n.lifecycleState.eq("NORMAL"),
+                        officialClosure(n).not(), knownApplicationPeriod(n), applicationNotEnded(n, now))
+                .orderBy(n.firstListedAt.desc(), n.id.asc()).fetch();
     }
 
     public Map<UUID, List<String>> verifiedRegions(Collection<UUID> ids) {

@@ -216,6 +216,7 @@ class LoginSecurityIntegrationTest {
             var blocked = assertThrows(ApiException.class, () -> auth.login(email, PASSWORD, ip));
             assertEquals(429, blocked.status);
             assertEquals("LOGIN_RATE_LIMIT", blocked.code);
+            assertEquals("로그인 시도가 많습니다. 15분 후에 다시 시도해 주세요.", blocked.getMessage());
             assertEquals(5, db.queryForObject("SELECT count(*) FROM login_attempt WHERE account_key=? AND successful=false", Integer.class, limits.key("account:" + email)));
         }
     }
@@ -241,6 +242,34 @@ class LoginSecurityIntegrationTest {
         assertNotEquals(ip, row.get("address_key"));
         assertEquals(64, row.get("account_key").toString().length());
         assertEquals(0, db.queryForObject("SELECT count(*) FROM login_attempt WHERE account_key=? AND successful IS DISTINCT FROM true", Integer.class, limits.key("account:" + email)));
+    }
+
+    @Test
+    void waitMessageUsesTheLaterBucketAndRoundsRemainingMinutesUp() throws Exception {
+        String candidate = email(), ip = address();
+        for (int i = 0; i < 5; i++) limits.begin(candidate, address(), LoginAttemptLimiter.Purpose.LOGIN);
+        for (int i = 0; i < 30; i++) limits.begin(email(), ip, LoginAttemptLimiter.Purpose.LOGIN);
+        String accountKey = limits.key("account:" + candidate), addressKey = limits.key("address:" + ip);
+        db.update("UPDATE login_attempt SET created_at=clock_timestamp()-interval '14 minutes 30 seconds' WHERE account_key=?", accountKey);
+        db.update("UPDATE login_attempt SET created_at=clock_timestamp()-interval '12 minutes 30 seconds' WHERE address_key=?", addressKey);
+        mvc.perform(post("/api/v1/auth/login").with(csrf()).with(request -> {
+                    request.setRemoteAddr(ip);
+                    return request;
+                }).contentType("application/json").content("{\"email\":\"" + candidate + "\",\"password\":\"wrong\"}"))
+                .andExpect(status().isTooManyRequests())
+                .andExpect(jsonPath("$.code").value("LOGIN_RATE_LIMIT"))
+                .andExpect(jsonPath("$.message").value("로그인 시도가 많습니다. 3분 후에 다시 시도해 주세요."));
+        assertEquals("로그인 시도가 많습니다. 1분 후에 다시 시도해 주세요.",
+                assertThrows(ApiException.class, () -> limits.begin(candidate, address(), LoginAttemptLimiter.Purpose.LOGIN)).getMessage());
+        db.update("UPDATE login_attempt SET created_at=clock_timestamp()-interval '16 minutes' WHERE address_key=?", addressKey);
+        db.update("UPDATE login_attempt SET created_at=clock_timestamp()-interval '8 minutes 30 seconds' WHERE account_key=?", accountKey);
+        // Older surplus rows must not make the message promise an earlier release.
+        db.update("INSERT INTO login_attempt(id,account_key,address_key,created_at) VALUES (?,?,?,clock_timestamp()-interval '14 minutes')",
+                UUID.randomUUID(), accountKey, addressKey);
+        assertEquals("로그인 시도가 많습니다. 7분 후에 다시 시도해 주세요.",
+                assertThrows(ApiException.class, () -> limits.begin(candidate, ip, LoginAttemptLimiter.Purpose.LOGIN)).getMessage());
+        db.update("UPDATE login_attempt SET created_at=clock_timestamp()-interval '16 minutes' WHERE account_key=?", accountKey);
+        assertNotNull(limits.begin(candidate, ip, LoginAttemptLimiter.Purpose.LOGIN));
     }
 
     @Test

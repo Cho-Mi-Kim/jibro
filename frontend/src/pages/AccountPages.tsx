@@ -12,6 +12,12 @@ import { demoMode } from '../shared/api/transport';
 import { pagesDemo } from '../shared/api/environment';
 import { Button, Card, Heading, State } from '../shared/ui/ui';
 import authClasses from '../features/auth/Auth.module.css';
+import { PasswordInput } from '../features/auth/PasswordInput';
+import {
+    readRememberedEmail,
+    rememberEmail,
+} from '../features/auth/rememberedEmail';
+import loginControls from '../features/auth/LoginControls.module.css';
 
 const cx = bindClasses(authClasses);
 
@@ -23,6 +29,9 @@ export function LoginPage({ signup = false }: { signup?: boolean }) {
     });
     const [params] = useSearchParams();
     const [error, setError] = useState('');
+    const [savedEmail] = useState(readRememberedEmail);
+    const [rememberId, setRememberId] = useState(Boolean(savedEmail));
+    const [keepSignedIn, setKeepSignedIn] = useState(false);
     const returnTo = socialLogin.returnTo(params);
     const mutation = useSessionEntry(returnTo, signup);
     function submit(e: FormEvent<HTMLFormElement>) {
@@ -40,7 +49,14 @@ export function LoginPage({ signup = false }: { signup?: boolean }) {
             setError('비밀번호 확인이 일치하지 않습니다.');
             return;
         }
-        mutation.mutate({ name, email, password });
+        mutation.mutate(
+            { name, email, password, keepSignedIn: !signup && keepSignedIn },
+            {
+                onSuccess: () => {
+                    if (!signup) rememberEmail(email, rememberId);
+                },
+            },
+        );
     }
     return (
         <div className={cx('auth-page')}>
@@ -79,32 +95,55 @@ export function LoginPage({ signup = false }: { signup?: boolean }) {
                                 name="email"
                                 type="email"
                                 autoComplete="email"
+                                defaultValue={signup ? '' : savedEmail}
                                 required
                             />
                         </label>
-                        <label>
-                            비밀번호
-                            <input
-                                name="password"
-                                type="password"
-                                autoComplete={
-                                    signup ? 'new-password' : 'current-password'
-                                }
-                                required
-                                minLength={signup ? 10 : 1}
-                                maxLength={72}
-                            />
-                        </label>
+                        <PasswordInput
+                            label="비밀번호"
+                            name="password"
+                            autoComplete={
+                                signup ? 'new-password' : 'current-password'
+                            }
+                            required
+                            minLength={signup ? 10 : 1}
+                            maxLength={72}
+                        />
                         {signup && (
-                            <label>
-                                비밀번호 확인
-                                <input
-                                    type="password"
-                                    name="confirmPassword"
-                                    autoComplete="new-password"
-                                    required
-                                />
-                            </label>
+                            <PasswordInput
+                                label="비밀번호 확인"
+                                name="confirmPassword"
+                                autoComplete="new-password"
+                                required
+                            />
+                        )}
+                        {!signup && (
+                            <div className={loginControls.options}>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        checked={rememberId}
+                                        onChange={(event) => {
+                                            setRememberId(event.target.checked);
+                                            if (!event.target.checked)
+                                                rememberEmail('', false);
+                                        }}
+                                    />
+                                    아이디 저장
+                                </label>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        checked={keepSignedIn}
+                                        onChange={(event) =>
+                                            setKeepSignedIn(
+                                                event.target.checked,
+                                            )
+                                        }
+                                    />
+                                    로그인 유지
+                                </label>
+                            </div>
                         )}
                         {(error || mutation.error) && (
                             <p role="alert">
@@ -134,7 +173,11 @@ export function LoginPage({ signup = false }: { signup?: boolean }) {
                                         !providers.data?.includes('google')
                                     }
                                     onClick={() =>
-                                        socialLogin.start('google', returnTo)
+                                        socialLogin.start(
+                                            'google',
+                                            returnTo,
+                                            !signup && keepSignedIn,
+                                        )
                                     }
                                 >
                                     <SocialLogo provider="google" />
@@ -147,7 +190,11 @@ export function LoginPage({ signup = false }: { signup?: boolean }) {
                                         !providers.data?.includes('kakao')
                                     }
                                     onClick={() =>
-                                        socialLogin.start('kakao', returnTo)
+                                        socialLogin.start(
+                                            'kakao',
+                                            returnTo,
+                                            !signup && keepSignedIn,
+                                        )
                                     }
                                 >
                                     <SocialLogo provider="kakao" />

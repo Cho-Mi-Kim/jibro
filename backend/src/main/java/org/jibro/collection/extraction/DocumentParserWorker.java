@@ -29,6 +29,9 @@ public final class DocumentParserWorker {
                     : new DocumentTextParser().parse(bytes, args[1]);
             ParserProtocol.write(parts, System.out);
         } catch (Throwable failure) {
+            // Only the exception type crosses the isolation boundary, never document text or a message.
+            System.out.print("JIBRO_PARSER_FAILURE:" + failure.getClass().getName());
+            System.out.flush();
             System.exit(2);
         }
     }

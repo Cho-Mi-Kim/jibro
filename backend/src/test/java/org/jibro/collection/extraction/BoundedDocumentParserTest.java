@@ -23,7 +23,11 @@ class BoundedDocumentParserTest {
     @Test
     void realStandaloneJarParsesDocumentsAndRecoversAfterBadInput() throws Exception {
         var parser = new BoundedDocumentParser();
-        assertThrows(Exception.class, () -> parser.parse(new byte[]{1, 2, 3}, "application/pdf"));
+        var failure = assertThrows(IOException.class, () -> parser.parse(
+                "not-a-pdf-private-source-text".getBytes(StandardCharsets.UTF_8), "application/pdf"));
+        assertTrue(failure.getMessage().startsWith("PARSER_WORKER_FAILED_EXIT_2_"), failure.getMessage());
+        assertTrue(failure.getMessage().endsWith("IOException"), failure.getMessage());
+        assertFalse(failure.getMessage().contains("private-source-text"));
         var parts = parser.parse(hwpx(), "application/zip");
         assertEquals("제출 서류 확인\n", parts.get(0).text());
         assertTrue(parts.get(0).location().contains("Contents/section0.xml"));

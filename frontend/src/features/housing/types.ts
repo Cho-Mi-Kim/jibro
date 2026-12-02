@@ -80,6 +80,7 @@ export interface DocumentSummaryGroup {
     remainingIds?: string[];
 }
 export interface Notice {
+    stationAccess?: StationAccess[];
     id: string;
     title: string;
     agency: string;
@@ -146,7 +147,19 @@ export type NoticeListItem = Pick<
     | 'publishedDate'
     | 'guideState'
     | 'collectedAt'
+    | 'stationAccess'
 > & { partialGuidance: boolean };
+
+export interface StationAccess {
+    housingName: string;
+    address: string;
+    stationName: string;
+    walkingMeters: number;
+    walkingSeconds: number;
+    sourceUrl: string;
+    checkedAt: string;
+    expiresAt: string;
+}
 
 export type PreparationListItem = Pick<
     Preparation,
@@ -158,6 +171,8 @@ export interface User {
     email: string;
     role: 'USER' | 'ADMIN';
     trial?: boolean;
+    preferredRegions?: string[];
+    regionPromptPending?: boolean;
 }
 export interface DocumentItem {
     id: string;

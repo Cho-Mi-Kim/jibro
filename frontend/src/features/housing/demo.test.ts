@@ -1,9 +1,35 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { demoRequest as call, resetDemo } from './demo';
-import type { Notice, Page, Preparation, Review } from './types';
-import type { Experience } from '../member/memberApi';
+import type { Notice, Page, Preparation, Review, User } from './types';
+import type { Experience, Inbox } from '../member/memberApi';
 beforeEach(resetDemo);
 describe('계약 시연 어댑터', () => {
+    it('관심 지역과 알림을 함께 저장하되 건너뛰기는 알림 설정을 바꾸지 않는다', async () => {
+        await call('/auth/login', 'POST', { email: 'demo' });
+        await call('/member/alert-settings', 'PUT', {
+            enabled: false,
+            leadDays: 7,
+            includeSaved: false,
+        });
+        await expect(
+            call('/member/regions', 'PUT', {
+                regions: [],
+                enableNewNoticeAlerts: true,
+            }),
+        ).rejects.toMatchObject({ status: 400 });
+        const user = await call<User>('/member/regions', 'PUT', {
+            regions: ['경기'],
+            enableNewNoticeAlerts: true,
+        });
+        expect(user.preferredRegions).toEqual(['경기']);
+        expect(user.regionPromptPending).toBe(false);
+        await call('/member/regions', 'PUT', { regions: [] });
+        expect((await call<Inbox>('/member/alerts', 'GET')).settings).toEqual({
+            enabled: true,
+            leadDays: 7,
+            includeSaved: false,
+        });
+    });
     it('같은 변경 번호의 두 번째 보관은 첫 메모를 덮어쓰지 않는다', async () => {
         await call('/auth/login', 'POST', { email: 'demo' });
         const p = await call<Preparation>('/preparations', 'POST', {

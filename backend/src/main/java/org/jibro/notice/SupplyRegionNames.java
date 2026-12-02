@@ -37,6 +37,10 @@ public final class SupplyRegionNames {
         return ALIASES;
     }
 
+    public static String shortName(String name) {
+        return SHORT_NAMES.get(ALIASES.get(name));
+    }
+
     public static String display(String listing, Collection<String> verified) {
         if (verified.contains("전국") || "전국".equals(listing)) return "전국";
         if (verified.isEmpty()) return listing;

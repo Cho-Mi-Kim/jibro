@@ -17,7 +17,7 @@ import tools.jackson.databind.ObjectMapper;
 class NoticeComparisonTest {
     private final NoticeRepository repository = mock(NoticeRepository.class);
     private final ObjectMapper json = new ObjectMapper();
-    private final NoticeService notices = new NoticeService(repository, null, json, null);
+    private final NoticeService notices = new NoticeService(repository, null, json, null, mock(org.jibro.notice.station.StationAccessRepository.class));
     private final NoticeComparisonService comparison = new NoticeComparisonService(notices);
     private NoticeEntity entity;
 

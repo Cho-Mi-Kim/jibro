@@ -31,7 +31,8 @@ public class AuthController {
                          @NotBlank @Size(min = 10, max = 72) String password) {
     }
 
-    public record Login(@NotBlank @Email @Size(max = 254) String email, @NotBlank @Size(max = 72) String password) {
+    public record Login(@NotBlank @Email @Size(max = 254) String email, @NotBlank @Size(max = 72) String password,
+                        Boolean keepSignedIn) {
     }
 
     public record Session(String accessToken, AuthService.User user) {
@@ -52,7 +53,7 @@ public class AuthController {
     Session login(@Valid @RequestBody Login body, HttpServletRequest request, HttpServletResponse response) {
         // No caller-supplied X-Forwarded-For/X-Real-IP is trusted here. A deployment using a
         // reverse proxy must configure its trusted forwarding boundary separately.
-        var tokens = service.login(body.email(), body.password(), request.getRemoteAddr());
+        var tokens = service.login(body.email(), body.password(), request.getRemoteAddr(), Boolean.TRUE.equals(body.keepSignedIn()));
         clearOAuthSession(request);
         return session(tokens, response);
     }
@@ -91,7 +92,7 @@ public class AuthController {
     }
 
     private Session session(AuthService.Tokens tokens, HttpServletResponse response) {
-        refreshCookie.write(response, tokens.refresh());
+        refreshCookie.write(response, tokens.refresh(), tokens.persistent());
         return new Session(tokens.accessToken(), tokens.user());
     }
 

@@ -1,0 +1,66 @@
+[
+  {
+    "step": "applied.json",
+    "noticeId": "cd7a9252-620c-468f-9874-7dcbd8b6bbbb",
+    "packageId": "gpt-jeungpyeong-20261201-cd7a9252",
+    "applied": true,
+    "checkedAt": "2026-12-01T14:53:03.745067956Z",
+    "freshDigests": {
+      "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620": "d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473615": "d83ddbc15cc3f396b59be6de9a6985aec66d20412bc1163036527b9f8c87c53b",
+      "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021106&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026": "56be6fd65a609efee8aaa38d9f737aed4f73287fe238d2b276221b02eb53ef46"
+    },
+    "before": {
+      "revision": 11,
+      "version": 9,
+      "guide_review": "HOLD",
+      "change_review": true,
+      "source_closed": true
+    },
+    "after": {
+      "revision": 12,
+      "version": 10,
+      "guide_review": "PASS",
+      "change_review": false,
+      "source_closed": true,
+      "start_date": "2026-12-01T00:00:00.000Z",
+      "end_date": "2026-12-01T00:00:00.000Z"
+    },
+    "questions": 29,
+    "documents": 51,
+    "schedules": 8,
+    "issues": 1
+  },
+  {
+    "step": "amended.json",
+    "noticeId": "cd7a9252-620c-468f-9874-7dcbd8b6bbbb",
+    "packageId": "gpt-jeungpyeong-20261201-cd7a9252-amendment",
+    "applied": true,
+    "checkedAt": "2026-12-01T15:00:43.948124680Z",
+    "freshDigests": {
+      "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620": "d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021106&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026": "56be6fd65a609efee8aaa38d9f737aed4f73287fe238d2b276221b02eb53ef46",
+      "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473615": "d83ddbc15cc3f396b59be6de9a6985aec66d20412bc1163036527b9f8c87c53b"
+    },
+    "before": {
+      "revision": 12,
+      "version": 10,
+      "guide_review": "PASS",
+      "change_review": false,
+      "source_closed": true
+    },
+    "after": {
+      "revision": 13,
+      "version": 11,
+      "guide_review": "PASS",
+      "change_review": false,
+      "source_closed": true,
+      "start_date": "2026-12-01T00:00:00.000Z",
+      "end_date": "2026-12-01T00:00:00.000Z"
+    },
+    "questions": 29,
+    "documents": 51,
+    "schedules": 8,
+    "issues": 1
+  }
+]

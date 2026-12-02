@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import org.jibro.auth.PreferredRegions;
+
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -17,6 +19,9 @@ public class AlertRepository {
     public record Target(UUID id, int initialVersion, Instant versionPublishedAt) {
     }
 
+    public record RegionalSubscription(List<String> regions, Instant since) {
+    }
+
     private final JdbcTemplate db;
 
     public AlertRepository(JdbcTemplate db) {
@@ -24,7 +29,32 @@ public class AlertRepository {
     }
 
     public void savePreferences(UUID owner, boolean enabled, int leadDays, boolean includeSaved) {
-        db.update("INSERT INTO alert_preferences(user_id,enabled,lead_days,include_saved) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET enabled=EXCLUDED.enabled,lead_days=EXCLUDED.lead_days,include_saved=EXCLUDED.include_saved", owner, enabled, leadDays, includeSaved);
+        db.update("""
+                INSERT INTO alert_preferences(user_id,enabled,lead_days,include_saved,enabled_since)
+                VALUES(?,?,?,?,clock_timestamp()) ON CONFLICT(user_id) DO UPDATE SET
+                enabled_since=CASE WHEN EXCLUDED.enabled AND NOT alert_preferences.enabled
+                    THEN clock_timestamp() ELSE alert_preferences.enabled_since END,
+                enabled=EXCLUDED.enabled,lead_days=EXCLUDED.lead_days,include_saved=EXCLUDED.include_saved
+                """, owner, enabled, leadDays, includeSaved);
+    }
+
+    public Optional<RegionalSubscription> regionalSubscription(UUID owner) {
+        return db.query("""
+                SELECT u.interest_region,greatest(u.regions_changed_at,a.enabled_since) AS since
+                FROM app_user u JOIN alert_preferences a ON a.user_id=u.id
+                WHERE u.id=? AND NOT u.disabled AND u.trial_expires_at IS NULL AND a.enabled
+                """, (r, i) -> new RegionalSubscription(PreferredRegions.read(r.getString(1)),
+                r.getObject(2, OffsetDateTime.class).toInstant()), owner).stream().findFirst();
+    }
+
+    public void enable(UUID owner) {
+        db.update("""
+                INSERT INTO alert_preferences(user_id,enabled,lead_days,include_saved,enabled_since)
+                VALUES(?,true,3,true,clock_timestamp()) ON CONFLICT(user_id) DO UPDATE SET
+                enabled_since=CASE WHEN NOT alert_preferences.enabled
+                    THEN clock_timestamp() ELSE alert_preferences.enabled_since END,
+                enabled=true
+                """, owner);
     }
 
     public Optional<Preferences> findPreferences(UUID owner) {

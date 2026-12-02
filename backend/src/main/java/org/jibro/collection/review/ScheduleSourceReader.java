@@ -19,13 +19,13 @@ public final class ScheduleSourceReader {
     private static final String TIME = "\\d{1,2}\\s*:\\s*\\d{2}";
     private static final String DAILY_HOURS = "\\s*\\(?\\s*(?:매일\\s*)?(" + TIME + ")\\s*[~∼～–-]\\s*(" + TIME + ")\\s*\\)?";
     private static final String BREAK_CLOCK = "(?:[01]?\\d|2[0-3])(?::[0-5]\\d|시)?";
-    private static final Pattern LUNCH_BREAK = Pattern.compile("\\s*[*(\\-]?\\s*점심(?:시간)?\\s*\\(?\\s*(" + BREAK_CLOCK
-        + ")\\s*[~∼～-]\\s*(" + BREAK_CLOCK + ")\\s*\\)?\\s*(?:접수불가|제외)?\\s*\\)?$");
+    private static final Pattern LUNCH_BREAK = Pattern.compile("\\s*[*(\\-]?\\s*※?\\s*점심(?:시간)?\\s*[:：]?\\s*\\(?\\s*(" + BREAK_CLOCK
+            + ")\\s*[~∼～-]\\s*(" + BREAK_CLOCK + ")\\s*\\)?\\s*(?:접수불가|제외)?\\s*\\)?$");
     private static final Pattern EXCLUDED_HOURS = Pattern.compile("\\s*\\(\\s*(" + TIME + ")\\s*[~∼～-]\\s*(" + TIME + ")\\s*제외\\s*\\)$");
     private static final Pattern DATE_RANGE_HOURS = Pattern.compile("^(" + FULL_DATE + WEEKDAY + ")\\s*[~∼～–-]\\s*("
-        + "(?:" + FULL_DATE + "|\\d{1,2}[.월/-]\\s*\\d{1,2}[.일]?)" + WEEKDAY + ")\\s+" + DAILY_HOURS + "$");
+            + "(?:" + FULL_DATE + "|\\d{1,2}[.월/-]\\s*\\d{1,2}[.일]?)" + WEEKDAY + ")\\s+" + DAILY_HOURS + "$");
     private static final Pattern DAY_HOURS = Pattern.compile("^\\s*(" + FULL_DATE + ")" + WEEKDAY
-        + "\\s*(?:당일\\s*)?\\(?(" + TIME + ")\\s*[~∼〜～–—-]\\s*(" + TIME + ")\\)?(?:시|\\s*까지)?\\s*$");
+            + "\\s*(?:당일\\s*)?\\(?(" + TIME + ")\\s*[~∼〜～–—-]\\s*(" + TIME + ")\\)?(?:시|\\s*까지)?\\s*$");
     private static final Pattern DATE_START = Pattern.compile("^[\\s:'’‘`]*\\d{2,4}\\s*[.년/-]\\s*\\d{1,2}");
     private static final Pattern SCHEDULE_HEADING = Pattern.compile("^\\s*(?:\\d{1,2}\\.\\s*|[■□]\\s*)?(?:모집|공급)\\s*일정(?:\\s.*)?$");
     private static final Pattern NEXT_HEADING = Pattern.compile("^\\s*\\d{1,2}\\.\\s*[가-힣].*");
@@ -35,15 +35,15 @@ public final class ScheduleSourceReader {
     private static final Pattern APPLICATION_RANGE = Pattern.compile("(?<!서류)(?:신청|청약|접수)\\s*(?:접수\\s*)?기간");
     private static final Pattern SINGLE_DAY = Pattern.compile("^(?:[■▪•◎]\\s*)?(?:신청|청약|접수)\\s*(?:접수\\s*)?(?:기간|일시)\\s*[:：]\\s*(.+)$");
     private static final Pattern ROLLING_START = Pattern.compile("^(" + FULL_DATE + WEEKDAY + "(?:\\s*" + TIME
-        + ")?)\\s*(?:~|∼|부터)\\s*(?:충원|소진|마감)\\s*시\\s*까지[.。]?$");
+            + ")?)\\s*(?:~|∼|부터)\\s*(?:충원|소진|마감)\\s*시\\s*까지[.。]?$");
     private static final Pattern JOINT_PERIOD = Pattern.compile("(?:신청|청약)\\s*(?:접수\\s*)?(?:및|·|/|과)\\s*서류\\s*(?:제출|접수)\\s*(?:접수\\s*)?기간");
     private static final Pattern DOCUMENT_LABEL = Pattern.compile("^[■□*\\s]*(?:제출대상자\\s*)?서류\\s*(?:제출|접수)(?:\\s*(?:기간|기한|마감|일))?\\s*[:：]?$");
     private static final Pattern DATED_DOCUMENT = Pattern.compile("^([■□*\\s]*)서류\\s*(?:제출|접수)\\s*[:：](?=\\s*[('’‘`]*\\d)");
     private static final Pattern ONLINE_BOUNDARIES = Pattern.compile("접수기간\\s*[:：]\\s*(" + FULL_DATE + WEEKDAY
-        + "\\s*(?:\\d{1,2}시|" + TIME + "))\\s*부터\\s*접수\\s*마감일\\s*(" + FULL_DATE + WEEKDAY
-        + "\\s*(?:\\d{1,2}시|" + TIME + "))(?:$|까지로\\s*접수기간\\s*중에는\\s*24시간)");
+            + "\\s*(?:\\d{1,2}시|" + TIME + "))\\s*부터\\s*접수\\s*마감일\\s*(" + FULL_DATE + WEEKDAY
+            + "\\s*(?:\\d{1,2}시|" + TIME + "))(?:$|까지로\\s*접수기간\\s*중에는\\s*24시간)");
     private static final Pattern OFFICE_HOURS = Pattern.compile("(" + FULL_DATE + ")" + WEEKDAY
-        + "\\s*업무시간\\s*\\((" + TIME + ")\\s*[~∼〜～–—-]\\s*(" + TIME + ")\\)");
+            + "\\s*업무시간\\s*\\((" + TIME + ")\\s*[~∼〜～–—-]\\s*(" + TIME + ")\\)");
 
     record ScopedField(String scope, Excerpt excerpt, boolean dailyVisit, String cohort) {
         ScopedField(String scope, Excerpt excerpt, boolean dailyVisit) {
@@ -57,13 +57,13 @@ public final class ScheduleSourceReader {
 
     private static final String METHOD = "(?:인터넷(?:\\s*[/·]\\s*모바일)?|온라인|현장(?:방문)?|방문|모바일)";
     private static final Pattern METHOD_LABEL = Pattern.compile("(?:[12]\\.\\s*)?\\[?(" + METHOD
-        + ")\\]?\\s*(?:청약\\s*)?(?:신청|접수)?\\]?(?:\\s*및\\s*서류제출)?\\s*[:：]?\\s*(?=['‘’\u0060]?\\d)");
+            + ")\\]?\\s*(?:청약\\s*)?(?:신청|접수)?\\]?(?:\\s*및\\s*서류제출)?\\s*[:：]?\\s*(?=['‘’\u0060]?\\d)");
     private static final Pattern CELL_CHANNEL = Pattern.compile("^(" + FULL_DATE + WEEKDAY + "\\s*[~∼～–-]\\s*(?:" + FULL_DATE
-        + "|\\d{1,2}[.월/-]\\s*\\d{1,2}[.일]?)" + WEEKDAY + ")\\s*\\[(" + METHOD
-        + ")(?:접수|신청)?\\]\\s*(" + DAILY_HOURS + ")$");
+            + "|\\d{1,2}[.월/-]\\s*\\d{1,2}[.일]?)" + WEEKDAY + ")\\s*\\[(" + METHOD
+            + ")(?:접수|신청)?\\]\\s*(" + DAILY_HOURS + ")$");
     private static final Pattern INLINE_SCOPE = Pattern.compile("^(?:[•▪■]\\s*)?(?<scope>(?:[가-힣A-Za-z0-9·-]{1,32}단지\\s*)?"
-        + "(?:[1-9](?:[,·~][1-9])*순위\\s*)?(?:" + METHOD + ")?)(?:\\s*(?:청약|신청|접수)){0,2}\\s*(?:기간|일시)?\\s*[:：]?\\s*(?<value>"
-        + FULL_DATE + ".*)$");
+            + "(?:[1-9](?:[,·~][1-9])*순위\\s*)?(?:" + METHOD + ")?)(?:\\s*(?:청약|신청|접수)){0,2}\\s*(?:기간|일시)?\\s*[:：]?\\s*(?<value>"
+            + FULL_DATE + ".*)$");
 
     record Reading(List<Excerpt> fields, List<ScopedField> scoped, Set<String> unresolvedScopes) {
     }
@@ -96,11 +96,11 @@ public final class ScheduleSourceReader {
                     header.putAll(values);
                 } else if (!header.isEmpty() && header.keySet().equals(values.keySet())) {
                     String scope = header.entrySet().stream().filter(e -> e.getValue().matches(".*(?:방식|방법)|순위|단지"))
-                        .map(e -> values.get(e.getKey())).collect(java.util.stream.Collectors.joining(" "));
+                            .map(e -> values.get(e.getKey())).collect(java.util.stream.Collectors.joining(" "));
                     header.forEach((col, label) -> {
                         if (!label.matches(".*(?:방식|방법)|순위|단지"))
                             result.add(new Part(at + " · " + col + row.number(), scope + " "
-                                + label + ": " + values.get(col)));
+                                    + label + ": " + values.get(col)));
                     });
                 } else header.clear();
             }
@@ -110,14 +110,14 @@ public final class ScheduleSourceReader {
             reading.scoped().forEach(s -> result.add(new Part(s.excerpt().location(), s.scope() + " " + s.excerpt().text())));
             // Clock-only and explicit old → new fields can be absent from the primary period reader.
             part.text().lines().map(String::strip).filter(s -> s.matches(".*(?:접수|신청)\\s*(?:시작|마감|개시|종료|일|기간|일시).*"))
-                .forEach(s -> result.add(new Part(part.location(), s)));
+                    .forEach(s -> result.add(new Part(part.location(), s)));
         }
         return List.copyOf(result);
     }
 
     static Reading read(Source source) {
         if (source.context().isEmpty()) return new Reading(source.excerpts().stream()
-            .filter(excerpt -> "SCHEDULE".equals(excerpt.category())).toList(), List.of(), Set.of());
+                .filter(excerpt -> "SCHEDULE".equals(excerpt.category())).toList(), List.of(), Set.of());
         List<Excerpt> fields = new ArrayList<>(ApplicationTableReader.read(source));
         List<ScopedField> scoped = new ArrayList<>();
         Set<String> unresolved = new LinkedHashSet<>();
@@ -148,7 +148,7 @@ public final class ScheduleSourceReader {
                     if (centuries.size() == 1)
                         text = text.replaceFirst("^['‘’`]\\s*(\\d{2})(?=[.년/-])", centuries.get(0) + "$1");
                     text = text.replaceFirst("\\s*\\[LH(?:청약플러스|홈페이지)\\]\\s*", " ")
-                        .replaceFirst("\\(\\s*(\\d{1,2}:\\d{2}\\s*(?:이후)?)\\s*\\)$", "$1");
+                            .replaceFirst("\\(\\s*(\\d{1,2}:\\d{2}\\s*(?:이후)?)\\s*\\)$", "$1");
                     if (!DATE_START.matcher(text).find()) text = "확인 필요 · " + text;
                     var excerpt = new Excerpt("SCHEDULE", "결과 발표: " + text, cell.location(), source.url());
                     if (cell.scope().isBlank()) fields.add(excerpt);
@@ -194,12 +194,12 @@ public final class ScheduleSourceReader {
                     rank = null;
                 }
                 if (timetable && visitOnly && line.matches("신청기간\\s+신청장소\\s+(?:예비입주자\\s*발표\\s+)?계약안내")
-                    && i + 1 < lines.length) {
+                        && i + 1 < lines.length) {
                     readVisitTable(source, part.location(), lines, i + 1, fields, scoped);
                 }
                 var inline = INLINE_SCOPE.matcher(line);
                 if (inline.matches() && !inline.group("scope").isBlank()
-                    && (timetable || line.contains("접수") || line.contains("신청"))) {
+                        && (timetable || line.contains("접수") || line.contains("신청"))) {
                     String scope = inline.group("scope").strip();
                     String value = inline.group("value");
                     if (i + 1 < lines.length && clean(lines[i + 1]).matches(DAILY_HOURS))
@@ -268,17 +268,17 @@ public final class ScheduleSourceReader {
                 StringBuilder field = new StringBuilder(line);
                 // A standalone label can own the immediately following date/range, never another column.
                 if (!Pattern.compile("\\d{1,4}\\s*[.년/-]\\s*\\d").matcher(line).find()
-                    && (rollingHeading || line.endsWith(":") || line.startsWith("*") || line.matches("(?:신청|접수|청약)\\s*(?:접수\\s*)?(?:기간|일시)"))) {
+                        && (rollingHeading || line.endsWith(":") || line.startsWith("*") || line.matches("(?:신청|접수|청약)\\s*(?:접수\\s*)?(?:기간|일시)"))) {
                     int next = i + 1;
                     while (next < lines.length && clean(lines[next]).isBlank()) next++;
                     if (next < lines.length && (DATE_START.matcher(clean(lines[next])).find()
-                        || IntakeExplanation.matches(line + " " + clean(lines[next])))) {
+                            || IntakeExplanation.matches(line + " " + clean(lines[next])))) {
                         field.append(' ').append(clean(lines[next++]));
                         for (int count = 0; next < lines.length && count < 3; next++, count++) {
                             String continuation = clean(lines[next]);
                             if (continuation.matches("^[~∼〜～–—-].*") || continuation.matches("^\\d{1,2}:\\d{2}.*")
-                                || field.toString().matches(".*[~∼〜～–—-]$") && (DATE_START.matcher(continuation).find()
-                                || IntakeExplanation.matches(field + " " + continuation))) {
+                                    || field.toString().matches(".*[~∼〜～–—-]$") && (DATE_START.matcher(continuation).find()
+                                    || IntakeExplanation.matches(field + " " + continuation))) {
                                 field.append(' ').append(continuation);
                             } else break;
                         }
@@ -295,7 +295,7 @@ public final class ScheduleSourceReader {
                     if (i + 1 < lines.length && clean(lines[i + 1]).matches(DAILY_HOURS))
                         value += " " + clean(lines[i + 1]);
                     if ((DAY_HOURS.matcher(value).matches() || DATE_RANGE_HOURS.matcher(value).matches())
-                        && readWindow(source, part.location(), "", value, fields, scoped)) continue;
+                            && readWindow(source, part.location(), "", value, fields, scoped)) continue;
                     var rolling = ROLLING_START.matcher(single.group(1));
                     if (rolling.matches()) {
                         fields.add(new Excerpt("SCHEDULE", "접수 시작: " + rolling.group(1), part.location(), source.url()));
@@ -309,9 +309,9 @@ public final class ScheduleSourceReader {
                     fieldText = JOINT_PERIOD.matcher(fieldText).replaceFirst("신청 접수 기간");
                 }
                 String method = fieldText.matches(".*인터넷\\s*\\((?:PC|모바일|PC[^)]*모바일)[^)]*\\).*접수기간.*")
-                    ? "인터넷·모바일" : methodContext;
+                        ? "인터넷·모바일" : methodContext;
                 if (!method.isBlank() && APPLICATION_RANGE.matcher(fieldText).find() && !fieldText.contains("서류")
-                    && Pattern.compile("\\d{1,4}\\s*[.년/-]\\s*\\d").matcher(fieldText).find()) {
+                        && Pattern.compile("\\d{1,4}\\s*[.년/-]\\s*\\d").matcher(fieldText).find()) {
                     var online = ONLINE_BOUNDARIES.matcher(fieldText);
                     if (method.equals("인터넷·모바일") && online.find())
                         fieldText = "접수 기간: " + online.group(1) + " ~ " + online.group(2);
@@ -380,7 +380,7 @@ public final class ScheduleSourceReader {
         if (!match.matches()) return false;
         String date = match.group(1).strip();
         String value = "접수 기간: " + date + " " + match.group(2).replaceAll("\\s", "") + " ~ "
-            + date + " " + match.group(3).replaceAll("\\s", "");
+                + date + " " + match.group(3).replaceAll("\\s", "");
         var excerpt = new Excerpt("SCHEDULE", value, location + " · " + scope + " 접수", source.url());
         fields.add(new ScopedField(scope, excerpt));
         return true;
@@ -391,23 +391,23 @@ public final class ScheduleSourceReader {
         String packed = text.replaceAll("[\\s\\p{Zs}]+", "");
         var flowOnline = Pattern.compile("^※인터넷\\(PC[‧·]모바일\\)접수[’‘']?(20[0-9]{2}[.][0-9]{1,2}[.][0-9]{1,2}[.]?\\([월화수목금토일]\\))([0-9]{1,2}:[0-9]{2})[~∼～-]([0-9]{1,2}[.][0-9]{1,2}[.]?\\([월화수목금토일]\\))([0-9]{1,2}:[0-9]{2})\\(시작일과마감일을제외하고접수기간내24시간접수가능\\)$").matcher(packed);
         if (flowOnline.matches()) return readWindow(source, location, scope.isBlank() ? "인터넷" : scope + " · 인터넷",
-            flowOnline.group(1) + " " + flowOnline.group(2) + " ~ " + flowOnline.group(3) + " " + flowOnline.group(4), fields, scoped);
+                flowOnline.group(1) + " " + flowOnline.group(2) + " ~ " + flowOnline.group(3) + " " + flowOnline.group(4), fields, scoped);
         var flowVisit = Pattern.compile("^※현장접수[’‘']?(20[0-9]{2}[.][0-9]{1,2}[.][0-9]{1,2}[.]?\\([월화수목금토일]\\))([0-9]{1,2}:[0-9]{2})[~∼～-]([0-9]{1,2}:[0-9]{2})\\(점심시간([0-9]{1,2})시[~∼～-]([0-9]{1,2})시제외\\)-현장접수장소:LH[가-힣]+주거복지지사\\(주차불가\\)-65세이상고령자및장애인등에한하여현장청약접수$").matcher(packed);
         if (flowVisit.matches()) return readWindow(source, location, scope.isBlank() ? "현장" : scope + " · 현장",
-            flowVisit.group(1) + " " + flowVisit.group(2) + " ~ " + flowVisit.group(1) + " " + flowVisit.group(3) + " (점심 " + flowVisit.group(4) + ":00~" + flowVisit.group(5) + ":00 제외)", fields, scoped);
+                flowVisit.group(1) + " " + flowVisit.group(2) + " ~ " + flowVisit.group(1) + " " + flowVisit.group(3) + " (점심 " + flowVisit.group(4) + ":00~" + flowVisit.group(5) + ":00 제외)", fields, scoped);
         var shared = SHARED_VISIT_ONLINE.matcher(text);
         if (shared.matches()) {
             String window = shared.group(1) + " " + shared.group(3) + ":00 ~ " + shared.group(2) + " " + shared.group(4) + ":00";
             String prefix = scope.isBlank() ? "" : scope + " · ";
             return readWindow(source, location, prefix + "현장 (점심 " + shared.group(5) + ":00~" + shared.group(6) + ":00 제외)", window, fields, scoped)
-                && readWindow(source, location, prefix + "인터넷", window, fields, scoped);
+                    && readWindow(source, location, prefix + "인터넷", window, fields, scoped);
         }
         // A bracketed channel inside the intake cell belongs to its dates, not a neighbouring viewing/result column.
         var inlineChannel = CELL_CHANNEL.matcher(text);
         if (inlineChannel.matches()) {
             String channel = inlineChannel.group(2);
             return readWindow(source, location, scope.isBlank() ? channel : scope + " · " + channel,
-                inlineChannel.group(1) + " " + inlineChannel.group(3), fields, scoped);
+                    inlineChannel.group(1) + " " + inlineChannel.group(3), fields, scoped);
         }
         var labels = METHOD_LABEL.matcher(text);
         if (!labels.find()) return readWindow(source, location, scope, text, fields, scoped);
@@ -431,6 +431,14 @@ public final class ScheduleSourceReader {
             return true;
         }
         String value = text.strip().replaceFirst("^['‘’](?=20\\d{2}[.년/-])", "").replaceFirst("\\s*\\*\\s*접수장소\\s*[:：].*$", "").strip();
+        if (scope.matches(".*(?:인터넷|온라인|모바일).*") && !scope.matches(".*(?:현장|방문).*"))
+            value = value.replaceFirst("\\s*※\\s*신청기간\\s*내\\s*24시간\\s*인터넷\\s*신청\\s*가능\\s*\\(단,\\s*시작일과\\s*마감일\\s*제외\\)$", "").strip();
+        var excludedDays = Pattern.compile("\\s*\\((토[·ㆍ]일요일\\s*및\\s*법정공휴일\\s*제외)\\)$").matcher(value);
+        if (excludedDays.find()) {
+            scope = (scope + " (" + excludedDays.group(1).replaceAll("\\s+", " ") + ")").strip();
+            value = value.substring(0, excludedDays.start()).strip();
+        }
+        value = value.replaceAll("(?<!\\d)(\\d{1,2})\\s*시(?!\\s*\\d)", "$1:00");
         var lunch = LUNCH_BREAK.matcher(value);
         var exclusion = EXCLUDED_HOURS.matcher(value);
         if (lunch.find()) {
@@ -443,13 +451,15 @@ public final class ScheduleSourceReader {
         var day = DAY_HOURS.matcher(value);
         var daily = DATE_RANGE_HOURS.matcher(value);
         boolean repeated = daily.matches();
-        if (day.matches()) {
+        if (value.matches(FULL_DATE + WEEKDAY)) {
+            value = value + " ~ " + value;
+        } else if (day.matches()) {
             String date = day.group(1);
             value = date + " " + day.group(2) + " ~ " + date + " " + day.group(3);
         } else if (repeated) {
             value = daily.group(1) + " " + daily.group(3) + " ~ " + daily.group(2) + " " + daily.group(4);
         } else if (!value.matches(FULL_DATE + WEEKDAY + "\\s*(?:" + TIME + ")?\\s*[~∼～–-]\\s*"
-            + "(?:" + FULL_DATE + "|\\d{1,2}[.월/-]\\s*\\d{1,2}[.일]?)" + WEEKDAY + "\\s*(?:" + TIME + ")?(?:까지)?"))
+                + "(?:" + FULL_DATE + "|\\d{1,2}[.월/-]\\s*\\d{1,2}[.일]?)" + WEEKDAY + "\\s*(?:" + TIME + ")?(?:까지)?"))
             return false;
         var excerpt = new Excerpt("SCHEDULE", "접수 기간: " + value, location, source.url());
         if (scope.isBlank()) fields.add(excerpt);
@@ -458,8 +468,8 @@ public final class ScheduleSourceReader {
     }
 
     private static final Pattern SHARED_VISIT_ONLINE = Pattern.compile("\\(현장\\s*/\\s*인터넷\\)\\s*("
-        + FULL_DATE + WEEKDAY + ")\\s*[~∼～]\\s*(" + FULL_DATE + WEEKDAY + ")\\s*(\\d{1,2})\\s*~\\s*(\\d{1,2})시"
-        + "\\s*※?\\s*현장은\\s*점심시간\\s*(\\d{1,2})\\s*~\\s*(\\d{1,2})시\\s*제외\\s*인터넷은\\s*24시간\\s*가능");
+            + FULL_DATE + WEEKDAY + ")\\s*[~∼～]\\s*(" + FULL_DATE + WEEKDAY + ")\\s*(\\d{1,2})\\s*~\\s*(\\d{1,2})시"
+            + "\\s*※?\\s*현장은\\s*점심시간\\s*(\\d{1,2})\\s*~\\s*(\\d{1,2})시\\s*제외\\s*인터넷은\\s*24시간\\s*가능");
 
     private static String clean(String value) {
         return value.replaceAll("[\\p{Zs}\\t]+", " ").strip();
@@ -488,7 +498,7 @@ public final class ScheduleSourceReader {
         while (abbreviated.find()) {
             String year = "20" + abbreviated.group(1);
             abbreviated.appendReplacement(expanded, java.util.regex.Matcher.quoteReplacement(years.contains(year)
-                ? year + abbreviated.group(2) : abbreviated.group()));
+                    ? year + abbreviated.group(2) : abbreviated.group()));
         }
         return abbreviated.appendTail(expanded).toString();
     }

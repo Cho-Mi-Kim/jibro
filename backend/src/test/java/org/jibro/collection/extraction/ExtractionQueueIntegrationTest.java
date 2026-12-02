@@ -31,6 +31,57 @@ class ExtractionQueueIntegrationTest {
     EntityManager entities;
 
     @Test
+    void parserUpgradeReplacesOldCompletedEvidenceOnceWithoutRewritingHistory() {
+        for (String status : List.of("READY", "PARTIAL", "FAILED")) {
+            UUID notice = notice();
+            fingerprint(notice, "a");
+            var old = store.enqueue(notice, false);
+            var oldId = UUID.fromString(old.id());
+            db.update("UPDATE notice_extraction SET status=?,finished_at=now(),retries_used=2,parser_policy='legacy' WHERE id=?", status, oldId);
+            age(oldId);
+
+            var fresh = store.enqueue(notice, false);
+            assertNotEquals(old.id(), fresh.id());
+            assertEquals(fresh.id(), store.enqueue(notice, false).id());
+            assertEquals(2, count(notice));
+            assertEquals(status, store.find(oldId).status());
+            assertEquals("legacy", db.queryForObject("SELECT parser_policy FROM notice_extraction WHERE id=?", String.class, oldId));
+            assertEquals(ExtractionStore.POLICY, db.queryForObject("SELECT parser_policy FROM notice_extraction WHERE id=?", String.class, UUID.fromString(fresh.id())));
+
+            store.finish(store.claim(notice), List.of(extracted()), "READY", "현재 판독 완료");
+            assertEquals(fresh.id(), store.enqueue(notice, false).id());
+            assertNull(store.claim(notice));
+        }
+    }
+
+    @Test
+    void parserUpgradeRevokesOldWorkerAndDiscardsItsCheckpoints() {
+        UUID notice = notice();
+        store.enqueue(notice, false);
+        var old = store.claim(notice);
+        assertTrue(store.checkpoint(old, List.of(extracted())));
+        db.update("UPDATE notice_extraction SET parser_policy='legacy' WHERE id=?", old.id());
+
+        var fresh = store.enqueue(notice, false);
+        assertEquals("SUPERSEDED", store.find(old.id()).status());
+        assertTrue(fresh.sources().isEmpty());
+        assertFalse(store.checkpoint(old, List.of(failed())));
+        store.finish(old, List.of(failed()), "FAILED", "이전 판독기의 늦은 응답");
+        assertEquals("QUEUED", store.find(UUID.fromString(fresh.id())).status());
+        assertEquals(fresh.id(), store.claim(notice).id().toString());
+    }
+
+    @Test
+    void queueDoesNotResumeOldParserCheckpointsBeforeCurrentPolicyIsEnqueued() {
+        UUID notice = notice();
+        var old = store.enqueue(notice, false);
+        db.update("UPDATE notice_extraction SET parser_policy='legacy' WHERE id=?", UUID.fromString(old.id()));
+        assertNull(store.claim(notice));
+        assertEquals("SUPERSEDED", store.find(UUID.fromString(old.id())).status());
+        assertNotEquals(old.id(), store.enqueue(notice, false).id());
+    }
+
+    @Test
     void unchangedRecollectionReusesOldCompletedEvidenceUntilExplicitRetry() {
         UUID notice = notice();
         fingerprint(notice, "a");

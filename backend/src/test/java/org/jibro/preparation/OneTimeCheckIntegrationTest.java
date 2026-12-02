@@ -158,8 +158,13 @@ class OneTimeCheckIntegrationTest {
                 : source.url().endsWith("fileid=69385666") ? "/extraction/lh-sangok-69385666.pdf" : null;
             if (resource == null) sources.add(source);
             else try (var stream = getClass().getResourceAsStream(resource)) {
-                var parts = new org.jibro.collection.extraction.BoundedDocumentParser().parse(stream.readAllBytes(),
-                    resource.endsWith(".pdf") ? "application/pdf" : "application/zip");
+                java.util.List<org.jibro.collection.extraction.ExtractionModels.Part> parts;
+                try {
+                    parts = new org.jibro.collection.extraction.BoundedDocumentParser().parse(stream.readAllBytes(),
+                            resource.endsWith(".pdf") ? "application/pdf" : "application/zip");
+                } catch (Exception failure) {
+                    throw new AssertionError("Official fixture parsing failed: " + resource, failure);
+                }
                 sources.add(new Source(source.label(), source.url(), source.sha256(), "EXTRACTED", "공식 원형 재판독",
                     org.jibro.collection.extraction.ExcerptClassifier.extract(parts, source.url()), parts));
             }

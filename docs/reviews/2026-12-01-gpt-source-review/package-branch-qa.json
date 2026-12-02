@@ -1,0 +1,581 @@
+[
+  {
+    "noticeId": "33e9f845-e2c2-4f31-b981-9e9c5f537e05",
+    "file": "group-a\\33e9f845-e2c2-4f31-b981-9e9c5f537e05.json",
+    "questions": 16,
+    "documents": 31,
+    "schedules": 5,
+    "branchCases": 18,
+    "branchFailures": [],
+    "protectedOutOfScope": [
+      {
+        "parent": "application-type",
+        "answer": "BENEFIT",
+        "child": "car-child-conflict"
+      },
+      {
+        "parent": "application-type",
+        "answer": "VICTIM",
+        "child": "car-child-conflict"
+      },
+      {
+        "parent": "application-type",
+        "answer": "ONE_PARENT",
+        "child": "car-child-conflict"
+      },
+      {
+        "parent": "application-type",
+        "answer": "ELDER_SUPPORT",
+        "child": "car-child-conflict"
+      },
+      {
+        "parent": "application-type",
+        "answer": "ELDER_LOW",
+        "child": "car-child-conflict"
+      },
+      {
+        "parent": "application-type",
+        "answer": "LOW50",
+        "child": "car-child-conflict"
+      },
+      {
+        "parent": "application-type",
+        "answer": "DESIGNATED",
+        "child": "car-child-conflict"
+      },
+      {
+        "parent": "application-type",
+        "answer": "DISABLED100",
+        "child": "car-child-conflict"
+      }
+    ],
+    "initialFirst": "application-type",
+    "scheduleCases": [],
+    "declaredFirst": "application-type"
+  },
+  {
+    "noticeId": "4e1d6d79-21c7-43b4-b119-5826332c02ef",
+    "file": "group-a\\4e1d6d79-21c7-43b4-b119-5826332c02ef.json",
+    "questions": 16,
+    "documents": 31,
+    "schedules": 5,
+    "branchCases": 18,
+    "branchFailures": [],
+    "protectedOutOfScope": [
+      {
+        "parent": "application-type",
+        "answer": "BENEFIT",
+        "child": "car-child-conflict"
+      },
+      {
+        "parent": "application-type",
+        "answer": "VICTIM",
+        "child": "car-child-conflict"
+      },
+      {
+        "parent": "application-type",
+        "answer": "ONE_PARENT",
+        "child": "car-child-conflict"
+      },
+      {
+        "parent": "application-type",
+        "answer": "ELDER_SUPPORT",
+        "child": "car-child-conflict"
+      },
+      {
+        "parent": "application-type",
+        "answer": "ELDER_LOW",
+        "child": "car-child-conflict"
+      },
+      {
+        "parent": "application-type",
+        "answer": "LOW50",
+        "child": "car-child-conflict"
+      },
+      {
+        "parent": "application-type",
+        "answer": "DESIGNATED",
+        "child": "car-child-conflict"
+      },
+      {
+        "parent": "application-type",
+        "answer": "DISABLED100",
+        "child": "car-child-conflict"
+      }
+    ],
+    "initialFirst": "application-type",
+    "scheduleCases": [],
+    "declaredFirst": "application-type"
+  },
+  {
+    "noticeId": "5209f989-b5dc-46fa-9531-ffc4b4ae0451",
+    "file": "group-a\\5209f989-b5dc-46fa-9531-ffc4b4ae0451.json",
+    "questions": 15,
+    "documents": 34,
+    "schedules": 4,
+    "branchCases": 9,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "application-type",
+    "scheduleCases": [],
+    "declaredFirst": "application-type"
+  },
+  {
+    "noticeId": "5a02e182-4f20-4d97-addd-2ac02094676f",
+    "file": "group-a\\5a02e182-4f20-4d97-addd-2ac02094676f.json",
+    "questions": 11,
+    "documents": 18,
+    "schedules": 7,
+    "branchCases": 13,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "application-type",
+    "scheduleCases": [],
+    "declaredFirst": "application-type"
+  },
+  {
+    "noticeId": "7be845b5-413d-40fa-ba6b-d8c159867607",
+    "file": "group-a\\7be845b5-413d-40fa-ba6b-d8c159867607.json",
+    "questions": 16,
+    "documents": 23,
+    "schedules": 4,
+    "branchCases": 12,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "application-type",
+    "scheduleCases": [],
+    "declaredFirst": "application-type"
+  },
+  {
+    "noticeId": "9e8e0d44-6a7b-4818-afb7-1250c70541d5",
+    "file": "group-a\\9e8e0d44-6a7b-4818-afb7-1250c70541d5.json",
+    "questions": 16,
+    "documents": 23,
+    "schedules": 4,
+    "branchCases": 12,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "application-type",
+    "scheduleCases": [],
+    "declaredFirst": "application-type"
+  },
+  {
+    "noticeId": "a87abeaf-2f59-47c5-a0a2-d3508377e0cf",
+    "file": "group-a\\a87abeaf-2f59-47c5-a0a2-d3508377e0cf.json",
+    "questions": 15,
+    "documents": 31,
+    "schedules": 5,
+    "branchCases": 18,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "application-type",
+    "scheduleCases": [],
+    "declaredFirst": "application-type"
+  },
+  {
+    "noticeId": "ab0e7dbc-f3aa-4cd3-8c91-4b9951859f53",
+    "file": "group-a\\ab0e7dbc-f3aa-4cd3-8c91-4b9951859f53.json",
+    "questions": 16,
+    "documents": 23,
+    "schedules": 6,
+    "branchCases": 12,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "application-type",
+    "scheduleCases": [],
+    "declaredFirst": "application-type"
+  },
+  {
+    "noticeId": "cd96af71-515a-424d-96d2-b89d0cce7914",
+    "file": "group-a\\cd96af71-515a-424d-96d2-b89d0cce7914.json",
+    "questions": 15,
+    "documents": 31,
+    "schedules": 5,
+    "branchCases": 18,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "application-type",
+    "scheduleCases": [],
+    "declaredFirst": "application-type"
+  },
+  {
+    "noticeId": "dcc70df8-fd62-40f5-b6a0-4081ab40f928",
+    "file": "group-a\\dcc70df8-fd62-40f5-b6a0-4081ab40f928.json",
+    "questions": 16,
+    "documents": 28,
+    "schedules": 6,
+    "branchCases": 12,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "application-type",
+    "scheduleCases": [],
+    "declaredFirst": "application-type"
+  },
+  {
+    "noticeId": "f2154093-2988-41a1-ac01-9b0fdec9be3c",
+    "file": "group-a\\f2154093-2988-41a1-ac01-9b0fdec9be3c.json",
+    "questions": 16,
+    "documents": 28,
+    "schedules": 4,
+    "branchCases": 12,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "application-type",
+    "scheduleCases": [],
+    "declaredFirst": "application-type"
+  },
+  {
+    "noticeId": "fa6398ed-6af7-40b9-895f-6d24f326768c",
+    "file": "group-a\\fa6398ed-6af7-40b9-895f-6d24f326768c.json",
+    "questions": 13,
+    "documents": 20,
+    "schedules": 5,
+    "branchCases": 10,
+    "branchFailures": [],
+    "protectedOutOfScope": [
+      {
+        "parent": "age",
+        "answer": "OLDER",
+        "child": "age-boundary"
+      }
+    ],
+    "initialFirst": "application-type",
+    "scheduleCases": [],
+    "declaredFirst": "application-type"
+  },
+  {
+    "noticeId": "4788eb85-ca45-4713-b7a3-25032a4654b0",
+    "file": "group-c\\4788eb85-ca45-4713-b7a3-25032a4654b0.package.json",
+    "questions": 16,
+    "documents": 31,
+    "schedules": 7,
+    "branchCases": 5,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "applicant-type",
+    "scheduleCases": [],
+    "declaredFirst": "applicant-type"
+  },
+  {
+    "noticeId": "5732d39c-4228-4c20-b490-cee28bf8e642",
+    "file": "group-c\\5732d39c-4228-4c20-b490-cee28bf8e642.package.json",
+    "questions": 20,
+    "documents": 34,
+    "schedules": 9,
+    "branchCases": 5,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "applicant-type",
+    "scheduleCases": [],
+    "declaredFirst": "applicant-type"
+  },
+  {
+    "noticeId": "7e24ebde-e0a4-4fe8-8ad1-ff267d1cee98",
+    "file": "group-c\\7e24ebde-e0a4-4fe8-8ad1-ff267d1cee98.package.json",
+    "questions": 11,
+    "documents": 21,
+    "schedules": 4,
+    "branchCases": 4,
+    "branchFailures": [],
+    "protectedOutOfScope": [
+      {
+        "parent": "applicant-type",
+        "answer": "FOUNDER",
+        "child": "prebusiness"
+      }
+    ],
+    "initialFirst": "applicant-type",
+    "scheduleCases": [],
+    "declaredFirst": "applicant-type"
+  },
+  {
+    "noticeId": "987a184e-505d-4a94-9487-b8bd8e0a1c56",
+    "file": "group-c\\987a184e-505d-4a94-9487-b8bd8e0a1c56.package.json",
+    "questions": 16,
+    "documents": 36,
+    "schedules": 12,
+    "branchCases": 2,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "supply-type",
+    "scheduleCases": [
+      {
+        "question": "method",
+        "answer": "ONLINE",
+        "total": 12,
+        "visible": 12,
+        "matched": 0
+      },
+      {
+        "question": "method",
+        "answer": "SELF",
+        "total": 12,
+        "visible": 12,
+        "matched": 0
+      },
+      {
+        "question": "method",
+        "answer": "SPOUSE",
+        "total": 12,
+        "visible": 12,
+        "matched": 0
+      },
+      {
+        "question": "method",
+        "answer": "PROXY",
+        "total": 12,
+        "visible": 12,
+        "matched": 0
+      }
+    ],
+    "declaredFirst": "applicant-type"
+  },
+  {
+    "noticeId": "9a1ee6e4-2572-4ffe-9527-c063c366652b",
+    "file": "group-c\\9a1ee6e4-2572-4ffe-9527-c063c366652b.package.json",
+    "questions": 27,
+    "documents": 37,
+    "schedules": 8,
+    "branchCases": 11,
+    "branchFailures": [],
+    "protectedOutOfScope": [
+      {
+        "parent": "applicant-type",
+        "answer": "BENEFIT",
+        "child": "child-uplift"
+      }
+    ],
+    "initialFirst": "applicant-type",
+    "scheduleCases": [
+      {
+        "question": "apply-method",
+        "answer": "ONLINE",
+        "total": 8,
+        "visible": 6,
+        "matched": 0
+      },
+      {
+        "question": "apply-method",
+        "answer": "VISIT",
+        "total": 8,
+        "visible": 8,
+        "matched": 2
+      }
+    ],
+    "declaredFirst": "applicant-type"
+  },
+  {
+    "noticeId": "b23d1f7e-0203-4da4-9045-37d2b405a955",
+    "file": "group-c\\b23d1f7e-0203-4da4-9045-37d2b405a955.package.json",
+    "questions": 12,
+    "documents": 29,
+    "schedules": 4,
+    "branchCases": 6,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "applicant-type",
+    "scheduleCases": [],
+    "declaredFirst": "applicant-type"
+  },
+  {
+    "noticeId": "cbc84bbe-ade4-4d31-892d-913cf335af3e",
+    "file": "group-c\\cbc84bbe-ade4-4d31-892d-913cf335af3e.package.json",
+    "questions": 10,
+    "documents": 18,
+    "schedules": 8,
+    "branchCases": 0,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "applicant-type",
+    "scheduleCases": [
+      {
+        "question": "application-method",
+        "answer": "ONLINE",
+        "total": 8,
+        "visible": 7,
+        "matched": 0
+      },
+      {
+        "question": "application-method",
+        "answer": "ONSITE",
+        "total": 8,
+        "visible": 8,
+        "matched": 0
+      }
+    ],
+    "declaredFirst": "applicant-type"
+  },
+  {
+    "noticeId": "f5349a2c-4d5d-4e4e-9738-a54962ffc7c8",
+    "file": "group-c\\f5349a2c-4d5d-4e4e-9738-a54962ffc7c8.package.json",
+    "questions": 11,
+    "documents": 17,
+    "schedules": 7,
+    "branchCases": 1,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "applicant-type",
+    "scheduleCases": [
+      {
+        "question": "contract-method",
+        "answer": "ONLINE",
+        "total": 7,
+        "visible": 7,
+        "matched": 0
+      },
+      {
+        "question": "contract-method",
+        "answer": "ONSITE",
+        "total": 7,
+        "visible": 7,
+        "matched": 0
+      }
+    ],
+    "declaredFirst": "applicant-type"
+  },
+  {
+    "noticeId": "9e8781d0-4df9-4c7a-ac32-9a56df0d6382",
+    "file": "group-root\\9e8781d0-4df9-4c7a-ac32-9a56df0d6382.json",
+    "questions": 24,
+    "documents": 47,
+    "schedules": 10,
+    "branchCases": 16,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "application-type",
+    "scheduleCases": [],
+    "declaredFirst": "application-type"
+  },
+  {
+    "noticeId": "475fe14b-f0df-4f73-aeec-93b1bca1cc97",
+    "file": "group-b\\475fe14b-f0df-4f73-aeec-93b1bca1cc97\\package.json",
+    "questions": 12,
+    "documents": 41,
+    "schedules": 18,
+    "branchCases": 0,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "applicant-age",
+    "scheduleCases": [],
+    "declaredFirst": "applicant-age"
+  },
+  {
+    "noticeId": "52d32edb-ecae-4129-9d49-80d99061039e",
+    "file": "group-b\\52d32edb-ecae-4129-9d49-80d99061039e\\package.json",
+    "questions": 11,
+    "documents": 24,
+    "schedules": 6,
+    "branchCases": 14,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "applicant-type",
+    "scheduleCases": [],
+    "declaredFirst": "applicant-type"
+  },
+  {
+    "noticeId": "63c4b388-f1f2-4551-ba9f-01567a8b177a",
+    "file": "group-b\\63c4b388-f1f2-4551-ba9f-01567a8b177a\\package.json",
+    "questions": 8,
+    "documents": 15,
+    "schedules": 6,
+    "branchCases": 0,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "applicant-age",
+    "scheduleCases": [],
+    "declaredFirst": "applicant-age"
+  },
+  {
+    "noticeId": "705886fd-7584-40a4-93e0-52ae39d520fe",
+    "file": "group-b\\705886fd-7584-40a4-93e0-52ae39d520fe\\package.json",
+    "questions": 13,
+    "documents": 40,
+    "schedules": 8,
+    "branchCases": 2,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "housing-size",
+    "scheduleCases": [],
+    "declaredFirst": "applicant-age"
+  },
+  {
+    "noticeId": "89a79bf0-4396-4926-9131-7411fab8a204",
+    "file": "group-b\\89a79bf0-4396-4926-9131-7411fab8a204\\package.json",
+    "questions": 12,
+    "documents": 41,
+    "schedules": 8,
+    "branchCases": 0,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "applicant-age",
+    "scheduleCases": [],
+    "declaredFirst": "applicant-age"
+  },
+  {
+    "noticeId": "8d2a925c-f8f4-4267-8cdc-ee217264b625",
+    "file": "group-b\\8d2a925c-f8f4-4267-8cdc-ee217264b625\\package.json",
+    "questions": 12,
+    "documents": 41,
+    "schedules": 8,
+    "branchCases": 0,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "applicant-age",
+    "scheduleCases": [],
+    "declaredFirst": "applicant-age"
+  },
+  {
+    "noticeId": "c105ba4d-d480-430d-965b-2b9d77d05068",
+    "file": "group-b\\c105ba4d-d480-430d-965b-2b9d77d05068\\package.json",
+    "questions": 11,
+    "documents": 24,
+    "schedules": 6,
+    "branchCases": 13,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "applicant-type",
+    "scheduleCases": [],
+    "declaredFirst": "applicant-type"
+  },
+  {
+    "noticeId": "c9cd175b-09af-4665-aa2f-a1402cf926e3",
+    "file": "group-b\\c9cd175b-09af-4665-aa2f-a1402cf926e3\\package.json",
+    "questions": 11,
+    "documents": 19,
+    "schedules": 6,
+    "branchCases": 0,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "applicant-age",
+    "scheduleCases": [
+      {
+        "question": "application-method",
+        "answer": "ONLINE",
+        "total": 6,
+        "visible": 6,
+        "matched": 0
+      },
+      {
+        "question": "application-method",
+        "answer": "POST",
+        "total": 6,
+        "visible": 6,
+        "matched": 0
+      }
+    ],
+    "declaredFirst": "applicant-age"
+  },
+  {
+    "noticeId": "f80876f9-1042-45b8-97e9-25da95021311",
+    "file": "group-b\\f80876f9-1042-45b8-97e9-25da95021311\\package.json",
+    "questions": 24,
+    "documents": 46,
+    "schedules": 7,
+    "branchCases": 18,
+    "branchFailures": [],
+    "protectedOutOfScope": [],
+    "initialFirst": "applicant-type",
+    "scheduleCases": [],
+    "declaredFirst": "applicant-type"
+  }
+]

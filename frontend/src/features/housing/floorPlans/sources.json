@@ -1,0 +1,28 @@
+[
+    {
+        "image": "suwon-dangsu-a1-14a.png",
+        "currentOfficialImageUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=46462985",
+        "currentImageSha256": "bfbdcb50905066ff383f2fe642fb1160278b883120fd1eb07c76e8e821c63a2f",
+        "officialPdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=50981426",
+        "pdfSha256": "c8417ce86a773c854078640c0fe9b99fd6c63a3094d56c364547d81a8829bd68",
+        "pdfPage": 7,
+        "clipPdfPoints": [300, 225, 590, 660],
+        "renderScale": 3,
+        "outputSha256": "d63ebaec2139daa5c7bf22e1bd20cc709f34cbbf75a79c070c62c670ef753081",
+        "verifiedAt": "2026-12-02",
+        "verification": "Current LH image and brochure plan visually match: unit, layout, fixtures, dimension labels. PDF rendering only; no invented geometry or AI redraw. Historical brochure is used for the drawing only; prices come from the current corrected notice."
+    },
+    {
+        "image": "suwon-dangsu-a1-26d.png",
+        "currentOfficialImageUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=46462989",
+        "currentImageSha256": "50b7ca5bf9badfe717eab6c99551561ee9c927518283d2a03a4d8cdb480b9aac",
+        "officialPdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=50981426",
+        "pdfSha256": "c8417ce86a773c854078640c0fe9b99fd6c63a3094d56c364547d81a8829bd68",
+        "pdfPage": 10,
+        "clipPdfPoints": [285, 280, 595, 775],
+        "renderScale": 3,
+        "outputSha256": "d4157b8b72b90f46a01934ffbdde52e45cb0da8671df05b262d2be1aebce877e",
+        "verifiedAt": "2026-12-02",
+        "verification": "Current LH image and brochure plan visually match: unit, layout, fixtures, dimension labels. PDF rendering only; no invented geometry or AI redraw. Historical brochure is used for the drawing only; prices come from the current corrected notice."
+    }
+]

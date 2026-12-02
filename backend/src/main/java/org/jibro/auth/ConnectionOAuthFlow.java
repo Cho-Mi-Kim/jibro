@@ -16,6 +16,7 @@ final class ConnectionOAuthFlow implements OAuth2AuthorizationRequestResolver, A
     static final String PENDING = ConnectionOAuthFlow.class.getName() + ".pending";
     static final String BINDING = ConnectionOAuthFlow.class.getName() + ".binding";
     static final String CALLBACK = ConnectionOAuthFlow.class.getName() + ".callback";
+    static final String PERSISTENT = ConnectionOAuthFlow.class.getName() + ".persistent";
 
     record Link(UUID intent, String provider) implements Serializable {
     }
@@ -43,7 +44,8 @@ final class ConnectionOAuthFlow implements OAuth2AuthorizationRequestResolver, A
         if (authorization == null) return null;
         if (!"1".equals(request.getParameter("connect"))) {
             cancel(request);
-            return authorization;
+            return OAuth2AuthorizationRequest.from(authorization)
+                    .attributes(a -> a.put(PERSISTENT, "true".equals(request.getParameter("keepSignedIn")))).build();
         }
         try {
             var link = pending(request);
@@ -73,7 +75,13 @@ final class ConnectionOAuthFlow implements OAuth2AuthorizationRequestResolver, A
         var authorization = repository.removeAuthorizationRequest(request, response);
         if (authorization != null && authorization.getAttribute(CALLBACK) instanceof Link link)
             request.setAttribute(CALLBACK, link);
+        if (authorization != null)
+            request.setAttribute(PERSISTENT, Boolean.TRUE.equals(authorization.getAttribute(PERSISTENT)));
         return authorization;
+    }
+
+    static boolean persistent(HttpServletRequest request) {
+        return Boolean.TRUE.equals(request.getAttribute(PERSISTENT));
     }
 
     static Link callback(HttpServletRequest request) {

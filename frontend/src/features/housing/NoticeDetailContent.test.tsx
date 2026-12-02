@@ -76,6 +76,51 @@ function mount(tab: NoticeDetailTab, overrides: Partial<Notice> = {}) {
 }
 
 describe('공고 상세 본문', () => {
+    it('주택형·임대조건을 지원 요약보다 먼저 보여준다', () => {
+        render(
+            <MemoryRouter>
+                <NoticeDetailContent
+                    notice={notice}
+                    tab="summary"
+                    onTabChange={vi.fn()}
+                    housingSupply={{
+                        loading: false,
+                        failed: false,
+                        retry: vi.fn(),
+                        data: {
+                            noticeId: notice.id,
+                            state: 'AVAILABLE',
+                            checkedAt: '2026-12-02',
+                            sourceUrl: evidence.url,
+                            units: [
+                                {
+                                    id: 'unit',
+                                    housingName: '검증용 주택',
+                                    housingType: '14형',
+                                    exclusiveAreaM2: 14.5,
+                                    deposit: '52,200,000원',
+                                    monthlyRent: '183,000원',
+                                    floorPlanUrl: null,
+                                },
+                            ],
+                        },
+                    }}
+                />
+            </MemoryRouter>,
+        );
+        const housing = screen.getByRole('heading', {
+            name: '주택형·임대조건',
+        });
+        const support = screen.getByRole('heading', {
+            name: '어떤 지원인가요?',
+        });
+        expect(
+            housing.compareDocumentPosition(support) &
+                Node.DOCUMENT_POSITION_FOLLOWING,
+        ).toBeTruthy();
+        expect(screen.getByText('14.5㎡')).toBeVisible();
+        expect(screen.queryByText(/약.*평/)).not.toBeInTheDocument();
+    });
     it('날짜와 여러 문장으로 된 공고 내용을 자르거나 접지 않고 보여준다', () => {
         const first =
             '2026.10.28. 현재 창원시에 거주하는 무주택세대의 모집입니다.';

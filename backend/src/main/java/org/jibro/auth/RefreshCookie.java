@@ -16,8 +16,8 @@ public class RefreshCookie {
         this.secure = secure;
     }
 
-    public void write(HttpServletResponse response, String token) {
-        set(response, token, 7 * 24 * 60 * 60);
+    public void write(HttpServletResponse response, String token, boolean persistent) {
+        set(response, token, persistent ? 7 * 24 * 60 * 60 : -1);
     }
 
     public void clear(HttpServletResponse response) {

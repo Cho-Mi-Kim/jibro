@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.UUID;
 
 import org.jibro.notice.NoticeListItem;
+import org.jibro.auth.AuthService;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
@@ -17,15 +18,26 @@ public class MemberController {
     private final SavedNoticeService saved;
     private final AlertService alerts;
     private final ExperienceService experience;
+    private final RegionPreferenceService regions;
 
-    public MemberController(SavedNoticeService saved, AlertService alerts, ExperienceService experience) {
+    public MemberController(SavedNoticeService saved, AlertService alerts, ExperienceService experience, RegionPreferenceService regions) {
         this.saved = saved;
         this.alerts = alerts;
         this.experience = experience;
+        this.regions = regions;
     }
 
     private UUID owner(Jwt jwt) {
         return UUID.fromString(jwt.getSubject());
+    }
+
+    public record Regions(@NotNull @Size(max = 16) List<@NotBlank @Size(max = 20) String> regions,
+                          Boolean enableNewNoticeAlerts) {
+    }
+
+    @PutMapping("/regions")
+    AuthService.User regions(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody Regions body) {
+        return regions.save(owner(jwt), body.regions(), Boolean.TRUE.equals(body.enableNewNoticeAlerts()));
     }
 
     @GetMapping("/saved")

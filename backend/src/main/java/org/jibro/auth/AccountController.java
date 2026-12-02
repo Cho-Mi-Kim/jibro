@@ -21,7 +21,7 @@ public class AccountController {
         this.mail = mail;
     }
 
-    public record Edit(@NotBlank @Size(max = 30) String name, @NotNull @Size(max = 50) String region) {
+    public record Edit(@NotBlank @Size(max = 30) String name) {
     }
 
     public record Password(@NotBlank @Size(max = 72) String current,
@@ -52,7 +52,7 @@ public class AccountController {
 
     @PutMapping("/member/profile")
     AccountService.Profile edit(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody Edit body) {
-        return service.update(UUID.fromString(jwt.getSubject()), body.name(), body.region());
+        return service.update(UUID.fromString(jwt.getSubject()), body.name());
     }
 
     @PutMapping("/member/password")

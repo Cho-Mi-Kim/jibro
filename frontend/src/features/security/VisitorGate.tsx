@@ -22,15 +22,43 @@ export function VisitorGate({ children }: { children: ReactNode }) {
     const [attempt, setAttempt] = useState(0);
     const [busy, setBusy] = useState(false);
     const pending = useRef(false);
+    const submittedToken = useRef<string | undefined>(undefined);
     const checking = useRef(!demoMode);
-    const failed = useCallback(() => {
-        setMessage('사람 확인을 완료하지 못했어요. 다시 시도해 주세요.');
+    const failed = useCallback((code: string) => {
+        if (pending.current) return;
+        const detail = /^\d{6}$/.test(code) ? ` (오류 ${code})` : '';
+        if (
+            code === 'expired' ||
+            code === 'timeout' ||
+            code === '110600' ||
+            code === '110620'
+        ) {
+            setMessage(
+                '확인 시간이 지나 새 인증을 준비하고 있어요. 계속 멈춰 있으면 다시 시도해 주세요.' +
+                    detail,
+            );
+        } else if (code === 'load-failed' || code === '200500') {
+            setMessage(
+                'Cloudflare 확인 화면에 연결하지 못했어요. 연결 상태나 이 사이트의 콘텐츠 차단 설정을 확인하고 다시 시도해 주세요.' +
+                    detail,
+            );
+        } else if (code === '200100') {
+            setMessage(
+                '기기의 날짜·시간이 자동으로 설정되어 있는지 확인하고 새로고침해 주세요.' +
+                    detail,
+            );
+        } else {
+            setMessage(
+                '사람 확인을 완료하지 못했어요. 다시 시도해 주세요.' + detail,
+            );
+        }
     }, []);
     const verify = useCallback((token: string) => {
-        if (pending.current) return;
+        if (pending.current || submittedToken.current === token) return;
+        submittedToken.current = token;
         pending.current = true;
         setBusy(true);
-        setMessage('확인 결과를 확인하고 있어요.');
+        setMessage('확인 결과를 서버에 전달하고 있어요.');
         void call('/security/visitor', 'POST', { token })
             .then(() => {
                 // Confirm the HttpOnly pass was accepted; blocked cookies must not loop.
@@ -56,6 +84,15 @@ export function VisitorGate({ children }: { children: ReactNode }) {
                 setBusy(false);
             });
     }, []);
+    const retry = () => {
+        if (pending.current) return;
+        // A previous POST may have succeeded even when its response was lost.
+        // Check the pass before creating a new widget or consuming another token.
+        setStatus(undefined);
+        setMessage('');
+        submittedToken.current = undefined;
+        setAttempt((value) => value + 1);
+    };
     useEffect(() => {
         if (demoMode) return;
         let active = true;
@@ -85,7 +122,9 @@ export function VisitorGate({ children }: { children: ReactNode }) {
             if (checking.current) return;
             checking.current = true;
             setChallenge(true);
-            setMessage('안전한 이용을 위해 다시 확인해 주세요.');
+            setStatus(undefined);
+            setMessage('');
+            submittedToken.current = undefined;
             setAttempt((value) => value + 1);
         };
         window.addEventListener(visitorVerificationRequiredEvent, requireCheck);
@@ -128,10 +167,7 @@ export function VisitorGate({ children }: { children: ReactNode }) {
                                 (!status && '보안 확인을 준비하고 있어요.')}
                         </p>
                         {message && !busy && (
-                            <Button
-                                className="secondary"
-                                onClick={() => setAttempt((value) => value + 1)}
-                            >
+                            <Button className="secondary" onClick={retry}>
                                 다시 시도
                             </Button>
                         )}

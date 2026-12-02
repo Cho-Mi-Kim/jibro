@@ -1,5 +1,6 @@
 import { ApplicationCompletionBadge } from '../features/preparation/ApplicationCompletionBadge';
 import { usePreparationRecord } from '../features/preparation/usePreparationRecord';
+import { useSession } from '../features/auth/useSession';
 import { applicationRecordSchedule } from '../features/housing/schedules';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router';
 import { getHomeReturn } from '../shared/navigation/useNoticeEntryState';
@@ -13,7 +14,9 @@ import {
     NoticeResources,
 } from '../features/housing/NoticeDetailActions';
 import { NoticeDetailContent } from '../features/housing/NoticeDetailContent';
+import { NoticeReviewIssuesDialog } from '../features/housing/NoticeReviewIssuesDialog';
 import { useNoticeSourceInformation } from '../features/housing/useNoticeSourceInformation';
+import { useNoticeHousingSupply } from '../features/housing/useNoticeHousingSupply';
 import {
     noticeDetailTabs,
     type NoticeDetailTab,
@@ -79,7 +82,9 @@ export function NoticeDetailPage() {
     }
     const query = useNotice(noticeId);
     const notice = query.data;
+    const session = useSession();
     const sourceInformation = useNoticeSourceInformation(notice);
+    const housingSupply = useNoticeHousingSupply(notice, tab === 'summary');
     const { host, position, remember } = useNoticeDetailPosition(
         !!notice && !sourceInformation.loading,
     );
@@ -207,6 +212,7 @@ export function NoticeDetailPage() {
                                 tab={tab}
                                 onTabChange={setTab}
                                 sourceInformation={sourceInformation}
+                                housingSupply={housingSupply}
                             />
                         </section>
                         <NoticeResources
@@ -223,6 +229,23 @@ export function NoticeDetailPage() {
                     preparationId={current?.id}
                 />
             )}
+            <NoticeReviewIssuesDialog
+                key={`review-issues-${noticeId}`}
+                notice={notice?.id === noticeId ? notice : undefined}
+                loading={
+                    query.isPending ||
+                    sourceInformation.loading ||
+                    session.loading ||
+                    !!(session.user?.regionPromptPending && !session.user.trial)
+                }
+                onDismiss={() =>
+                    host.current
+                        ?.querySelector<HTMLButtonElement>(
+                            '[role="tab"][aria-selected="true"]',
+                        )
+                        ?.focus({ preventScroll: true })
+                }
+            />
         </div>
     );
 }

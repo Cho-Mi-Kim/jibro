@@ -15,7 +15,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 
 @Service
 public class AccountService {
-    public record Profile(String name, String email, String region, boolean verified, boolean passwordLogin,
+    public record Profile(String name, String email, boolean verified, boolean passwordLogin,
                           String mailMode) {
     }
 
@@ -39,15 +39,20 @@ public class AccountService {
 
     public Profile profile(UUID id) {
         var profile = repository.findProfile(id).orElseThrow(ApiException::notFound);
-        return new Profile(profile.name(), profile.email(), profile.region(), profile.verified(), profile.passwordLogin(), mail.mode());
+        return new Profile(profile.name(), profile.email(), profile.verified(), profile.passwordLogin(), mail.mode());
     }
 
     @Transactional
-    public Profile update(UUID id, String name, String region) {
+    public Profile update(UUID id, String name) {
         name = name.strip();
         if (name.length() < 2 || name.length() > 30) throw invalid();
-        repository.updateProfile(id, name, region.strip());
+        repository.updateProfile(id, name);
         return profile(id);
+    }
+
+    @Transactional
+    public void updateRegions(UUID id, List<String> regions) {
+        if (!repository.updateRegions(id, PreferredRegions.validate(regions))) throw ApiException.notFound();
     }
 
     private static ApiException invalid() {
