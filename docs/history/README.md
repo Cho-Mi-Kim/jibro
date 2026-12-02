@@ -138,6 +138,7 @@ hook이 추가할 수 있는 파일은 새 자동 수집 기록과 이 문서의
 | 2026-12-02 | [증평 송산5 최신 정정본 검토와 확인 필요 사유 목록](entries/2026-12-02-jeungpyeong-review-partial-inventory.md) | 근거 정리·담당자 검토 전 |
 | 2026-12-02 | [공고 상세 진입 시 확인 필요 사유 팝업](entries/2026-12-02-notice-review-issues-dialog.md) | 근거 정리·담당자 검토 전 |
 | 2026-12-02 | [포항블루밸리 보증금·월 임대료 누락 보완](entries/2026-12-02-pohang-housing-rent.md) | 완료 |
+| 2026-12-02 | [PR #35 검토와 마이그레이션·화면 테스트 안정화](entries/2026-12-02-pr35-review.md) | 근거 정리·최종 CI 확인 전 |
 | 2026-12-02 | [2026-12-02 수정사항 검토 PR](entries/2026-12-02-review-pull-request.md) | 완료 |
 | 2026-12-01 | [보류 공고 30건의 GPT 일회성 원문 검토](entries/2026-12-01-gpt-source-review.md) | 근거 정리·담당자 검토 전 |
 | 2026-12-01 | [가입 후 관심 지역과 새 공고 알림 함께 설정](entries/2026-12-01-region-alert-onboarding.md) | 근거 정리·담당자 검토 전 |
