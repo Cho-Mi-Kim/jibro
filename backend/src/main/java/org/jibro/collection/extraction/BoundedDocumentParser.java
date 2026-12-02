@@ -117,7 +117,7 @@ public class BoundedDocumentParser {
                 long remaining = deadline - System.nanoTime();
                 if (remaining <= 0 || !process.waitFor(remaining, TimeUnit.NANOSECONDS))
                     throw new TimeoutException("PARSER_TIMEOUT");
-                if (process.exitValue() != 0) throw new IOException("PARSER_WORKER_FAILED");
+                if (process.exitValue() != 0) throw workerFailure(process.exitValue(), result);
                 return result;
             } catch (ExecutionException failed) {
                 throw new IOException("PARSER_OUTPUT_FAILED");
@@ -132,6 +132,16 @@ public class BoundedDocumentParser {
                 if (terminated) SLOTS.release();
             }
         }
+    }
+
+    private static IOException workerFailure(int exit, byte[] output) {
+        // Inspect only a short diagnostic tail. Raw stdout/stderr may contain source text.
+        String tail = new String(output, Math.max(0, output.length - 512), Math.min(output.length, 512),
+                java.nio.charset.StandardCharsets.US_ASCII);
+        var type = java.util.regex.Pattern.compile("JIBRO_PARSER_FAILURE:([A-Za-z][A-Za-z0-9_.$]{0,179})$").matcher(tail);
+        String detail = type.find() ? "_" + type.group(1) : "";
+        if (tail.contains("Terminating due to java.lang.OutOfMemoryError:")) detail = "_MEMORY_LIMIT";
+        return new IOException("PARSER_WORKER_FAILED_EXIT_" + exit + detail);
     }
 
     static List<String> javaCommand(Path directory) {
