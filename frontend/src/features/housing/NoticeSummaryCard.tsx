@@ -9,13 +9,15 @@ import { ConditionDetailText } from './ConditionDetailText';
 
 export function NoticeSummaryCard({
     title,
-    rows,
+    rows = [],
+    preview,
     explanationLabel,
     onToggle,
     children,
 }: {
     title: string;
-    rows: { label?: string | null; text: ReactNode; details?: string[] }[];
+    rows?: { label?: string | null; text: ReactNode; details?: string[] }[];
+    preview?: ReactNode;
     explanationLabel: string;
     onToggle?: (open: boolean) => void;
     children: ReactNode;
@@ -29,7 +31,9 @@ export function NoticeSummaryCard({
         >
             <Disc name="file" />
             <h2>{title}</h2>
-            {rows[0]?.label ? (
+            {preview !== undefined ? (
+                <div className={summaryStyles.rows}>{preview}</div>
+            ) : rows[0]?.label ? (
                 <dl className={summaryStyles.rows}>
                     {rows.map(({ label, text }, index) => (
                         <div className={summaryStyles.row} key={index}>

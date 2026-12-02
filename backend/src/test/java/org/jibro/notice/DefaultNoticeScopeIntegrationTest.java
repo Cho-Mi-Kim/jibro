@@ -93,4 +93,29 @@ class DefaultNoticeScopeIntegrationTest {
         assertFalse(queries.search(List.of(), List.of(), List.of(), group, "active", 0, 20,
                 day.plusDays(1).atStartOfDay(ApplicationPeriod.SEOUL).toInstant()).items().stream().anyMatch(n -> n.id().equals(boundary)));
     }
+
+    @Test
+    void confirmedRollingClosureWithOnlyAnInstantExpiresAfterTwentyEightSeoulCalendarDays() {
+        var evidence = new Evidence("공식 접수 안내", "https://apply.lh.or.kr/", "2026-11-01");
+        var marker = new ScheduleTemplate("auto-until-filled", ApplicationTiming.UNTIL_FILLED_SESSION, "", evidence, "모집 완료 시 마감");
+        var content = new Content("상시 접수", evidence, List.of(), List.of(), List.of(), List.of(marker));
+        UUID id = notices.insert("scope-" + UUID.randomUUID(), group + "timed-rolling", "LH", "서울", "국민임대",
+                day.minusDays(40), null, day.minusDays(45), content);
+        notices.samplePublish(id, "PASS");
+        // At 00:30 in Seoul, the corresponding UTC date is one day earlier.
+        var closedAt = day.minusDays(28).atTime(0, 30).atZone(ApplicationPeriod.SEOUL).toInstant();
+        notices.entity(id).applicationEndAt = closedAt;
+        em.flush();
+
+        assertNull(notices.entity(id).endDate);
+        assertEquals("CLOSED", notices.view(notices.entity(id), false, now).status());
+        for (String sort : List.of("active", "newest", "deadline")) {
+            var visible = queries.search(List.of(), List.of(), List.of(), group, sort, 0, 20, now);
+            assertEquals(1, visible.totalElements());
+            assertEquals(List.of(id), visible.items().stream().map(NoticeListSource::id).toList());
+            var nextSeoulDay = day.plusDays(1).atStartOfDay(ApplicationPeriod.SEOUL).toInstant();
+            assertEquals(0, queries.search(List.of(), List.of(), List.of(), group, sort, 0, 20, nextSeoulDay).totalElements());
+            assertEquals(1, queries.search(List.of(), List.of(), List.of("CLOSED"), group, sort, 0, 20, nextSeoulDay).totalElements());
+        }
+    }
 }

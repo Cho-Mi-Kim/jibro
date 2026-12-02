@@ -14,8 +14,8 @@ export function DeliveryChannels() {
             <h2>알림 수신 방법</h2>
             <ForegroundControl />
             <p>
-                위에서 공고 변경 알림을 켜고 수신 방법을 선택하세요. 서버가 실행
-                중일 때 예정된 기한과 변경 소식을 보냅니다.
+                위에서 공고 알림을 켜고 수신 방법을 선택하세요. 관심 지역의 새
+                공고와 준비·관심 공고의 변경 사항, 다가오는 일정을 보내드려요.
             </p>
             <State
                 loading={channels.isPending}

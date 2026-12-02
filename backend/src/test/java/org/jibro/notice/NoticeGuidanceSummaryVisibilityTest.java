@@ -15,7 +15,7 @@ import tools.jackson.databind.json.JsonMapper;
 class NoticeGuidanceSummaryVisibilityTest {
     private final JsonMapper json = JsonMapper.builder().build();
     private final NoticeAuditRepository audit = mock(NoticeAuditRepository.class);
-    private final NoticeService service = new NoticeService(null, null, json, audit);
+    private final NoticeService service = new NoticeService(null, null, json, audit, mock(org.jibro.notice.station.StationAccessRepository.class));
     private final Instant now = Instant.parse("2030-05-01T09:00:00Z");
     private final Evidence source = new Evidence("공고문 4쪽", "https://apply.lh.or.kr/notice", "2030-05-01");
 

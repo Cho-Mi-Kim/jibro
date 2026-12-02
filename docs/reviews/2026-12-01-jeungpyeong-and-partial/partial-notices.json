@@ -1,0 +1,1831 @@
+{
+  "scope": "Default list, no keyword/region/type/status filter, all pages; NoticeQueryRepository.search + DefaultNoticeScope.visible",
+  "notices": [
+    {
+      "id": "4788eb85-ca45-4713-b7a3-25032a4654b0",
+      "title": "[정정공고]수원당수 1, 2단지 행복주택 입주자격완화 동호지정 입주자 모집[선계약/후검증]('26.11.18.)",
+      "issues": [
+        {
+          "id": "duplicate-form",
+          "area": "DOCUMENT",
+          "title": "중복선정 확인서의 이번 모집용 양식 확인",
+          "detail": "공고 12쪽은 예비입주자 중복선정 불가사항 확인서를 필수로 요구하지만 현재 필수·해당자 첨부 묶음에는 해당 양식이 없어요. 필수 제출 대상은 유지하고 LH 수원권지사에 양식만 요청해요. 11월 23일 다른 모집으로 적힌 별도 확약서는 사용하지 않고, 11월 18일 당수 모집으로 적힌 확약서를 연결했어요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331#page=12&sha256=7d6c8da2fe97bf275a7bf2a04070e03c087c2314fe6983aba65c9fc1fc819c42",
+              "label": "공고문 12쪽 보기",
+              "checkedAt": "2026-12-01"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617327",
+              "label": "필수 제출서류 묶음",
+              "checkedAt": "2026-12-01"
+            }
+          ],
+          "documentIds": [
+            "duplicate"
+          ],
+          "questionIds": [],
+          "auditClassification": "공식 자료의 양식·기준·시점 누락",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · AI_ASSISTED_EDITORIAL · 공식 상세·PDF/한글본·공가 XLSX·단지특성·필수/해당자 서식을 대조한 AI 보조 편집이다. 이번 모집 3유형과 대학생/청년 개인 주택검증을 구분하고 서류·100만원 계약·약2개월 검증 절차를 연결했다. 다른11/23모집 확약서를 제외하고 필수 중복선정확인서 양식 누락만 남겼다.",
+      "status": "OPEN",
+      "endDate": "2026-12-02",
+      "version": 101,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617331",
+        "label": "공고문 원문",
+        "checkedAt": "2026-12-01"
+      },
+      "revision": 103,
+      "lifecycle": "NORMAL",
+      "packageId": null,
+      "startDate": "2026-11-30",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T15:00:03.630075+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": false,
+      "lastEditorial": "2026-12-01T14:25:39.820731+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-12-01T14:10:01.565919+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": "2026-12-02T07:00:00+00:00",
+      "applicationStartAt": "2026-11-30T01:00:00+00:00",
+      "latestEditorialScope": "SUMMARY_ONLY_EXPLICIT_EDIT",
+      "shortTitle": "[정정]수원당수 1, 2단지 행복주택 자격완화 동호지정 [선계약/후검증]"
+    },
+    {
+      "id": "9a1ee6e4-2572-4ffe-9527-c063c366652b",
+      "title": "'26년 11월 인천시(남동구) 행복주택 입주자격완화 예비입주자 모집",
+      "issues": [
+        {
+          "id": "child-uplift-scope",
+          "area": "CONDITION",
+          "title": "자녀에 따른 소득·자산 가산 범위 확인 필요",
+          "detail": "본문20쪽은 입양자녀 소득·자산 상향 증빙을 요구하고31쪽은 태아·입양 가산의 입주 전 재확인을 안내하지만, 최신 PDF·HWPX에는 가산 대상 출생일·가산율·가산 후 한도표가 없어요. 기본 유형별 소득·자산과 태아 가구원 증빙은 확인됐어요. 자녀 가산을 이용하려는 경우의 적용 범위·한도만 LH에 확인해요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=20&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a",
+              "label": "공고문 20쪽 보기",
+              "checkedAt": "2026-12-01"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=31&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a",
+              "label": "공고문 31쪽 보기",
+              "checkedAt": "2026-12-01"
+            }
+          ],
+          "documentIds": [
+            "adoption"
+          ],
+          "questionIds": [
+            "child-uplift"
+          ],
+          "auditClassification": "공식 자료의 양식·기준·시점 누락",
+          "sourceOnlyUnreadable": false
+        },
+        {
+          "id": "premarriage-form",
+          "area": "DOCUMENT",
+          "title": "예비신혼 서약서의 혼인기간 문구 확인 필요",
+          "detail": "최신 공고는 일반 혼인7년·완화10년을 구분하고 예비신혼은 입주 전 혼인을 증명하도록 해요. 그런데 현재 첨부 양식7은 총혼인7년 초과 시 무효라고 단정해요. 예비신혼의 기본 신청·세대구성 확인서는 필요하며, 재혼 등 혼인기간과 관련된 이 서약 문구의 적용 또는 수정 양식만 LH에 확인해요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=3&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a",
+              "label": "공고문 3쪽 보기",
+              "checkedAt": "2026-12-01"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670#page=9&sha256=7be662946aa11ab8c2d9295431a3e2ac99dced180c6d668f5f740322ff85563a",
+              "label": "공고문 9쪽 보기",
+              "checkedAt": "2026-12-01"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446744",
+              "label": "예비신혼 신청확인서 · 혼인관계 서약",
+              "checkedAt": "2026-12-01"
+            }
+          ],
+          "documentIds": [
+            "premarried"
+          ],
+          "questionIds": [],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · AI_ASSISTED_EDITORIAL · 현재11/19공식본문PDF34쪽·HWPX·상세·필수/대리/복학/예비신혼양식·V6·과거팸플릿을대조.구형팸플릿의2018/2019모집은분리하고현재공급유형·순위·서류·회차별일정으로질문과준비목록을작성.주거급여서식면제,대학생부모소득,본인/세대무주택,접수중수정,소인/온라인시각보존.가산숫자미기재와예비신혼총혼인서약두범위만PARTIAL.",
+      "status": "OPEN",
+      "endDate": "2026-12-03",
+      "version": 5,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69446670",
+        "label": "공고문 원문",
+        "checkedAt": "2026-12-01"
+      },
+      "revision": 8,
+      "lifecycle": "NORMAL",
+      "packageId": null,
+      "startDate": "2026-12-01",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T15:00:04.733939+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": false,
+      "lastEditorial": "2026-12-01T14:25:58.802422+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-12-01T14:06:58.408115+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": "2026-12-03T07:00:00+00:00",
+      "applicationStartAt": "2026-12-01T01:00:00+00:00",
+      "latestEditorialScope": "SUMMARY_ONLY_EXPLICIT_EDIT",
+      "shortTitle": "인천(남동구) 행복주택 자격완화 예비입주자"
+    },
+    {
+      "id": "d29256ae-f5b2-4b04-a971-72b25f00ea6b",
+      "title": "충주연수2 영구임대주택 예비입주자 모집 공고[2026.11.04]",
+      "issues": [
+        {
+          "id": "CHUNGJU_RESULT_YEAR_CONFLICT",
+          "area": "SCHEDULE",
+          "title": "예비입주자 발표 연도 확인 필요",
+          "detail": "공식 상세의 접수처 안내에는 2026.07.06, 같은 상세의 공급일정과 PDF/HWPX 10·13쪽에는 2027.07.06 10시 이후로 적혀 있습니다. 연도를 임의 선택하지 않으며 확인 전 발표일을 일정·캘린더·알림에 확정 등록하지 않습니다. 신청기간과 다른 준비는 계속 진행할 수 있습니다.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020974&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+              "label": "LH 공식 상세 · 공급일정·접수처 안내",
+              "checkedAt": "2026-11-08"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69162258",
+              "label": "공식 모집공고문 10쪽·13쪽",
+              "checkedAt": "2026-11-08"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        },
+        {
+          "id": "CHUNGJU_RESIDENCE_SCORE_REGION_MISSING",
+          "area": "CONDITION",
+          "title": "계속거주 점수를 매기는 지역",
+          "detail": "11월 4일 기준 충주시 거주가 신청 조건입니다. 계속 거주한 기간은 1년 미만 22점부터 15년 이상 30점이고, 주민등록이 말소된 적이 있으면 재등록한 때부터 셉니다. LH와 관리소 배점표 모두 지역명이 ‘000’입니다. 배점에 쓰는 기간이 충주시 전체의 연속 거주기간인지만 거주지 행정복지센터에 확인하세요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69162258",
+              "label": "공식 모집공고문 2쪽·9쪽·11~12쪽",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://www.chungju.go.kr/welfare/sub.do?key=2098",
+              "label": "충주시 · 연수주공2단지 거주기간 배점 안내",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://www.kohom.or.kr/web/mainComm/HM001002002.do?mode=view&p_idx=16071",
+              "label": "충주연수2 관리소 · 11월 4일 모집 및 배점표",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69162258#page=26",
+              "label": "별지1 공급신청서 · 최종 전입일 기재란",
+              "checkedAt": "2026-11-17"
+            }
+          ],
+          "documentIds": [
+            "cj-score-residence-proof"
+          ],
+          "questionIds": [
+            "cj-residence-score-region"
+          ],
+          "auditClassification": "공식 자료의 양식·기준·시점 누락",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · 공식 공고문 신청기간과 신청시 서류제출 조항 대조. 신청과 함께 제출하는 서류마감 누락만 보완. 기존 조건·서류·불확실성·신청일정 유지.",
+      "status": "OPEN",
+      "endDate": "2026-12-16",
+      "version": 9,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020974&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+        "label": "LH 공식 공고 원문",
+        "checkedAt": "2026-11-08"
+      },
+      "revision": 10,
+      "lifecycle": "NORMAL",
+      "packageId": null,
+      "startDate": "2026-11-25",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T15:00:07.881294+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": false,
+      "lastEditorial": "2026-11-17T12:35:56.300501+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-11-17T12:35:56.762274+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": "2026-12-16T08:00:00+00:00",
+      "applicationStartAt": "2026-11-25T01:00:00+00:00",
+      "latestEditorialScope": "VERIFIED_APPLICATION_TIMING",
+      "shortTitle": "충주연수2 영구임대 예비입주자"
+    },
+    {
+      "id": "c492f779-58e0-40b9-bac4-66830c698ff5",
+      "title": "태백장성 국민임대주택 예비입주자 입주자격완화 상시모집",
+      "issues": [
+        {
+          "id": "proxy_form_method",
+          "area": "DOCUMENT",
+          "title": "대리신청 때 사용할 위임장 확인",
+          "detail": "본인서명으로 위임하려면 신청자가 본인서명사실확인서와 같은 서명을 위임장에 하고, 수임인란에 대리인 이름을 적으세요. 신청자와 대리인의 신분증도 준비하세요. 첨부 위임장은 배우자 이외 신청용이고 인감란만 있습니다. 본문은 대리발급 인감증명서도 허용하지만 양식은 본인발급분을 요구합니다. 접수처에 확인할 점은 배우자가 대신 갈 때 필요한 서류, 대리발급 인감증명서 접수 여부, 서명을 쓸 때 인감란을 대신할 칸이나 별도 서식입니다.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68561929#page=6",
+              "label": "공고문 12쪽(PDF 6쪽) · 현장 대리신청 구비서류",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68552636",
+              "label": "현재 공식 첨부 ZIP · 위임장.hwp",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68561929#page=17",
+              "label": "공고문 부록 33쪽(PDF 17쪽) · 위임장 본인발급분·배우자 이외 문구",
+              "checkedAt": "2026-11-17"
+            }
+          ],
+          "documentIds": [
+            "proxy_papers"
+          ],
+          "questionIds": [],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "2026-11-16 태백장성 방문 접수 마감은 2026-12-30 15:00, 충원 시 조기 마감 가능. LH 모집공고문 PDF 5쪽과 마이홈 현장접수 일정(9/29~12/30)을 대조했다. LH 상세 접수기간 12/31과의 차이는 실제 방문 접수 기준으로 해소했다. 대리신청 위임장 적용·작성 방법은 기관 확인 필요. https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?houseSn=12&pblancId=21204",
+      "status": "OPEN",
+      "endDate": "2026-12-30",
+      "version": 11,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020730&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
+        "label": "LH 공식 모집공고 · 본문과 전체 첨부 대조",
+        "checkedAt": "2026-11-10"
+      },
+      "revision": 12,
+      "lifecycle": "NORMAL",
+      "packageId": null,
+      "startDate": "2026-09-28",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T15:00:12.378361+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": false,
+      "lastEditorial": "2026-11-17T11:33:45.724728+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-11-17T11:33:47.01242+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": "2026-12-30T06:00:00+00:00",
+      "applicationStartAt": "2026-09-28T04:30:00+00:00",
+      "latestEditorialScope": "VERIFIED_CONDITION_DOCUMENT_FIELD_AMENDMENT",
+      "shortTitle": "태백장성 국민임대 예비입주자 자격완화"
+    },
+    {
+      "id": "65d673cf-5528-43fb-9f4e-82ca5357879b",
+      "title": "삼척시·정선군 국민임대 예비입주자 상시모집(26.6.10)",
+      "issues": [
+        {
+          "id": "first-day-time",
+          "area": "SCHEDULE",
+          "title": "삼척원조 최초 접수시각 표기 차이",
+          "detail": "6/24 삼척원조 첫날은 14:00~15:00가 공통입니다. 1쪽은 14:00 시작, 5쪽은 13:30 시작으로 적혀 있어 13:30~14:00 접수순번만 확인이 필요합니다. 6/25 이후 평일은 10:00~12:00, 13:00~15:00입니다.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67181881#page=1",
+              "label": "공고문 1쪽 · 최초 접수 14:00",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67181881#page=5",
+              "label": "공고문 5쪽 · 모집 일정 13:30",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=20460",
+              "label": "마이홈 · 삼척원조 최초 접수일",
+              "checkedAt": "2026-11-17"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · PDF/HWP의 신청접수일 기준, 평일 현장접수와 12/30 마감, 제출서류를 대조했습니다. 과거 최초 접수일의 삼척원조 시작시각만 1쪽과 5쪽이 달라 별도로 남기고 현재 상시접수 기간·조건은 제공합니다.",
+      "status": "OPEN",
+      "endDate": "2026-12-30",
+      "version": 10,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020090&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
+        "label": "LH 공식 공고 원문",
+        "checkedAt": "2026-11-08"
+      },
+      "revision": 11,
+      "lifecycle": "NORMAL",
+      "packageId": null,
+      "startDate": "2026-06-24",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T15:00:54.769193+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": false,
+      "lastEditorial": "2026-11-17T13:52:27.723308+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-11-17T11:33:47.028305+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": "2026-12-30T06:00:00+00:00",
+      "applicationStartAt": "2026-06-24T04:30:00+00:00",
+      "latestEditorialScope": "VERIFIED_APPLICATION_TIMING",
+      "shortTitle": "삼척시·정선군 국민임대 예비입주자"
+    },
+    {
+      "id": "de920f26-fdcc-4beb-b26b-6a18d4f54f46",
+      "title": "[정정공고]남원노암단지 영구임대주택 입주자격완화 예비입주자 모집공고",
+      "issues": [
+        {
+          "id": "renewal-surcharge",
+          "area": "CONDITION",
+          "title": "재계약 때 소득 150% 초과 1·2회의 할증",
+          "detail": "이번 최초 입주 때는 소득·총자산을 보지 않고 자동차는 심사합니다. 재계약 때 소득 150%를 넘은 1·2회에 대해 본문 13쪽은 할증, 별지7과 남원시 신청서 양식은 할증 없음으로 적고 있습니다. 이 경우 실제 보증금·월세가 오르는지만 남원노암관리소(063-625-1939)에 확인하세요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69191063#page=7",
+              "label": "정정 공고문 인쇄 13쪽 · 재계약 할증 설명",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69191063#page=18",
+              "label": "정정 공고문 인쇄 36쪽 · 별지7 재계약 요건",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69191062",
+              "label": "HWPX · 본문·별지7",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://www.namwon.go.kr/board/post/download.do?boardUid=ff8080818ea1fec5018ea24137680031&postUid=9be51b0e9f7d088301a07a98b22857cb&atchFileUid=9be51b0e9f7d088301a07a98b24957ce",
+              "label": "남원시 수정 변경 공고 · 별도 신청서 양식(별지7)",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://www.namwon.go.kr/board/post/download.do?boardUid=ff8080818ea1fec5018ea24137680031&postUid=9be51b0e9f7d088301a07a98b22857cb&atchFileUid=9be51b0e9f7d088301a07a98b23957cd",
+              "label": "남원시 수정 변경 공고 · 모집공고문",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://www.kohom.or.kr/web/mainComm/HM001002002.do?mode=view&p_idx=15955",
+              "label": "남원노암관리소 · 9월 7일 영구임대 모집",
+              "checkedAt": "2026-11-17"
+            }
+          ],
+          "documentIds": [
+            "relaxation-pledge"
+          ],
+          "questionIds": [
+            "renewal"
+          ],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · 공식 원문 결과 발표의 개별 통보 및 소요 기간을 확인하여 설명 일정만 추가. 기존 고정 날짜와 서류 대상자 발표는 보존하고 안내 안에서 구분. 개인 준비와 조건·서류 변경 없음.",
+      "status": "OPEN",
+      "endDate": "2026-12-31",
+      "version": 8,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020988&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+        "label": "LH 정정 공고 · 본문·첨부 대조",
+        "checkedAt": "2026-11-09"
+      },
+      "revision": 9,
+      "lifecycle": "NORMAL",
+      "packageId": null,
+      "startDate": "2026-09-21",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T15:00:12.782683+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": false,
+      "lastEditorial": "2026-11-17T06:24:03.101654+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-11-17T06:24:03.312427+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": "2026-12-31T07:00:00+00:00",
+      "applicationStartAt": "2026-09-21T01:00:00+00:00",
+      "latestEditorialScope": "VERIFIED_CONDITION_DOCUMENT_FIELD_AMENDMENT",
+      "shortTitle": "[정정]남원노암단지 영구임대 자격완화 예비입주자"
+    },
+    {
+      "id": "db9f1ec3-d6aa-4453-8436-7d9cc0855a89",
+      "title": "[정정공고]동해유성,태백철암장미 입주자격완화 예비입주자 상시모집(26.02.02 공고)",
+      "issues": [
+        {
+          "id": "dh-history-conflict",
+          "area": "CONDITION",
+          "title": "공고 후 신청 전에 집을 사거나 판 경우",
+          "detail": "신청일을 기준으로 자격을 보고 입주 때까지 유지하는 것이 본문의 기준입니다. 동해유성·태백철암장미는 공고에서 정한 주택 1호까지 무주택 예외를 적용합니다. 유의사항은 공고일부터 무주택을 요구합니다. 2월 2일 공고 후 신청 전에 집을 사거나 판 경우, 그 이력을 어느 날부터 보는지 LH에 확인하세요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65499745#page=1",
+              "label": "공고문 2쪽 · 상호 대조",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65499745#page=2",
+              "label": "공고문 4쪽 · 상호 대조",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65499745#page=7",
+              "label": "공고문 14쪽 · 상호 대조",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65499745#page=8",
+              "label": "공고문 16쪽 · 상호 대조",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65499775",
+              "label": "LH 첨부 양식 6 · 완화 입주자 각서(재계약 기준)",
+              "checkedAt": "2026-11-17"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [
+            "dh-history"
+          ],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        },
+        {
+          "id": "dh-proxy-form-conflict",
+          "area": "DOCUMENT",
+          "title": "대리신청 때 사용할 위임장 확인",
+          "detail": "본인서명으로 위임하려면 신청자가 본인서명사실확인서와 같은 서명을 위임장에 하고, 수임인란에 대리인 이름을 적으세요. 신청자와 대리인의 신분증도 준비하세요. 첨부 위임장은 배우자 이외 신청용이고 인감란만 있습니다. 본문은 배우자도 대리인에 포함합니다. 접수처에 확인할 점은 배우자가 대신 갈 때도 이 양식을 내는지, 서명을 쓸 때 인감란을 대신할 칸이나 별도 서식입니다.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65499745#page=6",
+              "label": "공고문 12쪽(PDF 6쪽) · 현장 대리신청 구비서류",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65499775",
+              "label": "현재 공식 첨부 ZIP · 위임장.hwp",
+              "checkedAt": "2026-11-17"
+            }
+          ],
+          "documentIds": [
+            "dh-proxy-form"
+          ],
+          "questionIds": [],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · 공식 공고문 신청기간과 신청시 서류제출 조항 대조. 신청과 함께 제출하는 서류마감 누락만 보완. 기존 조건·서류·불확실성·신청일정 유지.",
+      "status": "OPEN",
+      "endDate": "2026-12-31",
+      "version": 9,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019312&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
+        "label": "LH 공식 모집공고 · 현재 공고상태·본문 및 첨부 대조",
+        "checkedAt": "2026-11-10"
+      },
+      "revision": 10,
+      "lifecycle": "NORMAL",
+      "packageId": null,
+      "startDate": "2026-02-12",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T09:00:59.859772+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": false,
+      "lastEditorial": "2026-11-17T05:17:30.093581+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-11-17T05:17:30.443377+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": "2026-12-31T06:00:00+00:00",
+      "applicationStartAt": "2026-02-12T01:00:00+00:00",
+      "latestEditorialScope": "VERIFIED_CONDITION_DOCUMENT_FIELD_AMENDMENT",
+      "shortTitle": "[정정]동해유성,태백철암장미 자격완화 예비입주자"
+    },
+    {
+      "id": "e15cb019-012f-4edb-9bcd-c760885c49bf",
+      "title": "태백궁전 국민임대 입주자격완화 예비입주자 상시모집(26.02.02 공고)",
+      "issues": [
+        {
+          "id": "tg-history-conflict",
+          "area": "CONDITION",
+          "title": "공고 후 신청 전에 집을 사거나 판 경우",
+          "detail": "신청일을 기준으로 자격을 보고 입주 때까지 유지하는 것이 본문의 기준입니다. 유의사항은 공고일부터 무주택을 요구합니다. 2월 2일 공고 후 신청 전에 집을 사거나 판 경우, 그 이력을 어느 날부터 보는지 LH에 확인하세요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65464835#page=2",
+              "label": "공고문 2쪽 · 상호 대조",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65464835#page=4",
+              "label": "공고문 4쪽 · 상호 대조",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65464835#page=14",
+              "label": "공고문 14쪽 · 상호 대조",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65464835#page=16",
+              "label": "공고문 16쪽 · 상호 대조",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65465001",
+              "label": "LH 첨부 양식 6 · 완화 입주자 각서(재계약 기준)",
+              "checkedAt": "2026-11-17"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [
+            "tg-history"
+          ],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        },
+        {
+          "id": "tg-proxy-form-conflict",
+          "area": "DOCUMENT",
+          "title": "대리신청 때 사용할 위임장 확인",
+          "detail": "본인서명으로 위임하려면 신청자가 본인서명사실확인서와 같은 서명을 위임장에 하고, 수임인란에 대리인 이름을 적으세요. 신청자와 대리인의 신분증도 준비하세요. 첨부 위임장은 배우자 이외 신청용이고 인감란만 있습니다. 본문은 배우자도 대리인에 포함합니다. 접수처에 확인할 점은 배우자가 대신 갈 때도 이 양식을 내는지, 서명을 쓸 때 인감란을 대신할 칸이나 별도 서식입니다.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65464835#page=12",
+              "label": "공고문 12쪽(PDF 12쪽) · 현장 대리신청 구비서류",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65465001",
+              "label": "현재 공식 첨부 ZIP · 위임장.hwp",
+              "checkedAt": "2026-11-17"
+            }
+          ],
+          "documentIds": [
+            "tg-proxy-form"
+          ],
+          "questionIds": [],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        },
+        {
+          "id": "tg-income-addition-conflict",
+          "area": "CONDITION",
+          "title": "150% 표를 넘을 때 추가 가산 여부",
+          "detail": "완화 소득표는 세대의 세전 월평균소득 기준으로 1인 5,397,246원 이하, 2인 8,215,505원 이하입니다. 다른 가구원 수는 6쪽 표를 보세요. 표를 넘는 경우에만 1·2인 가구 또는 출산자녀 가산을 150%에 더 적용하는지 LH에 확인하세요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65464835#page=1",
+              "label": "공고문 1쪽 · 상호 대조",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65464835#page=6",
+              "label": "공고문 6쪽 · 상호 대조",
+              "checkedAt": "2026-11-17"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [
+            "tg-income-addition"
+          ],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · 공식 공고문 신청기간과 신청시 서류제출 조항 대조. 신청과 함께 제출하는 서류마감 누락만 보완. 기존 조건·서류·불확실성·신청일정 유지.",
+      "status": "OPEN",
+      "endDate": "2026-12-31",
+      "version": 9,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019307&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
+        "label": "LH 공식 모집공고 · 현재 공고상태·본문 및 첨부 대조",
+        "checkedAt": "2026-11-10"
+      },
+      "revision": 10,
+      "lifecycle": "NORMAL",
+      "packageId": null,
+      "startDate": "2026-02-12",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T09:00:59.980308+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": false,
+      "lastEditorial": "2026-11-17T05:17:30.093581+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-11-17T05:17:30.482128+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": "2026-12-31T06:00:00+00:00",
+      "applicationStartAt": "2026-02-12T01:00:00+00:00",
+      "latestEditorialScope": "VERIFIED_CONDITION_DOCUMENT_FIELD_AMENDMENT",
+      "shortTitle": "태백궁전 국민임대 자격완화 예비입주자"
+    },
+    {
+      "id": "67ba01ef-0fb8-4ac0-b855-adc061b1f8ee",
+      "title": "삼척도계·정선신동 국민임대주택 예비입주자 입주자격완화 공고",
+      "issues": [
+        {
+          "id": "proxy_form_method",
+          "area": "DOCUMENT",
+          "title": "대리신청 때 사용할 위임장 확인",
+          "detail": "본인서명으로 위임하려면 신청자가 본인서명사실확인서와 같은 서명을 위임장에 하고, 수임인란에 대리인 이름을 적으세요. 신청자와 대리인의 신분증도 준비하세요. 첨부 위임장은 배우자 이외 신청용이고 인감란만 있습니다. 본문은 대리발급 인감증명서도 허용하지만 양식은 본인발급분을 요구합니다. 접수처에 확인할 점은 배우자가 대신 갈 때 필요한 서류, 대리발급 인감증명서 접수 여부, 서명을 쓸 때 인감란을 대신할 칸이나 별도 서식입니다.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68195754#page=7",
+              "label": "공고문 13쪽(PDF 7쪽) · 현장 대리신청 구비서류",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68195774",
+              "label": "현재 공식 첨부 ZIP · 위임장.hwp",
+              "checkedAt": "2026-11-17"
+            }
+          ],
+          "documentIds": [
+            "proxy_papers"
+          ],
+          "questionIds": [],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · 삼척도계·정선신동 원문은 신청접수일 기준입니다. 다른 모집인 군산의 계약체결일 괄호를 제거하고 주택 보유 허용 지역·60㎡/1억원·2호 이상 제외는 유지했습니다.",
+      "status": "OPEN",
+      "endDate": "2027-01-29",
+      "version": 9,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020581&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
+        "label": "LH 공식 모집공고 · 본문과 전체 첨부 대조",
+        "checkedAt": "2026-11-10"
+      },
+      "revision": 10,
+      "lifecycle": "NORMAL",
+      "packageId": "listed-conditions-20261121-67ba01ef-0fb8-4ac0-b855-adc061b1f8ee",
+      "startDate": "2026-09-15",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T15:00:14.935862+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": false,
+      "lastEditorial": "2026-11-21T07:49:02.67498+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-11-17T11:33:47.044014+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": "2027-01-29T06:00:00+00:00",
+      "applicationStartAt": "2026-09-15T04:30:00+00:00",
+      "latestEditorialScope": "CURRENT_PUBLICATION_CONDITIONS_REFINEMENT",
+      "shortTitle": "삼척도계·정선신동 국민임대 예비입주자 자격완화"
+    },
+    {
+      "id": "7e24ebde-e0a4-4fe8-8ad1-ff267d1cee98",
+      "title": "인천논현 LH16단지 (인천논현4 1블록) 창업지원주택 입주자 모집[인정업종 확대, 선착순동호지정, 선계약후검증](입주자모집공고일 : 2026.11.19.)",
+      "issues": [
+        {
+          "id": "prebusiness-code-date",
+          "area": "DOCUMENT",
+          "title": "예비창업자 주업종코드확인서 제출 시점 확인",
+          "detail": "추천 신청서 양식은 예비창업자의 기업 현황·업종코드 공란을 허용하고 공고는 사업자등록증을 12월 30일까지 유예해요. 하지만 주업종코드확인서는 창업인 전원 제출로만 적혀 있어 예비창업자의 정확한 제출 시점은 LH 확인이 필요해요. 사업계획서와 사업자등록증 기한·다른 서류는 확인됐어요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290#page=8&sha256=a0a66ae90dfd4d3b1defb52fb17f2ff692f9fd21c3c1727272b537e5eb28dc25",
+              "label": "공고문 8쪽 보기",
+              "checkedAt": "2026-12-01"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503838",
+              "label": "입주 추천 신청서 · 예비창업인 작성 안내",
+              "checkedAt": "2026-12-01"
+            }
+          ],
+          "documentIds": [
+            "business-code"
+          ],
+          "questionIds": [
+            "prebusiness"
+          ],
+          "auditClassification": "공식 자료의 양식·기준·시점 누락",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · AI_ASSISTED_EDITORIAL · 공식상세·PDF/한글본·동호표·팸플릿·남동구추천3서식·LH6서식을대조한AI보조편집이다. 창업인추천과일반입주자격을모두확인하고예비창업사업계획및12/30사업자등록증으로연결했다. 주업종코드확인서의예비창업자제출시점만확인필요로남겼다.",
+      "status": "UPCOMING",
+      "endDate": "2026-12-02",
+      "version": 4,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69503290",
+        "label": "공고문 원문",
+        "checkedAt": "2026-12-01"
+      },
+      "revision": 5,
+      "lifecycle": "NORMAL",
+      "packageId": null,
+      "startDate": "2026-12-02",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T15:00:04.603357+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": false,
+      "lastEditorial": "2026-12-01T14:25:55.369554+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-12-01T14:15:02.208757+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": "2026-12-02T06:00:00+00:00",
+      "applicationStartAt": "2026-12-02T01:00:00+00:00",
+      "latestEditorialScope": "SUMMARY_ONLY_EXPLICIT_EDIT",
+      "shortTitle": "인천논현 LH16단지 (인천논현4 1블록) 창업지원주택 [인정업종 확대, 선착순동호지정, 선계약후검증](입주자모집공고일 : 2026.11.19.)"
+    },
+    {
+      "id": "cbc84bbe-ade4-4d31-892d-913cf335af3e",
+      "title": "대구금호5 국민임대주택 입주자격 완화 동호지정 입주자모집",
+      "issues": [
+        {
+          "id": "child-document-scope",
+          "area": "DOCUMENT",
+          "title": "태아·입양 증빙 제출 대상 확인 필요",
+          "detail": "이번 공고는 소득·총자산 기준을 배제하지만 제출서류표는 소득 가구원수·소득자산 가산 목적의 임신·입양 증빙을 남겨 두었어요. 자동차 출생가산도 별도로 제시되지 않아 이 목적의 증빙 제출 필요 여부만 LH에 확인해야 해요. 다른 공통·해당 서류와 일정은 확인됐어요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=6&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed",
+              "label": "공고문 6쪽 보기",
+              "checkedAt": "2026-12-01"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645#page=11&sha256=37d131962b59ba79f0a5a7411e746841171bf8a471094b1ae7d70ba97983f3ed",
+              "label": "공고문 11쪽 보기",
+              "checkedAt": "2026-12-01"
+            }
+          ],
+          "documentIds": [
+            "pregnancy",
+            "adoption"
+          ],
+          "questionIds": [
+            "child-proof"
+          ],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · AI_ASSISTED_EDITORIAL · 공식 상세·최신PDF/HWPX·ZIP6서식과2016년 팸플릿을 대조한 AI 보조 편집이다. 과거팸플릿의배점·소득·일정을 현재모집에 섞지 않았다. 확정 자격·서류·회차별일정은 공개하고 태아입양 증빙의 현행 완화모집 제출범위만 부분확인으로 남겼다.",
+      "status": "UPCOMING",
+      "endDate": "2026-12-03",
+      "version": 4,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473645",
+        "label": "공고문 원문",
+        "checkedAt": "2026-12-01"
+      },
+      "revision": 5,
+      "lifecycle": "NORMAL",
+      "packageId": null,
+      "startDate": "2026-12-02",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T15:00:04.882963+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": false,
+      "lastEditorial": "2026-12-01T14:26:02.297983+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-12-01T14:22:48.888957+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": "2026-12-03T07:00:00+00:00",
+      "applicationStartAt": "2026-12-02T01:00:00+00:00",
+      "latestEditorialScope": "SUMMARY_ONLY_EXPLICIT_EDIT",
+      "shortTitle": "대구금호5 국민임대 자격완화 동호지정"
+    },
+    {
+      "id": "987a184e-505d-4a94-9487-b8bd8e0a1c56",
+      "title": "[선계약후검증]이천갈산3 국민임대주택 추가 모집",
+      "issues": [
+        {
+          "id": "selection-stage",
+          "area": "CONDITION",
+          "title": "서류·당첨자 선정 단계의 추첨 적용 범위 확인",
+          "detail": "공고 2쪽은 경쟁 시 서류 대상자와 당첨자를 추첨한다고 안내해요. 8~12쪽은 순위→배점→추첨과 순위·배점에 따른 서류 대상자 선정을 안내해요. 어느 단계에 단순 추첨 또는 동점자 추첨이 적용되는지 LH 확인이 필요해요. 거주지·청약 순위와 소득·자산·서류·접수 일정은 확인해 안내해요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=2&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f",
+              "label": "공고문 2쪽 보기",
+              "checkedAt": "2026-12-01"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=9&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f",
+              "label": "공고문 9쪽 보기",
+              "checkedAt": "2026-12-01"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782#page=12&sha256=589ddba1119f063707e9090955522a112e309d58b7c71dd2c0dd61efcbe5c66f",
+              "label": "공고문 12쪽 보기",
+              "checkedAt": "2026-12-01"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [
+            "selection"
+          ],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · AI_ASSISTED_EDITORIAL · 공식 상세·PDF·한글본·동의서·예비신혼·위임·행정정보 서식과 배치도 자료를 대조한 AI 보조 편집이다. 자격 예외·출생 가산·2세 미만 우선배정과 조건부 서류를 보존했다. 단계별 추첨 적용 범위만 확인 필요로 남겼다.",
+      "status": "UPCOMING",
+      "endDate": "2026-12-04",
+      "version": 4,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69567782",
+        "label": "공고문 원문",
+        "checkedAt": "2026-12-01"
+      },
+      "revision": 5,
+      "lifecycle": "NORMAL",
+      "packageId": null,
+      "startDate": "2026-12-02",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T15:00:04.270505+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": false,
+      "lastEditorial": "2026-12-01T14:25:56.309214+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-12-01T14:17:59.321171+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": "2026-12-04T07:00:00+00:00",
+      "applicationStartAt": "2026-12-02T01:00:00+00:00",
+      "latestEditorialScope": "SUMMARY_ONLY_EXPLICIT_EDIT",
+      "shortTitle": "[선계약후검증]이천갈산3 국민임대 추가 모집"
+    },
+    {
+      "id": "33e9f845-e2c2-4f31-b981-9e9c5f537e05",
+      "title": "옹진백령 영구임대(마을정비형) 예비입주자 모집 공고",
+      "issues": [
+        {
+          "id": "car-child-one-conflict",
+          "area": "CONDITION",
+          "title": "자녀1명 자동차 한도 일부 확인 필요",
+          "detail": "소득70% 적용 유형(보훈·북한이탈·1순위 장애인·시설 퇴소자), 3인 이상 가구, 출생 가산 자녀1명 조합만 해당해요. 공식 PDF·HWPX 5쪽 조합 표는 54,510,000원이나 다른 1자녀 행·예시는 49,960,000원으로 서로 달라요. 차량이 두 값 사이면 접수기관에 적용값을 확인해야 해요. 다른 조합 및 총자산 270,000,000원은 확인돼요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69386326#page=5",
+              "label": "공고문 5쪽 보기",
+              "checkedAt": "2026-12-01"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [
+            "car-child-conflict"
+          ],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        },
+        {
+          "id": "application-form-residence-label",
+          "area": "DOCUMENT",
+          "title": "신청서 전입일 칸 표기 확인 필요",
+          "detail": "마을정비형 공식 별표1 및 본문 PDF27쪽은 단지명이 옹진백령인데 전입일 칸이 정선군으로 적혀 있어요. 본문2·9쪽의 신청 지역과 거주 가점은 옹진군으로 확인돼요. 자격 자체는 확인됐지만 제출할 양식의 해당 칸 작성 방법·대체 양식은 백령면사무소에 확인해요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69386326#page=27",
+              "label": "공고문 27쪽 보기",
+              "checkedAt": "2026-12-01"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69386318",
+              "label": "별표1영구임대주택공급신청서(마을정비형).hwpx",
+              "checkedAt": "2026-12-01"
+            }
+          ],
+          "documentIds": [
+            "supply"
+          ],
+          "questionIds": [],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · AI_ASSISTED_EDITORIAL: GPT가 이번 요청에 한해 공식 원문을 직접 대조하여 작성. Gemini 자동 판정이나 사람 검수로 기록하지 않음. 옹진백령 마을정비형 별도 원문 검토: 2026-11-25 옹진군 거주, 성년 및 3개 미성년 예외, 1·2순위12유형, 50/70/100% 소득 및 자녀10/20%p, 자산24500/27000/29400만원을 대조. 가족·외국인·예비신혼·부양·시설퇴소·대리·가점·공통금융동의/자산신고 서류 연결. 접수 2026-12-08~2026-12-09 10~16:00 점심12~13 제외, 발표2027-02-24T16:00를 확인. 자녀1명·3인이상·70%유형 자동차 한도 표내 불일치만 별도 확인필요.",
+      "status": "UPCOMING",
+      "endDate": "2026-12-09",
+      "version": 3,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021055&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+        "label": "공식 상세 본문",
+        "checkedAt": "2026-12-01"
+      },
+      "revision": 4,
+      "lifecycle": "NORMAL",
+      "packageId": "gpt-20261201-a-33e9f845",
+      "startDate": "2026-12-08",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T15:00:03.990212+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": false,
+      "lastEditorial": "2026-12-01T13:48:15.165153+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-12-01T13:48:15.193706+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": "2026-12-09T07:00:00+00:00",
+      "applicationStartAt": "2026-12-08T01:00:00+00:00",
+      "latestEditorialScope": null,
+      "shortTitle": "옹진백령 영구임대(마을정비형) 예비입주자"
+    },
+    {
+      "id": "4e1d6d79-21c7-43b4-b119-5826332c02ef",
+      "title": "옹진백령 영구임대(공공실버) 예비입주자 모집 공고",
+      "issues": [
+        {
+          "id": "car-child-one-conflict",
+          "area": "CONDITION",
+          "title": "자녀1명 자동차 한도 일부 확인 필요",
+          "detail": "소득70% 적용 유형(보훈·북한이탈·1순위 장애인·시설 퇴소자), 3인 이상 가구, 출생 가산 자녀1명 조합만 해당해요. 공식 PDF·HWPX 5쪽 조합 표는 54,510,000원이나 다른 1자녀 행·예시는 49,960,000원으로 서로 달라요. 차량이 두 값 사이면 접수기관에 적용값을 확인해야 해요. 다른 조합 및 총자산 270,000,000원은 확인돼요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69386179#page=5",
+              "label": "공고문 5쪽 보기",
+              "checkedAt": "2026-12-01"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [
+            "car-child-conflict"
+          ],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · AI_ASSISTED_EDITORIAL: GPT가 이번 요청에 한해 공식 원문을 직접 대조하여 작성. Gemini 자동 판정이나 사람 검수로 기록하지 않음. 옹진백령 공공실버 별도 원문 검토: 2026-11-25 옹진군 거주, 성년 및 3개 미성년 예외, 1·2순위12유형, 50/70/100% 소득 및 자녀10/20%p, 자산24500/27000/29400만원을 대조. 가족·외국인·예비신혼·부양·시설퇴소·대리·가점·공통금융동의/자산신고 서류 연결. 접수 2026-12-08~2026-12-09 10~16:00 점심12~13 제외, 발표2027-02-24T16:00를 확인. 자녀1명·3인이상·70%유형 자동차 한도 표내 불일치만 별도 확인필요.",
+      "status": "UPCOMING",
+      "endDate": "2026-12-09",
+      "version": 3,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021054&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+        "label": "공식 상세 본문",
+        "checkedAt": "2026-12-01"
+      },
+      "revision": 4,
+      "lifecycle": "NORMAL",
+      "packageId": "gpt-20261201-a-4e1d6d79",
+      "startDate": "2026-12-08",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T15:00:04.062177+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": false,
+      "lastEditorial": "2026-12-01T13:48:17.801319+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-12-01T13:48:17.823554+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": "2026-12-09T07:00:00+00:00",
+      "applicationStartAt": "2026-12-08T01:00:00+00:00",
+      "latestEditorialScope": null,
+      "shortTitle": "옹진백령 영구임대(공공실버) 예비입주자"
+    },
+    {
+      "id": "8d2a925c-f8f4-4267-8cdc-ee217264b625",
+      "title": "[정정공고]대전광역시 유성구(유성타워)·대덕구(주은반석) 국민임대(매입형)주택 입주자격완화 예비입주자모집",
+      "issues": [
+        {
+          "id": "residence-history-city",
+          "area": "DOCUMENT",
+          "title": "거주기간 초본의 지역 표기 확인",
+          "detail": "배점표는 대전광역시 계속거주기간을 평가하지만 초본 제출 대상에 공주시라고 적혀 있어요. 주소·세대주 변경자와 예비신혼 대표의 초본 제출은 확인됐어요. 대전 거주기간을 등본으로 확인할 수 없을 때 초본 제출 여부는 접수처에 확인해요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=8&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+              "label": "공고문 8쪽 보기",
+              "checkedAt": "2026-12-01"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69487722#page=16&sha256=246c9e046f42d701a9ac6759f7f68d50b38fd9e01edb9b41f7805b8b56136b93",
+              "label": "공고문 16쪽 보기",
+              "checkedAt": "2026-12-01"
+            }
+          ],
+          "documentIds": [
+            "s1-file-54-8-0"
+          ],
+          "questionIds": [],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · AI_ASSISTED_EDITORIAL · GPT 일회 원문 대조. PDF 1·4~9·12·14~18쪽의 실제 자격·완화·배점·접수 및 제출서류를 읽었습니다. 소득·총자산 배제에도 금융동의서가 명시된 점을 보존했습니다. 7쪽 절차도의 2026년 결과 표기는 9쪽 상세 모집일정의 2027년 3월 31일로 대조했습니다. 대전 거주 배점과 공주시 초본 제출 대상의 지역 표기 차이만 남겼습니다.",
+      "status": "UPCOMING",
+      "endDate": "2026-12-09",
+      "version": 2,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021111&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
+        "label": "LH 공식 공고 원문",
+        "checkedAt": "2026-12-01"
+      },
+      "revision": 3,
+      "lifecycle": "NORMAL",
+      "packageId": "gpt-20261201-8d2a925c-f8f4-4267-8cdc-ee217264b625",
+      "startDate": "2026-12-07",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T15:00:04.969627+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": false,
+      "lastEditorial": "2026-12-01T13:34:11.627256+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-12-01T13:34:11.672371+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": "2026-12-09T07:00:00+00:00",
+      "applicationStartAt": "2026-12-07T01:00:00+00:00",
+      "latestEditorialScope": null,
+      "shortTitle": "[정정]대전 유성구(유성타워)·대덕구(주은반석) 국민임대(매입형)주택 자격완화 예비입주자"
+    },
+    {
+      "id": "fa6398ed-6af7-40b9-895f-6d24f326768c",
+      "title": "영월주천 고령자복지주택 예비입주자 모집",
+      "issues": [
+        {
+          "id": "age-boundary-date",
+          "area": "CONDITION",
+          "title": "출생일 경계 하루 확인 필요",
+          "detail": "공고일은 2026.11.26이고 만65세 이상을 요구하지만 3쪽은 1961.11.27(포함) 이전 출생이라고 적고 있어 1961.11.27 출생자에 한해 적용 여부가 엇갈려요. 다른 생일 구간은 이 충돌과 무관해요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69549848#page=3",
+              "label": "공고문 3쪽 보기",
+              "checkedAt": "2026-12-01"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [
+            "age-boundary"
+          ],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · AI_ASSISTED_EDITORIAL: GPT가 이번 요청에 한해 공식 원문을 직접 대조하여 작성. Gemini 자동 판정이나 사람 검수로 기록하지 않음. 영월 고령자복지 전용 공고: 만65세·가군만 모집, 1순위수급/2순위보훈70%/3순위50%, 가군소득인정액 추가 조건, 자산24500만원·차량4542만원, 장기요양·단독세대주 가점, 공통금융동의·자산신고·현거주계약서·중복확인서 확인. 별도의 출생가산을 다른 공고에서 가져오지 않았다. 7인70% 7,739,879원은 이 공고 표기 그대로 보존했고 타공고와 다르다는 이유로 충돌 처리하지 않았다. 1961.11.27생 경계만 원문 내 만65세와 하루 차이가 있어 확인필요. 접수12/16 10~15(점심12~13제외), 발표3/16 11시.",
+      "status": "UPCOMING",
+      "endDate": "2026-12-16",
+      "version": 3,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021133&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+        "label": "공식 상세 본문",
+        "checkedAt": "2026-12-01"
+      },
+      "revision": 4,
+      "lifecycle": "NORMAL",
+      "packageId": "gpt-20261201-a-fa6398ed",
+      "startDate": "2026-12-16",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T15:00:03.843451+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": false,
+      "lastEditorial": "2026-12-01T13:49:43.666935+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-12-01T13:49:43.676146+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": "2026-12-16T06:00:00+00:00",
+      "applicationStartAt": "2026-12-16T01:00:00+00:00",
+      "latestEditorialScope": null,
+      "shortTitle": "영월주천 고령자복지주택 예비입주자"
+    },
+    {
+      "id": "836418b5-3936-4505-bea3-c23180f29e94",
+      "title": "[부산] 2026년 2차 일반 매입임대주택 입주자 모집 공고",
+      "issues": [
+        {
+          "id": "residence-source-conflict",
+          "area": "CONDITION",
+          "title": "공급지역 밖에 주소를 둔 신청자의 거주 요건",
+          "detail": "공고일(10월 29일)에 공급지역 밖에 주민등록을 둔 신청자만 해당해요. 첨부 공고문 5쪽은 지역 밖에서도 신청할 수 있다고 하지만 LH 상세는 해당 지역 주민등록을 요구해요. 11월 16일 마감 공지에서도 이 차이를 설명하지 않아 부산동부권주거복지지사 확인이 필요해요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020972&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+              "label": "LH 공식 모집공고 · 본문 및 첨부 대조",
+              "checkedAt": "2026-11-18"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69155150#page=5",
+              "label": "첨부PDF5쪽 · 거주지 무관 신청",
+              "checkedAt": "2026-11-18"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69155149",
+              "label": "동일HWPX · 입주자 선정순위",
+              "checkedAt": "2026-11-18"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [
+            "residence"
+          ],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "11월 16일 부산울산지역본부가 1순위 우선 접수 마감을 공지했습니다. 공고문 6쪽 및 마이홈의 접수·발표 일정과 대조했습니다. 1순위 우선 계약은 12월 중 개별 안내 예정입니다. 공급지역 밖 주민등록자의 신청 자격만 LH 상세와 첨부 5쪽이 엇갈립니다.",
+      "status": "CLOSED",
+      "endDate": "2026-11-12",
+      "version": 6,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020972&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+        "label": "LH 공식 모집공고 · 본문 및 첨부 대조",
+        "checkedAt": "2026-11-18"
+      },
+      "revision": 8,
+      "lifecycle": "NORMAL",
+      "packageId": null,
+      "startDate": "2026-11-10",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T09:25:20.082156+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": true,
+      "lastEditorial": "2026-11-18T14:05:12.567699+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-11-18T14:05:12.567699+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": "2026-11-12T07:00:00+00:00",
+      "applicationStartAt": "2026-11-10T01:00:00+00:00",
+      "latestEditorialScope": "CLOSED_NOTICE_OFFICIAL_ITEM_RECHECK",
+      "shortTitle": "[부산] 2차 일반 매입임대"
+    },
+    {
+      "id": "9d43c8c3-370f-49ce-b0b9-c3e402a8627f",
+      "title": "[정정공고] 광주하남1 영구임대주택 그린리모델링 예비입주자 모집 공고(공고일 2026.10.27)",
+      "issues": [
+        {
+          "id": "gwangju-hanam-green-student-age-boundary",
+          "area": "CONDITION",
+          "title": "대학생용 나이 배점의29·39·49세 경계",
+          "detail": "공식PDF9쪽 대학생용26A 표는26~29세 미만,30~39세 미만,40~49세 미만으로 표시하여29·39·49세의 적용 구간이 명확하지 않다. 범위를 임의로 이상/이하로 바꾸지 않고 해당 경계만 기관 확인 필요로 분리한다.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69173002#page=9",
+              "label": "공고문 9쪽 보기",
+              "checkedAt": "2026-11-21"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [
+            "student-age-points"
+          ],
+          "auditClassification": "표의 경계 범위 미정의",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · 광주하남1그린리모델링 대학생용26A는 별도배점표·소재대학 요건. 일반영구와 같이 덮어쓰지 않음. / PDF12쪽 대학입복학서류와시설추천서 등 개별증빙 복원. / PDF12쪽 신청자격 증빙표를 실제 자격별 선택·서류로 분리. 서로 다른 자격의 서류를 모두 필수로 묶지 않음. 시설 추천서와 시설신고증은 한 쌍으로 유지. / 대학생용26A 나이표의29·39·49세 공백을 임의로 메우지 않고 별도 확인필요 질문으로 분리. 나머지 배점표는 공개 유지. / PDF1쪽 공급계획은대학생용26A10명만모집.일반형모집이있는것처럼보이던표현정정하고대학재학/입복학증빙을공통필수로변경.학교소재지는배점조건으로표시.",
+      "status": "CLOSED",
+      "endDate": "2026-11-13",
+      "version": 7,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020979&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+        "label": "LH 공식 공고 원문",
+        "checkedAt": "2026-11-08"
+      },
+      "revision": 9,
+      "lifecycle": "NORMAL",
+      "packageId": "listed-conditions-20261121-9d43c8c3-370f-49ce-b0b9-c3e402a8627f",
+      "startDate": "2026-11-09",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T15:00:08.268271+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": true,
+      "lastEditorial": "2026-11-21T07:55:01.589009+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-11-11T15:02:51.99259+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": "2026-11-13T08:00:00+00:00",
+      "applicationStartAt": "2026-11-09T01:00:00+00:00",
+      "latestEditorialScope": "CURRENT_PUBLICATION_CONDITIONS_REFINEMENT",
+      "shortTitle": "[정정] 광주하남1 영구임대 그린리모델링 예비입주자"
+    },
+    {
+      "id": "07b2fef1-44c1-45ab-a8d9-2e408f2e073c",
+      "title": "수원시 영구임대주택 예비입주자 모집공고(2026.11.11.)",
+      "issues": [
+        {
+          "id": "visit-office-hours-uman2",
+          "area": "SCHEDULE",
+          "title": "방문 접수 시간 확인 필요",
+          "detail": "우만2동에서 11/23~25 점심 무렵 방문할 때만 확인해 주세요. LH 공고문은 12:00~13:00, 우만2동 공지는 13:00~14:00를 제외합니다. 첫날 09:00 시작과 마지막 날 18:00 마감은 주택관리공단에서 확인했습니다.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69382093#page=10",
+              "label": "LH 모집공고문 10쪽 · 방문 접수",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://paldal.suwon.go.kr/bbsplus/view.asp?bd_gubn=18&code=tbl_bbs_sub200510&menuid=sub200510&no=MjIzOTUg&page=1",
+              "label": "팔달구 우만2동 · 수원우만3 방문 접수 안내",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://www.kohom.or.kr/web/mainComm/HM001002002.do?mode=view&p_idx=16087",
+              "label": "주택관리공단 수원우만3 · 신청접수일 및 첨부 공고문 10쪽",
+              "checkedAt": "2026-11-17"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · 해당 영구임대의 4~5쪽 유형별 소득·자산 표를 직접 대조해 50/70/100% 적용 대상을 분리했습니다. 여수미평1은 실제 모집인 1순위만 안내하고, 1·2인 가산과 출생 자녀 자산 한도는 표로 정리했습니다. / 해당 지자체 배점표와 동점 처리 순서를 대조했습니다. 거주기간·나이·세대원 수를 표로 분리하고, 가점 인정 조건은 별도로 남겼습니다.",
+      "status": "CLOSED",
+      "endDate": "2026-11-25",
+      "version": 12,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021050&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+        "label": "LH 공식 공고 원문",
+        "checkedAt": "2026-11-11"
+      },
+      "revision": 13,
+      "lifecycle": "NORMAL",
+      "packageId": "listed-conditions-20261121-07b2fef1-44c1-45ab-a8d9-2e408f2e073c",
+      "startDate": "2026-11-23",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T15:00:06.889121+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": true,
+      "lastEditorial": "2026-11-21T07:55:05.111783+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-11-17T12:35:56.692156+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": "2026-11-25T09:00:00+00:00",
+      "applicationStartAt": "2026-11-23T00:00:00+00:00",
+      "latestEditorialScope": "CURRENT_PUBLICATION_CONDITIONS_REFINEMENT",
+      "shortTitle": "수원시 영구임대 예비입주자"
+    },
+    {
+      "id": "01c79a68-cc52-4c44-bec7-c142130c57af",
+      "title": "익산한스빌 국민임대주택 예비입주자 자격완화 모집 공고",
+      "issues": [
+        {
+          "id": "IKSAN_WAIVER_FORM_NOTICE_DATE",
+          "area": "DOCUMENT",
+          "title": "11월 모집에 서명할 확약서와 재계약 특약",
+          "detail": "11월 4일 모집의 LH·관리소 첨부파일은 같습니다. 제출 대상인 완화 확인서는 32쪽에 있고, 10월 공고의 확약서와 문구·날짜가 그대로 같습니다. 서식에 적힌 10월 8일을 직접 고치지 말고, 11월 모집용으로 서명할 서식과 2쪽 재계약 기준이 32쪽 특약에 어떻게 적용되는지 관리소에 확인하세요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69296595#page=1",
+              "label": "LH 모집공고 PDF 1쪽",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69296595#page=32",
+              "label": "LH 모집공고 PDF 32쪽",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69296595#page=2",
+              "label": "11월 공고 2쪽 · 재계약 처리 기준",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://www.kohom.or.kr/web/mainComm/HM001002002.do?mode=view&p_idx=16073",
+              "label": "익산한스빌 관리소 · 11월 모집 첨부 서식",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://www.kohom.or.kr/web/mainComm/HM001002002.do?mode=view&p_idx=16029",
+              "label": "익산한스빌 관리소 · 비교한 10월 모집 서식",
+              "checkedAt": "2026-11-17"
+            }
+          ],
+          "documentIds": [
+            "nr-doc-waiver"
+          ],
+          "questionIds": [],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · 익산한스빌: 69296595 1쪽 소형저가 아파트60㎡·1억원(수도권1.6억), 기타주택85㎡·3억원(수도권5억) 및 익산/연접지역 밖 주택 예외를 별도 표로 정리. 소득·총자산 미심사라도 자동차4542와 필수 서류는 유지. 11월 모집에 남은10월 확약서 문제는 기존 확인필요 유지. / 기존 확인 필요 유지: 11월 모집에 서명할 확약서와 재계약 특약 — 11월 4일 모집의 LH·관리소 첨부파일은 같습니다. 제출 대상인 완화 확인서는 32쪽에 있고, 10월 공고의 확약서와 문구·날짜가 그대로 같습니다. 서식에 적힌 10월 8일을 직접 고치지 말고, 11월 모집용으로 서명할 서식과 2쪽 재계약 기준이 32쪽 특약에 어떻게 적용되는지 관리소에 확인하세요.",
+      "status": "CLOSED",
+      "endDate": "2026-11-26",
+      "version": 12,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021017&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
+        "label": "LH 공식 공고 원문",
+        "checkedAt": "2026-11-08"
+      },
+      "revision": 13,
+      "lifecycle": "NORMAL",
+      "packageId": "listed-conditions-20261121-01c79a68-cc52-4c44-bec7-c142130c57af",
+      "startDate": "2026-11-25",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T15:00:07.811028+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": true,
+      "lastEditorial": "2026-11-21T07:55:31.541075+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-11-17T12:35:56.730964+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": "2026-11-26T07:00:00+00:00",
+      "applicationStartAt": "2026-11-25T01:00:00+00:00",
+      "latestEditorialScope": "CURRENT_PUBLICATION_CONDITIONS_REFINEMENT",
+      "shortTitle": "익산한스빌 국민임대 예비입주자 자격완화"
+    },
+    {
+      "id": "787ae41c-78bc-4d0f-8385-b90ed054e7a8",
+      "title": "원주명륜2 영구임대주택 예비입주자 모집",
+      "issues": [
+        {
+          "id": "visit-office-hours-wonju",
+          "area": "SCHEDULE",
+          "title": "방문 접수 시간 확인 필요",
+          "detail": "11/25~27 매일 09:00~10:00와 17:00~18:00 접수 여부는 주소지 행정복지센터에 확인해 주세요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69382729#page=11",
+              "label": "LH 모집공고문 11쪽 · 방문 접수",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://www.wonju.go.kr/www/selectBbsNttView.do?bbsNo=144&key=220&nttNo=495725",
+              "label": "원주시청 · LH 강원지역본부 모집 안내",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://www.wonju.go.kr/www/selectBbsNttView.do?bbsNo=1119&key=5251&nttNo=495648",
+              "label": "무실동 공지 · 첨부 모집공고문",
+              "checkedAt": "2026-11-17"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · 공식 PDF 12~13쪽 제출서류 표와 대조해 누락된 자산 확인서·중복선정 확인서 및 가족 상황별 서류·자격별 증빙을 추가했습니다. 현재 임대차계약서 의무 첨부, 서로 대체하는 보훈 증빙, 두 공고의 시설퇴소 증빙 차이를 보존했습니다. / 해당 영구임대의 4~5쪽 유형별 소득·자산 표를 직접 대조해 50/70/100% 적용 대상을 분리했습니다. 여수미평1은 실제 모집인 1순위만 안내하고, 1·2인 가산과 출생 자녀 자산 한도는 표로 정리했습니다. / 원주명륜2의 유형35·나이20·세대원25·거주15·가점5점 표를 9~10쪽과 대조해 다른 영구임대 점수표와 분리했습니다.",
+      "status": "CLOSED",
+      "endDate": "2026-11-27",
+      "version": 9,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021051&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+        "label": "LH 공식 공고 원문",
+        "checkedAt": "2026-11-12"
+      },
+      "revision": 10,
+      "lifecycle": "NORMAL",
+      "packageId": "listed-conditions-20261121-787ae41c-78bc-4d0f-8385-b90ed054e7a8",
+      "startDate": "2026-11-25",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T15:00:06.790728+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": true,
+      "lastEditorial": "2026-11-21T07:55:04.300626+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-11-17T12:41:37.208674+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": "2026-11-27T08:00:00+00:00",
+      "applicationStartAt": "2026-11-25T01:00:00+00:00",
+      "latestEditorialScope": "CURRENT_PUBLICATION_CONDITIONS_REFINEMENT",
+      "shortTitle": "원주명륜2 영구임대 예비입주자"
+    },
+    {
+      "id": "27c472ab-be04-411f-af47-31bdb7f082c3",
+      "title": "원주시지역 영구임대주택 예비입주자 모집",
+      "issues": [
+        {
+          "id": "visit-office-hours-wonju",
+          "area": "SCHEDULE",
+          "title": "방문 접수 시간 확인 필요",
+          "detail": "11/25~27 매일 09:00~10:00와 17:00~18:00 접수 여부는 주소지 행정복지센터에 확인해 주세요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69288832#page=11",
+              "label": "LH 모집공고문 11쪽 · 방문 접수",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://www.wonju.go.kr/www/selectBbsNttView.do?bbsNo=144&key=220&nttNo=495725",
+              "label": "원주시청 · LH 강원지역본부 모집 안내",
+              "checkedAt": "2026-11-17"
+            },
+            {
+              "url": "https://www.wonju.go.kr/www/selectBbsNttView.do?bbsNo=1119&key=5251&nttNo=495648",
+              "label": "무실동 공지 · 첨부 모집공고문",
+              "checkedAt": "2026-11-17"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · 원주2026.11.09 기준일 확인.일반 배점합→가구원수→전입일→연령→추첨,주거약자 이중신청금지 구분. / 시설퇴소 증빙은추천서일괄이아니라보호종료확인서/보호확인서로복원.접수처시간확인필요는유지. / PDF13쪽 신청자격 증빙표를 실제 자격별 선택·서류로 분리. 서로 다른 자격의 서류를 모두 필수로 묶지 않음. 원주 시설 퇴소자는 보호종료확인서로 구분.",
+      "status": "CLOSED",
+      "endDate": "2026-11-27",
+      "version": 12,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021011&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+        "label": "LH 공식 공고 원문",
+        "checkedAt": "2026-11-09"
+      },
+      "revision": 13,
+      "lifecycle": "NORMAL",
+      "packageId": "listed-conditions-20261121-27c472ab-be04-411f-af47-31bdb7f082c3",
+      "startDate": "2026-11-25",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T15:00:07.049829+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": true,
+      "lastEditorial": "2026-11-21T07:55:02.618695+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-11-17T12:41:37.172847+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": "2026-11-27T08:00:00+00:00",
+      "applicationStartAt": "2026-11-25T01:00:00+00:00",
+      "latestEditorialScope": "CURRENT_PUBLICATION_CONDITIONS_REFINEMENT",
+      "shortTitle": "원주시 영구임대 예비입주자"
+    },
+    {
+      "id": "cd7a9252-620c-468f-9874-7dcbd8b6bbbb",
+      "title": "[정정공고]증평군 송산5단지 국민임대주택 자격완화 예비입주자 모집[2026.11.16]",
+      "issues": [
+        {
+          "id": "recruitment-total-header",
+          "area": "CONDITION",
+          "title": "전체 모집 인원 합계 확인 필요",
+          "detail": "PDF·HWPX 4쪽 표 머리글에는 780명으로 적혀 있지만 형별 행은 일반 29·37·46㎡ 각50명, 주거약자용 29·46㎡ 각30명으로 합하면210명이에요. LH 공식 상세 공급정보도 각 행과 같아요. 형별 모집 인원은 안내하되 전체 합계의 잘못된 표기는 기관 확인이 필요해요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=4&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+              "label": "공고문 4쪽 보기",
+              "checkedAt": "2026-12-01"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021106&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
+              "label": "공식 상세 본문",
+              "checkedAt": "2026-12-01"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [
+            "recruitment-total"
+          ],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · AI_ASSISTED_EDITORIAL: GPT가 공식원문을 직접 대조하여 작성했으며 사람 검수·Gemini 판정으로 기록하지 않음. 2026.11.16 기준 증평송산5 최신 정정 PDF 42쪽과 HWPX 본문·표를 직접 대조. 37형 기본/최대전환 보증금·월세, 일반/주거약자 5형별 모집 인원, 성년·미성년 예외·가족·무주택, 소득/총자산 면제와 자동차4542/4996/5451만원, 거주순위·유형별 배점·감점, 공통5종과 가족/가점/대리 서류를 보존. 현장12/1 10~15 점심12~13, 온라인10~16, 서류대상12/23 14시, 서류12/28~30 온라인18시·등기소인, 결과2027/3/26 14시 확인. 공식 접수마감 상태 보존. 모집합계 머리글780과 형별합210 불일치만 분리. PDF 서버 파서 실패는 동일 SHA 로컬 원본의 직접 판독·시각 검증으로 보완했으며 실패를 성공으로 변경하지 않음.",
+      "status": "CLOSED",
+      "endDate": "2026-12-01",
+      "version": 11,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021106&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
+        "label": "공식 상세 본문",
+        "checkedAt": "2026-12-01"
+      },
+      "revision": 13,
+      "lifecycle": "NORMAL",
+      "packageId": "gpt-jeungpyeong-20261201-cd7a9252-amendment",
+      "startDate": "2026-12-01",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T15:00:05.083521+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": true,
+      "lastEditorial": "2026-12-01T15:00:46.631436+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-12-01T15:00:46.676386+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": "2026-12-01T07:00:00+00:00",
+      "applicationStartAt": "2026-12-01T01:00:00+00:00",
+      "latestEditorialScope": null,
+      "shortTitle": "[정정]증평군 송산5단지 국민임대 자격완화 예비입주자"
+    },
+    {
+      "id": "551e2f60-fae9-4c3e-a282-76ad12ecfc72",
+      "title": "군산시 국민임대주택 입주자 선착순 상시 모집(경암부향 등 7개 단지)",
+      "issues": [
+        {
+          "id": "renewal_acquisition_date",
+          "area": "CONDITION",
+          "title": "보유주택 취득시점별 갱신 기준 확인",
+          "detail": "공고 PDF 3쪽 및 확약서27쪽은 공고 전 취득 주택에 한해 1회 갱신을 허용하지만 6쪽은 최초 계약 전 취득 주택으로 기재합니다. 공고일부터 최초 계약 사이 취득한 주택의 갱신 가능 여부만 기관 확인이 필요합니다. 현재 신청의 지역·소형저가 완화 기준과 자동차·서류·상시접수는 확인된 안내를 제공합니다.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67837147#page=3",
+              "label": "공고 PDF 3쪽 · 갱신 기준",
+              "checkedAt": "2026-11-09"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67837147#page=6",
+              "label": "공고 PDF 6쪽 · 보유주택 완화 표",
+              "checkedAt": "2026-11-09"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67837147#page=27",
+              "label": "공고 PDF 27쪽 · 완화 확약서",
+              "checkedAt": "2026-11-09"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [
+            "renewal"
+          ],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · 군산7단지 상시: 67837147의 선착순·소득총자산배제·자동차기준 및 군산/연접지역밖 주택 완화 확인. 누락 가족관계·외국인·예비신혼 관련 해당자 증빙 보완. 공고전 vs최초계약전 취득주택 갱신 충돌은 기관 확인 유지. / 갱신 때 주택 취득일 기준이 본문 3쪽·확약서27쪽의 공고 전과 본문6쪽의 최초 계약 전으로 달라 기존 기관 확인을 유지함. / 기존 확인 필요 유지: 보유주택 취득시점별 갱신 기준 확인 — 공고 PDF 3쪽 및 확약서27쪽은 공고 전 취득 주택에 한해 1회 갱신을 허용하지만 6쪽은 최초 계약 전 취득 주택으로 기재합니다. 공고일부터 최초 계약 사이 취득한 주택의 갱신 가능 여부만 기관 확인이 필요합니다. 현재 신청의 지역·소형저가 완화 기준과 자동차·서류·상시접수는 확인된 안내를 제공합니다.",
+      "status": "UNKNOWN",
+      "endDate": null,
+      "version": 6,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020453&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
+        "label": "LH 공식 모집공고 · 본문과 전체 첨부 대조",
+        "checkedAt": "2026-11-09"
+      },
+      "revision": 7,
+      "lifecycle": "NORMAL",
+      "packageId": "listed-conditions-20261121-551e2f60-fae9-4c3e-a282-76ad12ecfc72",
+      "startDate": "2026-08-12",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T15:00:18.236486+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": false,
+      "lastEditorial": "2026-11-21T07:55:35.274042+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-11-09T04:32:33.459875+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": null,
+      "applicationStartAt": "2026-08-12T01:00:00+00:00",
+      "latestEditorialScope": "CURRENT_PUBLICATION_CONDITIONS_REFINEMENT",
+      "shortTitle": "군산시 국민임대 입주자 선착순 (경암부향 등 7개 단지)"
+    },
+    {
+      "id": "a99442a4-f4aa-4d9b-acfe-7e8c88b27cb4",
+      "title": "김제검산1단지 영구임대주택 예비입주자 모집 공고(상시모집)",
+      "issues": [
+        {
+          "id": "reference-conflict",
+          "area": "CONDITION",
+          "title": "자격 판단 기준일 확인 필요",
+          "detail": "1쪽은 2025.12.1. 공고일, 2쪽은 신청일 현재를 자격 판단 기준으로 적고 있어 기관 확인이 필요합니다.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65965106#page=1",
+              "label": "공고문 1쪽 · 자격 판단 기준일 확인 필요",
+              "checkedAt": "2026-11-12"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65965106#page=2",
+              "label": "공고문 2쪽 · 자격 판단 기준일 확인 필요",
+              "checkedAt": "2026-11-12"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [
+            "reference"
+          ],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        },
+        {
+          "id": "rank-place",
+          "area": "CONDITION",
+          "title": "거주기간 배점 적용 지역 확인 필요",
+          "detail": "9쪽 배점표에 거주 지역명이 000으로 남아 있고 지자체 자체기준 확인이라고 기재되어 있습니다.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65965106#page=9",
+              "label": "공고문 9쪽 · 거주기간 배점 적용 지역 확인 필요",
+              "checkedAt": "2026-11-12"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [
+            "rank"
+          ],
+          "auditClassification": "공식 자료의 양식·기준·시점 누락",
+          "sourceOnlyUnreadable": false
+        },
+        {
+          "id": "open-period",
+          "area": "SCHEDULE",
+          "title": "상시모집 시작 연도·현재 접수 여부 확인",
+          "detail": "원공고는 거주지 주민센터에서 평일 09:30~17:30(12:00~13:00 제외), 모집 완료 시까지 접수한다고 안내합니다. 시작일은 LH 안내에 2025년 1월 1일, 마이홈 접수표에 2026년 1월 1일로 적혀 있습니다. 11월 13일에 마감한 건 관리사무소에서 받은 별도 자격완화 모집입니다. 상시모집의 정확한 시작일과 현재 접수 여부는 김제검산관리소(063-547-0719)에 확인하세요.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65965106#page=10",
+              "label": "LH 공고문 10쪽 · 현장 접수 및 마감 조건",
+              "checkedAt": "2026-11-16"
+            },
+            {
+              "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=19677",
+              "label": "마이홈 · 현장접수 일정과 신청기간 안내",
+              "checkedAt": "2026-11-16"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019412&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+              "label": "LH 상세 · 접수기간과 기타사항",
+              "checkedAt": "2026-11-16"
+            },
+            {
+              "url": "https://www.gimje.go.kr/board/view.gimje?menuCd=DOM_000000104002000000&boardId=BBS_0000027&dataSid=375018",
+              "label": "김제시 황산면 · 별도 자격완화 모집 일정",
+              "checkedAt": "2026-11-16"
+            },
+            {
+              "url": "https://www.kohom.or.kr/web/mainComm/HM001002002.do?mode=view&p_idx=16059",
+              "label": "김제검산관리소 · 자격완화 모집 접수처와 마감일",
+              "checkedAt": "2026-11-16"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        },
+        {
+          "id": "kimje-child-car-example-conflict",
+          "area": "CONDITION",
+          "title": "자녀1명 자동차 가산 표·예문 금액 차이",
+          "detail": "최신 재다운로드한 공식 첨부의4~5쪽 표는50,200,000원,5쪽 예문은41,830,000원. 해당 가산 적용액은 기관 확인이 필요하며 기본·2명 이상 자산표와 분리한다.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65965106#page=5",
+              "label": "공고문 5쪽 보기",
+              "checkedAt": "2026-11-21"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [
+            "child-car-conflict"
+          ],
+          "auditClassification": "공식 자료 간 내용·범위 차이",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · 김제검산1은공고일/신청일·배점지역000의기존확인필요유지.자녀1명차량표/예문충돌새로분리.상시모집확인없는확정마감일안내금지. / 공식PDF4~5쪽 자산표와5쪽 예문의 1자녀 자동차50,200,000원/41,830,000원 충돌 발견. 기준일·지역명 기존 확인필요는 유지하며 이 항목도 추가 기관 확인 요청. 다른 연도 자산한도를 대입하지 않음.",
+      "status": "UNKNOWN",
+      "endDate": null,
+      "version": 8,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019412&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+        "label": "LH 공식 공고 원문",
+        "checkedAt": "2026-11-08"
+      },
+      "revision": 9,
+      "lifecycle": "NORMAL",
+      "packageId": "listed-conditions-20261121-a99442a4-f4aa-4d9b-acfe-7e8c88b27cb4",
+      "startDate": null,
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T15:01:10.32487+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": false,
+      "lastEditorial": "2026-11-21T07:55:03.288356+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-11-11T15:41:32.189548+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": null,
+      "applicationStartAt": null,
+      "latestEditorialScope": "CURRENT_PUBLICATION_CONDITIONS_REFINEMENT",
+      "shortTitle": "김제검산1단지 영구임대 예비입주자(상시모집)"
+    },
+    {
+      "id": "d5c5d9eb-059d-4680-a6c3-91aa3951a8e3",
+      "title": "전주시(전주평화1,전주평화4) 영구임대주택 예비입주자 모집 공고(공고일:2026.02.10.)",
+      "issues": [
+        {
+          "id": "jeonju-current-monetary-standard",
+          "area": "CONDITION",
+          "title": "현재 적용 소득·자산 금액 확인",
+          "detail": "공고1쪽은 상시모집 중 소득·자산 기준이 변경되면 변경된 기준으로 검증한다고 명시합니다. 첨부5~6쪽·28쪽은 종전 소득표와 총자산2억3,700만원·자동차4,563만원을 표기하고 있어 현재 적용 금액·시행일을 확정할 동일 모집의 후속 근거가 필요합니다. 다른 모집 공고의2026 금액은 이 공고에 임의 적용하지 않습니다. 전주시 거주지 관할 행정복지센터 또는 LH에 적용기준을 확인하세요. 신분별 자격·가구범위·준비 서류에는 확인된 원문을 제공합니다.",
+          "evidence": [
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65558441#page=1",
+              "label": "공고문 1쪽 · 상시모집 변경기준 적용",
+              "checkedAt": "2026-11-09"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65558441#page=5",
+              "label": "공고문 5쪽 · 소득·자산 기준",
+              "checkedAt": "2026-11-09"
+            },
+            {
+              "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65558441#page=6",
+              "label": "공고문 6쪽 · 2024년도 소득표",
+              "checkedAt": "2026-11-09"
+            }
+          ],
+          "documentIds": [],
+          "questionIds": [
+            "jeonju-permanent-income",
+            "jeonju-permanent-assets"
+          ],
+          "auditClassification": "공식 자료의 양식·기준·시점 누락",
+          "sourceOnlyUnreadable": false
+        }
+      ],
+      "reason": "원문 대조 검토 · 전주평화1·4 상시모집은2026.2.10 거주/월별1~10일 접수와 이전 첨부 금액 구분. 현재 금액 기관확인 유지. / 예비신혼 가점질문의 해당없음이 신청서류 전체를 빼지 못하게 의존규칙 추가. / PDF37쪽 예비신혼 신청·세대구성 양식과 제출표 대조. 예비신혼 답변 뒤 가점 해당 없음 답변으로 필수서류가 사라지지 않도록 연결. 두 사람 동일 등본을 일률 의무화하지 않음.",
+      "status": "UNKNOWN",
+      "endDate": null,
+      "version": 7,
+      "evidence": {
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019241&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+        "label": "LH 공식 공고 · 본문과 전체 첨부 대조",
+        "checkedAt": "2026-11-09"
+      },
+      "revision": 8,
+      "lifecycle": "NORMAL",
+      "packageId": "listed-conditions-20261121-d5c5d9eb-059d-4680-a6c3-91aa3951a8e3",
+      "startDate": "2026-03-03",
+      "guideState": "AVAILABLE",
+      "collectedAt": "2026-12-01T09:00:59.343157+00:00",
+      "guideReview": "PASS",
+      "reviewerKind": "AI_ASSISTED_SOURCE_REVIEW",
+      "sourceClosed": false,
+      "lastEditorial": "2026-11-21T07:49:55.753639+00:00",
+      "serviceClosed": false,
+      "guideCheckedAt": "2026-11-09T04:34:12.887668+00:00",
+      "partialGuidance": true,
+      "applicationEndAt": null,
+      "applicationStartAt": "2026-03-03T01:00:00+00:00",
+      "latestEditorialScope": "CURRENT_PUBLICATION_CONDITIONS_REFINEMENT",
+      "shortTitle": "전주시(전주평화1,전주평화4) 영구임대 예비입주자"
+    }
+  ],
+  "timezone": "Asia/Seoul",
+  "checkedAt": "2026-12-01T15:01:15.699861+00:00",
+  "issueCount": 35,
+  "partialCount": 26,
+  "visibleCount": 87,
+  "countsByStatus": {
+    "OPEN": 23,
+    "CLOSED": 38,
+    "UNKNOWN": 4,
+    "UPCOMING": 22
+  },
+  "countsByGuidance": {
+    "PARTIAL": 26,
+    "AVAILABLE": 61
+  },
+  "partialCountsByStatus": {
+    "OPEN": 9,
+    "UPCOMING": 7,
+    "CLOSED": 7,
+    "UNKNOWN": 3
+  },
+  "partialIssueCountsByStatus": {
+    "OPEN": 14,
+    "UPCOMING": 8,
+    "CLOSED": 7,
+    "UNKNOWN": 6
+  },
+  "issueCategories": {
+    "공식 자료의 양식·기준·시점 누락": 6,
+    "공식 자료 간 내용·범위 차이": 28,
+    "표의 경계 범위 미정의": 1
+  },
+  "verificationBoundary": "운영 DB에 현재 저장된 검수 사유를 읽어 작성. 이번 집계에서 공식 원문을 새로 다운로드하거나 기관 확인을 수행하지 않았음. 표시 조건은 현재 코드의 기본 목록 필터를 SQL로 동일하게 적용했고, 짧은 제목은 실제 frontend noticeListTitle 함수를 실행함. 개인 관심지역 필터는 적용하지 않음.",
+  "sourceOnlyUnreadableIssueCount": 0,
+  "scopeChecks": [
+    "basic_review=PASS",
+    "service_excluded=false",
+    "local-sample 제외",
+    "공개 가능한 LH 정정 대체본이 있는 원공고 제외",
+    "lifecycle_state=NORMAL",
+    "공식종료가 아니며 미정일정/접수종료전 또는 실제 종료일이 오늘~28일전",
+    "guideState=AVAILABLE && reviewIssues nonempty",
+    "전체 페이지, 상태·지역·유형·검색어 제한 없음"
+  ]
+}

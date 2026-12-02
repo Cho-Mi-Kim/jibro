@@ -39,7 +39,7 @@ class OAuthEndpointsTest {
     void passwordAndSocialHttpEntryPointsUseTheSameProtectedCookieContract() {
         var response = new MockHttpServletResponse();
         var cookie = new RefreshCookie(true);
-        cookie.write(response, "test-refresh-token");
+        cookie.write(response, "test-refresh-token", true);
         String header = response.getHeader("Set-Cookie");
         assertNotNull(header);
         assertTrue(header.contains("HttpOnly"));

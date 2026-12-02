@@ -13,7 +13,8 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public class AuthRepository {
-    record User(UUID id, String name, String email, String role, boolean trial) {
+    record User(UUID id, String name, String email, String role, boolean trial, String regions,
+                boolean regionPromptPending) {
     }
 
     record Credentials(UUID id, String passwordHash) {
@@ -35,8 +36,8 @@ public class AuthRepository {
     }
 
     Optional<User> findActiveUser(UUID id) {
-        return db.query("SELECT id,name,CASE WHEN trial_expires_at IS NULL THEN email ELSE '' END,role,trial_expires_at IS NOT NULL FROM app_user WHERE id=? AND NOT disabled AND (trial_expires_at IS NULL OR trial_expires_at>now())",
-                (r, i) -> new User(r.getObject(1, UUID.class), r.getString(2), r.getString(3), r.getString(4), r.getBoolean(5)), id).stream().findFirst();
+        return db.query("SELECT id,name,CASE WHEN trial_expires_at IS NULL THEN email ELSE '' END,role,trial_expires_at IS NOT NULL,interest_region,region_prompt_pending FROM app_user WHERE id=? AND NOT disabled AND (trial_expires_at IS NULL OR trial_expires_at>now())",
+                (r, i) -> new User(r.getObject(1, UUID.class), r.getString(2), r.getString(3), r.getString(4), r.getBoolean(5), r.getString(6), r.getBoolean(7)), id).stream().findFirst();
     }
 
     void insertPasswordAccount(UUID id, String name, String email, String passwordHash) {

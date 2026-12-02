@@ -34,10 +34,11 @@ public class LoginAttemptLimiter {
         // All instances lock the same ordered bucket pair before counting in-flight/failing attempts.
         repository.lockBuckets(lockKey(account), lockKey(address));
         repository.deleteOldAttempts();
-        if (repository.countAccountFailuresAndPending(account) >= 5 || repository.countAddressFailuresAndPending(address) >= 30) {
+        int retryMinutes = repository.retryAfterMinutes(account, address);
+        if (retryMinutes > 0) {
             if (purpose == Purpose.REAUTHENTICATION)
                 throw new ApiException(429, "REAUTHENTICATION_LIMIT", "본인 확인을 여러 번 실패했어요. 잠시 기다린 뒤 다시 시도해 주세요.");
-            throw new ApiException(429, "LOGIN_RATE_LIMIT", "로그인 시도가 많습니다. 잠시 기다린 뒤 다시 시도해 주세요.");
+            throw new ApiException(429, "LOGIN_RATE_LIMIT", "로그인 시도가 많습니다. " + retryMinutes + "분 후에 다시 시도해 주세요.");
         }
         UUID id = UUID.randomUUID();
         repository.reserveAttempt(id, account, address);

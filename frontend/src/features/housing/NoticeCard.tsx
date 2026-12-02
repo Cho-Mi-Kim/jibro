@@ -1,4 +1,5 @@
-import { NoticeStatusBadges } from './NoticeStatusBadges';
+import { ApplicationBadge, GuideBadge } from './NoticeStatusBadges';
+import { StationAccess } from './StationAccess';
 import { noticeHousingSummary } from './noticeHousingFacts';
 import { Collapse } from '../../shared/ui/Collapse';
 import { useRef } from 'react';
@@ -40,11 +41,15 @@ export function NoticeCard({
             <div className={card.agency}>
                 <AgencyMark agency={n.agency} />
             </div>
-            <NoticeStatusBadges
-                notice={n}
-                className={card.badges}
-                direction="left"
-            />
+            <div className={card.badges}>
+                <ApplicationBadge notice={n} />
+                <StationAccess
+                    entries={n.stationAccess}
+                    compact
+                    expanded={expanded}
+                />
+                <GuideBadge notice={n} direction="left" />
+            </div>
             <div className={card.main}>
                 <h3 className={card.title}>
                     <button

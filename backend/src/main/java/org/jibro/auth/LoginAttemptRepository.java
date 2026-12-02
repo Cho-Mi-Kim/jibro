@@ -30,12 +30,24 @@ public class LoginAttemptRepository {
         db.update("DELETE FROM login_attempt WHERE id IN (SELECT id FROM login_attempt WHERE created_at<clock_timestamp()-interval '1 day' ORDER BY created_at LIMIT 500)");
     }
 
-    int countAccountFailuresAndPending(String account) {
-        return db.queryForObject("SELECT count(*) FROM login_attempt WHERE account_key=? AND created_at>clock_timestamp()-interval '15 minutes' AND successful IS DISTINCT FROM true", Integer.class, account);
-    }
-
-    int countAddressFailuresAndPending(String address) {
-        return db.queryForObject("SELECT count(*) FROM login_attempt WHERE address_key=? AND created_at>clock_timestamp()-interval '15 minutes' AND successful IS DISTINCT FROM true", Integer.class, address);
+    int retryAfterMinutes(String account, String address) {
+        // The fifth/thirtieth newest attempt must expire, not necessarily the oldest one.
+        // Both buckets must admit a request, so use the later release time and round up.
+        return db.queryForObject("""
+                WITH blocked_until AS (
+                    (SELECT created_at + interval '15 minutes' AS retry_at FROM login_attempt
+                     WHERE account_key=? AND created_at>statement_timestamp()-interval '15 minutes'
+                       AND successful IS DISTINCT FROM true
+                     ORDER BY created_at DESC LIMIT 1 OFFSET 4)
+                    UNION ALL
+                    (SELECT created_at + interval '15 minutes' AS retry_at FROM login_attempt
+                     WHERE address_key=? AND created_at>statement_timestamp()-interval '15 minutes'
+                       AND successful IS DISTINCT FROM true
+                     ORDER BY created_at DESC LIMIT 1 OFFSET 29)
+                )
+                SELECT COALESCE(CEIL(EXTRACT(EPOCH FROM (MAX(retry_at)-statement_timestamp()))/60),0)::integer
+                FROM blocked_until
+                """, Integer.class, account, address);
     }
 
     void reserveAttempt(UUID id, String account, String address) {

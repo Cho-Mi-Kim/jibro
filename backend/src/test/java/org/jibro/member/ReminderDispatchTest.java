@@ -28,9 +28,18 @@ class ReminderDispatchTest {
         when(repository.devices(user)).thenReturn(List.of(new ReminderRepository.Device(deviceId, endpoint)));
         when(repository.claimDelivery(user, "event", channel)).thenReturn(true);
         when(repository.deliveryAllowed(user, channel)).thenReturn(true);
+        when(alerts.deliveryAllowed(eq(user), any())).thenReturn(true);
         when(push.publicKey()).thenReturn("test-public-key");
         when(alerts.inbox(user)).thenReturn(new AlertService.Inbox(new AlertService.Settings(true, 3, true),
                 List.of(new AlertService.Alert("event", UUID.randomUUID(), "공고", "변경", null, false, null))));
+    }
+
+    @Test
+    void changedRegionStopsAQueuedRegionalNotification() throws Exception {
+        when(alerts.deliveryAllowed(eq(user), any())).thenReturn(false);
+        delivery.dispatch();
+        verify(push, never()).send(anyString());
+        verify(repository, never()).markDelivered(any(), any(), any());
     }
 
     @Test

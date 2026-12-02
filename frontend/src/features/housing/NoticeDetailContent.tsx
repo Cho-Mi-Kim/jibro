@@ -6,6 +6,8 @@ import { documentSummary, listedDocument } from './documentSummary';
 import { EvidenceLink } from './EvidenceLink';
 import { NoticeSourceInformation } from './NoticeSourceInformation';
 import { NoticeSupportSummary } from './NoticeSupportSummary';
+import { NoticeHousingSupplyPanel } from './NoticeHousingSupplyPanel';
+import type { NoticeHousingSupplyState } from './useNoticeHousingSupply';
 import { NoticeQualificationSummary } from './NoticeQualificationSummary';
 import { ConditionSummary } from './ConditionSummary';
 import { noticeConditionQuestions } from './conditionOverview';
@@ -44,15 +46,18 @@ export function NoticeDetailContent({
     tab,
     onTabChange,
     sourceInformation,
+    housingSupply,
 }: {
     notice: Notice;
     tab: NoticeDetailTab;
     onTabChange: (tab: NoticeDetailTab) => void;
     sourceInformation?: NoticeSourceInformationState;
+    housingSupply?: NoticeHousingSupplyState;
 }) {
     if (tab === 'summary') {
         return (
             <>
+                <NoticeHousingSupplyPanel information={housingSupply} />
                 <NoticeSupportSummary notice={notice} />
                 {notice.guideState === 'AVAILABLE' ? (
                     <>

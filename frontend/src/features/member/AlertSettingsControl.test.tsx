@@ -126,3 +126,35 @@ it('로그인한 사용자는 기존 알림 설정을 연다', async () => {
     ).toBeVisible();
     expect(screen.queryByText('로그인이 필요합니다.')).not.toBeInTheDocument();
 });
+
+it('관심 지역 새 공고 수신을 설명하고 사용자가 켜기 전에는 설정을 변경하지 않는다', async () => {
+    vi.spyOn(memberApi, 'inbox').mockResolvedValue({
+        settings: { enabled: false, leadDays: 3, includeSaved: true },
+        items: [],
+    });
+    const configure = vi
+        .spyOn(memberApi, 'configure')
+        .mockResolvedValue(undefined);
+    mount({
+        id: 'region-user',
+        name: '회원',
+        email: '',
+        role: 'USER',
+        preferredRegions: ['대구', '경북'],
+    });
+    await userEvent.click(screen.getByRole('button', { name: '알림 설정' }));
+    const enabled = await screen.findByRole('checkbox', {
+        name: '공고 알림 받기',
+    });
+    expect(enabled).not.toBeChecked();
+    expect(screen.getByText(/대구·경북 및 전국 모집의 새 공고/)).toBeVisible();
+    expect(configure).not.toHaveBeenCalled();
+    await userEvent.click(enabled);
+    await userEvent.click(
+        screen.getByRole('button', { name: '알림 설정 저장' }),
+    );
+    expect(configure).toHaveBeenCalledWith(
+        { enabled: true, leadDays: 3, includeSaved: true },
+        expect.anything(),
+    );
+});

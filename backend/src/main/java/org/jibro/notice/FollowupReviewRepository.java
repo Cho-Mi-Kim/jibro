@@ -8,6 +8,7 @@ import java.time.*;
 import java.util.*;
 
 import org.jibro.collection.LhNoticeClient;
+import org.jibro.collection.extraction.ExtractionStore;
 import org.jibro.global.common.ApiException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -19,7 +20,7 @@ import tools.jackson.databind.ObjectMapper;
  */
 @Repository
 public class FollowupReviewRepository {
-    public static final String POLICY = "official-followup-v7-reading-failures";
+    public static final String POLICY = "official-followup-v8-parser-generation";
     static final long VERIFICATION_TTL_SECONDS = 120;
     private static final String CONTENT_HASH = "encode(sha256(convert_to(n.content::text,'UTF8')),'hex')";
     // A verified summary is not a review of the remaining guidance; all other editorial protection stays in force.
@@ -54,14 +55,16 @@ public class FollowupReviewRepository {
      * Only the verified correction graph selects another recruitment. Prefer its most recent reviewed edition.
      */
     public List<PriorGuide> priorGuides(UUID noticeId) {
+        // A fresh parser may reread the same public revision. Retain that baseline, but never
+        // compare a producing receipt against another output of its own primary extraction.
         return db.query("""
                 WITH ancestors AS (
-                    SELECT c.original_notice_id AS root,c.original_notice_id AS id,0::bigint AS ord,2147483647 AS ceiling FROM notice_correction c WHERE c.corrected_notice_id=?
-                    UNION ALL SELECT c.original_notice_id,(h.value->>'correctedId')::uuid,h.ord,2147483647
+                    SELECT c.original_notice_id AS root,c.original_notice_id AS id,0::bigint AS ord,2147483647 AS ceiling,NULL::uuid AS excluded_extraction FROM notice_correction c WHERE c.corrected_notice_id=?
+                    UNION ALL SELECT c.original_notice_id,(h.value->>'correctedId')::uuid,h.ord,2147483647,NULL::uuid
                       FROM notice_correction c CROSS JOIN LATERAL jsonb_array_elements(c.verification_history) WITH ORDINALITY h(value,ord)
                       WHERE c.corrected_notice_id=? AND h.value->>'correctedId'<>c.corrected_notice_id::text
-                    UNION ALL SELECT n.id,n.id,0,e.source_revision-1 FROM notice n
-                      CROSS JOIN LATERAL (SELECT source_revision FROM notice_extraction WHERE notice_id=n.id AND source_fingerprint=n.source_fingerprint
+                    UNION ALL SELECT n.id,n.id,0,e.source_revision,e.id FROM notice n
+                      CROSS JOIN LATERAL (SELECT id,source_revision FROM notice_extraction WHERE notice_id=n.id AND source_fingerprint=n.source_fingerprint
                         ORDER BY created_at DESC,id DESC LIMIT 1) e WHERE n.id=?
                 ), editions AS (
                     SELECT a.*,g.* FROM ancestors a CROSS JOIN LATERAL (
@@ -69,13 +72,16 @@ public class FollowupReviewRepository {
                             SELECT r.result_revision AS rev,r.payload->'review'->'content' AS data,
                                 CASE WHEN COALESCE(r.payload->'review'->'supplementalReferences','[]')='[]'::jsonb THEN (r.payload->'review'->>'extractionId')::uuid END AS ext,r.payload->'verification'->>'extractionFingerprint' AS stamp,1 AS priority
                                 FROM notice_source_review r WHERE r.notice_id=a.id AND r.disposition IN ('PASS','PARTIAL')
+                                  AND (a.excluded_extraction IS NULL OR r.payload->'review'->>'extractionId' IS DISTINCT FROM a.excluded_extraction::text)
                             UNION ALL SELECT r.result_revision,r.assessment->'content',CASE WHEN COALESCE(r.sources->'discovery'->'related','[]')='[]'::jsonb THEN r.primary_extraction_id END,r.primary_fingerprint,2
                                 FROM automatic_followup_review r WHERE r.notice_id=a.id AND r.state IN ('PASS','PARTIAL')
+                                  AND (a.excluded_extraction IS NULL OR r.primary_extraction_id IS DISTINCT FROM a.excluded_extraction)
                             UNION ALL SELECT v.revision,v.preparation,NULL,NULL,3 FROM published_notice_version v
                                 WHERE v.notice_id=a.id AND v.preparation IS NOT NULL
                             UNION ALL SELECT r.result_revision,jsonb_build_object('questions','[]'::jsonb,'documents','[]'::jsonb,
                                 'sections',r.sources->'confirmedItems'),NULL,NULL,4
                                 FROM automatic_followup_review r WHERE r.notice_id=a.id AND r.state IN ('ITEMS','INTAKE')
+                                AND (a.excluded_extraction IS NULL OR r.primary_extraction_id IS DISTINCT FROM a.excluded_extraction)
                                 AND jsonb_typeof(r.sources->'confirmedItems')='array' AND r.sources->'confirmedItems'<>'[]'::jsonb
                         ) x WHERE x.rev<=a.ceiling AND jsonb_typeof(x.data->'questions')='array' AND jsonb_typeof(x.data->'documents')='array'
                         ORDER BY x.rev DESC,x.priority LIMIT 1
@@ -96,8 +102,22 @@ public class FollowupReviewRepository {
                 "SELECT EXISTS(SELECT 1 FROM notice_extraction WHERE id=? AND notice_id=?)", Boolean.class, guide.extractionId(), guide.noticeId())))
             return Optional.empty();
         var snapshot = extraction.snapshot(guide.extractionId());
-        return guide.extractionToken().equals(snapshot.fingerprint()) && snapshot.draft().noticeId().equals(guide.noticeId().toString())
+        boolean matches = guide.extractionToken().equals(snapshot.fingerprint()) || legacyPriorEvidenceMatches(guide, snapshot);
+        return matches && snapshot.draft().noticeId().equals(guide.noticeId().toString())
                 ? Optional.of(snapshot.draft()) : Optional.empty();
+    }
+
+    /**
+     * Historical audits predate parser policies. This proof never authorizes current publication.
+     */
+    private boolean legacyPriorEvidenceMatches(PriorGuide guide, AutomaticReviewRepository.ExtractionSnapshot snapshot) {
+        return Boolean.TRUE.equals(db.queryForObject("""
+                        SELECT EXISTS(SELECT 1 FROM notice_extraction e WHERE e.id=? AND e.notice_id=? AND e.parser_policy='legacy'
+                            AND encode(sha256(convert_to(jsonb_build_object('sources',e.sources,'status',e.status,
+                                'checkedAt',extract(epoch FROM e.finished_at))::text,'UTF8')),'hex')=?
+                            AND %s=?)
+                        """.formatted(AutomaticReviewRepository.EVIDENCE_TOKEN_SQL), Boolean.class,
+                guide.extractionId(), guide.noticeId(), guide.extractionToken(), snapshot.fingerprint()));
     }
 
     @Transactional
@@ -131,16 +151,25 @@ public class FollowupReviewRepository {
                     AND (?::uuid IS NULL OR n.id=?)
                 ORDER BY n.published_date DESC NULLS LAST,n.id LIMIT 50 ON CONFLICT DO NOTHING
                 """.formatted(ELIGIBLE), noticeId, noticeId);
+        // A new policy/evidence event gets one early attempt only after the current extraction
+        // finishes. That attempt consumes the event; later failures keep their normal backoff.
         var rows = db.queryForList("""
                 SELECT n.id,n.revision,n.source_fingerprint,n.content::text AS content,n.start_date,n.end_date,
                     %s AS content_hash FROM notice_followup_queue q JOIN notice n ON n.id=q.notice_id
-                WHERE %s AND q.next_check_at<=clock_timestamp()
+                LEFT JOIN LATERAL (SELECT r.policy,r.created_at FROM automatic_followup_review r WHERE r.notice_id=n.id
+                    ORDER BY r.created_at DESC,r.id DESC LIMIT 1) previous ON true
+                LEFT JOIN LATERAL (SELECT e.finished_at FROM notice_extraction e WHERE e.notice_id=n.id
+                    AND e.source_fingerprint=n.source_fingerprint AND e.parser_policy=?
+                    AND e.status IN ('READY','PARTIAL','FAILED') AND e.finished_at IS NOT NULL
+                    AND e.id=(SELECT x.id FROM notice_extraction x WHERE x.notice_id=n.id ORDER BY x.created_at DESC,x.id DESC LIMIT 1)) prepared ON true
+                WHERE %s AND (q.next_check_at<=clock_timestamp() OR prepared.finished_at IS NOT NULL
+                    AND (previous.policy IS DISTINCT FROM ? OR prepared.finished_at>previous.created_at))
                     AND (q.lease_until IS NULL OR q.lease_until<clock_timestamp())
                     AND (?::uuid IS NULL OR n.id=?)
-                ORDER BY q.next_check_at - CASE WHEN n.published_date>=(clock_timestamp() AT TIME ZONE 'Asia/Seoul')::date-30
+                ORDER BY (prepared.finished_at IS NOT NULL) DESC,q.next_check_at - CASE WHEN n.published_date>=(clock_timestamp() AT TIME ZONE 'Asia/Seoul')::date-30
                     THEN interval '24 hours' ELSE interval '0 hours' END,q.created_at,n.id
                 FOR UPDATE OF q SKIP LOCKED LIMIT 1
-                """.formatted(CONTENT_HASH, ELIGIBLE), noticeId, noticeId);
+                """.formatted(CONTENT_HASH, ELIGIBLE), ExtractionStore.POLICY, POLICY, noticeId, noticeId);
         if (rows.isEmpty()) return Optional.empty();
         var row = rows.get(0);
         var job = new Job(UUID.randomUUID(), (UUID) row.get("id"), ((Number) row.get("revision")).intValue(),
@@ -151,8 +180,8 @@ public class FollowupReviewRepository {
                 """, job.runId(), job.leaseToken(), job.noticeId());
         db.update("""
                         INSERT INTO automatic_followup_review(id,notice_id,lease_token,source_revision,source_fingerprint,
-                            before_content_fingerprint,before_content,before_start_date,before_end_date,policy)
-                        VALUES(?,?,?,?,?,?,?::jsonb,?,?,?)
+                            before_content_fingerprint,before_content,before_start_date,before_end_date,policy,created_at)
+                        VALUES(?,?,?,?,?,?,?::jsonb,?,?,?,clock_timestamp())
                         """, job.runId(), job.noticeId(), job.leaseToken(), job.revision(), job.sourceFingerprint(),
                 job.contentFingerprint(), row.get("content"), row.get("start_date"), row.get("end_date"), POLICY);
         return Optional.of(job);
@@ -166,9 +195,10 @@ public class FollowupReviewRepository {
         var rows = db.queryForList("""
                 SELECT e.id,e.source_revision,n.source_key FROM notice_extraction e JOIN notice n ON n.id=e.notice_id
                 WHERE n.id=? AND e.source_fingerprint IS NOT DISTINCT FROM n.source_fingerprint
+                    AND e.parser_policy=?
                     AND e.status IN ('READY','PARTIAL','FAILED') AND e.finished_at IS NOT NULL
                     AND e.id=(SELECT x.id FROM notice_extraction x WHERE x.notice_id=n.id ORDER BY x.created_at DESC,x.id DESC LIMIT 1)
-                """, job.noticeId());
+                """, job.noticeId(), ExtractionStore.POLICY);
         if (rows.isEmpty()) return Optional.empty();
         var row = rows.get(0);
         UUID id = (UUID) row.get("id");
@@ -271,13 +301,13 @@ public class FollowupReviewRepository {
                 WHERE n.id=? AND r.primary_extraction_id=? AND r.primary_fingerprint=? AND r.policy=?
                     AND r.state IN ('PASS','PARTIAL','UNCHANGED','REVIEW_REQUIRED','INTAKE','ITEMS')
                     AND r.result_revision=n.revision AND r.source_fingerprint=n.source_fingerprint
-                    AND e.source_fingerprint=n.source_fingerprint
+                    AND e.source_fingerprint=n.source_fingerprint AND e.parser_policy=?
                     AND r.result_content_fingerprint=%s AND r.bundle_hash=q.last_bundle_hash
                     AND q.last_result_revision=n.revision AND q.last_content_fingerprint=%s
                     AND q.last_policy=? AND q.last_outcome IN ('PASS','PARTIAL','UNCHANGED','REVIEW_REQUIRED','INTAKE','ITEMS')
                     AND e.id=(SELECT x.id FROM notice_extraction x WHERE x.notice_id=n.id ORDER BY x.created_at DESC,x.id DESC LIMIT 1)
                     AND %s ORDER BY r.finished_at DESC,r.id DESC LIMIT 1
-                """.formatted(CONTENT_HASH, CONTENT_HASH, ELIGIBLE), noticeId, extractionId, fingerprint, POLICY, POLICY);
+                """.formatted(CONTENT_HASH, CONTENT_HASH, ELIGIBLE), noticeId, extractionId, fingerprint, POLICY, ExtractionStore.POLICY, POLICY);
         if (rows.isEmpty()) return Optional.empty();
         var row = rows.get(0);
         if (!Objects.toString(row.get("prior_token"), "").equals(priorToken(priorGuides(noticeId))))

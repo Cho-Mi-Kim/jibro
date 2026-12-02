@@ -43,7 +43,8 @@ Flyway V6은 관심 공고·알림 설정/읽음·보관 메모/참조·계정 �
 | `DELETE /member/archive/{id}` | 진행 중으로 복원하고 해당 기록을 출처로 하는 메모 연결 삭제, revision 증가. 이미 진행 중이면 변경 없는 성공, 없는 건·타인 건은 404 |
 | `GET /member/preparations/{id}/references` | 본인 대상에 연결된 본인의 보관 기록 배열 |
 | `PUT /member/preparations/{id}/references/{source}` | 본인 진행 건에 본인 보관 건을 연결. 같은 건·타인 건·잘못된 상태 거절 |
-| `GET /member/profile`, `PUT /member/profile` | 조회/반환 `{name,email,region,verified,passwordLogin,mailMode}`; 수정 입력 `{name,region}` |
+| `GET /member/profile`, `PUT /member/profile` | 조회/반환 `{name,email,verified,passwordLogin,mailMode}`; 수정 입력 `{name}` |
+| `PUT /member/regions` | `{regions:string[],enableNewNoticeAlerts?:boolean}`; 지역 약칭 최대 16개, 빈 배열은 해제/건너뛰기. true이면 지역 필수, 기존 알림함 수신과 원자적으로 저장. 본인 User 응답 (`preferredRegions`, `regionPromptPending` 포함) |
 | `PUT /member/password` | `{current,password}`; 비밀번호 로그인 계정에서 현재 비밀번호 확인 후 변경 |
 | `GET /auth/mail-mode` | `{mode:'local'|'smtp'|'unavailable'}` |
 | `POST /member/verify`, `POST /member/closure/request` | 본문 없음. 이메일 확인 / 탈퇴 확인 링크 요청 |
@@ -55,7 +56,7 @@ Flyway V6은 관심 공고·알림 설정/읽음·보관 메모/참조·계정 �
 ### 저장·권한·동작 경계
 
 - 보관은 답변·준비도·신청 기록을 완료로 바꾸지 않는다. 보관된 건은 진행 목록에서 제외하고 준비 조회·수정 경로로 편집할 수 없다. 같은 공고로 다시 시작하면 409 `ARCHIVED`로 복원을 안내한다. 실제 보관·복원 상태 전환마다 DB 컬럼과 JSON 스냅샷의 revision을 함께 1씩 증가시키고 updated_at을 갱신한다. 이미 보관된 기록의 재보관은 409로 거절해 메모를 보존한다. 이미 진행 중인 기록의 반복 복원은 revision을 올리지 않는다. 복원 후 수정·재보관은 새로 조회한 revision을 사용해야 하며, 시연 어댑터도 같은 규칙을 적용한다.
-- 알림은 저장된 영구 알림 게시물이 아니라 현재 공개 공고·진행 준비·선택한 관심 공고에서 계산한다. 기본 수신은 꺼짐, 기본 범위는 3일, 관심 공고 포함 기본값은 true다. 버전 변경과 오늘부터 leadDays 뒤까지의 일정을 표시하며 날짜가 지나거나 공개가 중단되면 목록에서 빠질 수 있다. 시각 단위 예약 발송은 아니며 하루 단위로 기한을 고른다.
+- 알림은 저장된 영구 알림 게시물이 아니라 현재 공개 공고·진행 준비·선택한 관심 공고 및 계정 관심 지역에서 계산한다. 기본 수신은 꺼짐, 기본 범위는 3일, 관심 공고 포함 기본값은 true다. 관심 지역의 신규 공개, 버전 변경과 오늘부터 leadDays 뒤까지의 일정을 표시하며 날짜가 지나거나 공개가 중단되면 목록에서 빠질 수 있다. 시각 단위 예약 발송은 아니며 하루 단위로 기한을 고른다.
 - 서버 발송은 기본 최초 45초 뒤, 이후 60초 간격이다. 읽지 않은 이벤트만 처리하며 계정·이벤트·채널별 전송 상태를 저장한다. 실패는 최소 10분 간격, 최대 4회 시도한다. 404/410인 푸시 구독은 제거한다. 이 스케줄러는 LH 공고 수집을 실행하지 않는다.
 - 사이트를 열어 둔 동안의 기기 알림, 서버 Web Push, 이메일은 별개다. 사용자가 명시적으로 브라우저 권한·구독을 승인해야 하며 일반 로그아웃 시 현재 브라우저의 푸시 구독 해제를 시도한다. 서버 Web Push는 본문 없는 요청이며 서비스 워커는 개인 공고명·답변 없는 공통 문구를 표시한다.
 - 이메일 확인을 모든 로그인에 강제하지 않는다. 링크는 계정·용도별로 관리하며 1분 내 재요청은 새 링크를 만들지 않는다. 비밀번호 변경·재설정은 기존 refresh token과 계정 링크를 지우고 security_version을 올린다. 탈퇴는 개인 기록·연결·구독을 지우고 감사 기록의 참조 키를 위한 비식별 비활성 계정만 남긴다.

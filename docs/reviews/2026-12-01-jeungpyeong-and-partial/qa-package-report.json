@@ -1,0 +1,4401 @@
+{
+  "noticeId": "cd7a9252-620c-468f-9874-7dcbd8b6bbbb",
+  "packageSha256": "8fb1e9aa8a7593e3dfe26e948682ebed12000d0aa00d4ba97a0465a6848421d7",
+  "questions": 29,
+  "documents": 51,
+  "schedules": 8,
+  "referenceProblems": [],
+  "branchCases": [
+    {
+      "parent": "application-type",
+      "answer": "ADULT",
+      "checks": [
+        {
+          "child": "minor-consent",
+          "expected": false,
+          "visible": false,
+          "reviewProtected": false
+        }
+      ]
+    },
+    {
+      "parent": "application-type",
+      "answer": "MINOR_CHILD",
+      "checks": [
+        {
+          "child": "minor-consent",
+          "expected": true,
+          "visible": true,
+          "reviewProtected": false
+        }
+      ]
+    },
+    {
+      "parent": "application-type",
+      "answer": "MINOR_SIBLING",
+      "checks": [
+        {
+          "child": "minor-consent",
+          "expected": true,
+          "visible": true,
+          "reviewProtected": false
+        }
+      ]
+    },
+    {
+      "parent": "application-type",
+      "answer": "MINOR_FOREIGN",
+      "checks": [
+        {
+          "child": "minor-consent",
+          "expected": true,
+          "visible": true,
+          "reviewProtected": false
+        }
+      ]
+    },
+    {
+      "parent": "housing-type",
+      "answer": "GENERAL",
+      "checks": [
+        {
+          "child": "general-size",
+          "expected": true,
+          "visible": true,
+          "reviewProtected": false
+        },
+        {
+          "child": "accessible-size",
+          "expected": false,
+          "visible": false,
+          "reviewProtected": false
+        },
+        {
+          "child": "general-points",
+          "expected": true,
+          "visible": true,
+          "reviewProtected": false
+        },
+        {
+          "child": "newborn-priority",
+          "expected": true,
+          "visible": true,
+          "reviewProtected": false
+        },
+        {
+          "child": "general-welfare",
+          "expected": true,
+          "visible": true,
+          "reviewProtected": false
+        },
+        {
+          "child": "accessible-points",
+          "expected": false,
+          "visible": false,
+          "reviewProtected": false
+        }
+      ]
+    },
+    {
+      "parent": "housing-type",
+      "answer": "ACCESSIBLE",
+      "checks": [
+        {
+          "child": "general-size",
+          "expected": false,
+          "visible": false,
+          "reviewProtected": false
+        },
+        {
+          "child": "accessible-size",
+          "expected": true,
+          "visible": true,
+          "reviewProtected": false
+        },
+        {
+          "child": "general-points",
+          "expected": false,
+          "visible": false,
+          "reviewProtected": false
+        },
+        {
+          "child": "newborn-priority",
+          "expected": false,
+          "visible": false,
+          "reviewProtected": false
+        },
+        {
+          "child": "general-welfare",
+          "expected": false,
+          "visible": false,
+          "reviewProtected": false
+        },
+        {
+          "child": "accessible-points",
+          "expected": true,
+          "visible": true,
+          "reviewProtected": false
+        }
+      ]
+    },
+    {
+      "parent": "family",
+      "answer": "SEPARATE",
+      "checks": [
+        {
+          "child": "foreign-registration",
+          "expected": false,
+          "visible": false,
+          "reviewProtected": false
+        }
+      ]
+    },
+    {
+      "parent": "family",
+      "answer": "FOREIGN",
+      "checks": [
+        {
+          "child": "foreign-registration",
+          "expected": true,
+          "visible": true,
+          "reviewProtected": false
+        }
+      ]
+    },
+    {
+      "parent": "family",
+      "answer": "FOREIGN_FAMILY",
+      "checks": [
+        {
+          "child": "foreign-registration",
+          "expected": false,
+          "visible": false,
+          "reviewProtected": false
+        }
+      ]
+    },
+    {
+      "parent": "family",
+      "answer": "CHANGED",
+      "checks": [
+        {
+          "child": "foreign-registration",
+          "expected": false,
+          "visible": false,
+          "reviewProtected": false
+        }
+      ]
+    },
+    {
+      "parent": "family",
+      "answer": "PROSPECTIVE_FAMILY",
+      "checks": [
+        {
+          "child": "foreign-registration",
+          "expected": false,
+          "visible": false,
+          "reviewProtected": false
+        }
+      ]
+    },
+    {
+      "parent": "family",
+      "answer": "NONE",
+      "checks": [
+        {
+          "child": "foreign-registration",
+          "expected": false,
+          "visible": false,
+          "reviewProtected": false
+        }
+      ]
+    },
+    {
+      "parent": "car-child-count",
+      "answer": "NONE",
+      "checks": [
+        {
+          "child": "car-none",
+          "expected": true,
+          "visible": true,
+          "reviewProtected": false
+        },
+        {
+          "child": "car-one",
+          "expected": false,
+          "visible": false,
+          "reviewProtected": false
+        },
+        {
+          "child": "car-two",
+          "expected": false,
+          "visible": false,
+          "reviewProtected": false
+        }
+      ]
+    },
+    {
+      "parent": "car-child-count",
+      "answer": "ONE",
+      "checks": [
+        {
+          "child": "car-none",
+          "expected": false,
+          "visible": false,
+          "reviewProtected": false
+        },
+        {
+          "child": "car-one",
+          "expected": true,
+          "visible": true,
+          "reviewProtected": false
+        },
+        {
+          "child": "car-two",
+          "expected": false,
+          "visible": false,
+          "reviewProtected": false
+        }
+      ]
+    },
+    {
+      "parent": "car-child-count",
+      "answer": "TWO",
+      "checks": [
+        {
+          "child": "car-none",
+          "expected": false,
+          "visible": false,
+          "reviewProtected": false
+        },
+        {
+          "child": "car-one",
+          "expected": false,
+          "visible": false,
+          "reviewProtected": false
+        },
+        {
+          "child": "car-two",
+          "expected": true,
+          "visible": true,
+          "reviewProtected": false
+        }
+      ]
+    },
+    {
+      "parent": "residence",
+      "answer": "LOCAL",
+      "checks": [
+        {
+          "child": "local-years",
+          "expected": true,
+          "visible": true,
+          "reviewProtected": false
+        }
+      ]
+    },
+    {
+      "parent": "residence",
+      "answer": "NEAR",
+      "checks": [
+        {
+          "child": "local-years",
+          "expected": false,
+          "visible": false,
+          "reviewProtected": false
+        }
+      ]
+    },
+    {
+      "parent": "residence",
+      "answer": "OTHER_REGION",
+      "checks": [
+        {
+          "child": "local-years",
+          "expected": false,
+          "visible": false,
+          "reviewProtected": false
+        }
+      ]
+    },
+    {
+      "parent": "channel",
+      "answer": "ONLINE",
+      "checks": [
+        {
+          "child": "online-documents",
+          "expected": true,
+          "visible": true,
+          "reviewProtected": false
+        }
+      ]
+    },
+    {
+      "parent": "channel",
+      "answer": "VISIT_SELF",
+      "checks": [
+        {
+          "child": "online-documents",
+          "expected": false,
+          "visible": false,
+          "reviewProtected": false
+        }
+      ]
+    },
+    {
+      "parent": "channel",
+      "answer": "VISIT_SPOUSE",
+      "checks": [
+        {
+          "child": "online-documents",
+          "expected": false,
+          "visible": false,
+          "reviewProtected": false
+        }
+      ]
+    },
+    {
+      "parent": "channel",
+      "answer": "VISIT_PROXY",
+      "checks": [
+        {
+          "child": "online-documents",
+          "expected": false,
+          "visible": false,
+          "reviewProtected": false
+        }
+      ]
+    }
+  ],
+  "optionStates": [
+    {
+      "question": "application-type",
+      "title": "공고일에 어떤 나이·세대주 상황인가요?",
+      "value": "ADULT",
+      "label": "만 19세 이상이에요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "application-type",
+      "title": "공고일에 어떤 나이·세대주 상황인가요?",
+      "value": "MINOR_CHILD",
+      "label": "미성년 세대주로 같은 등본의 자녀를 부양해요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "application-type",
+      "title": "공고일에 어떤 나이·세대주 상황인가요?",
+      "value": "MINOR_SIBLING",
+      "label": "미성년 세대주로 부모 등의 사망·실종 때문에 형제자매를 부양해요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "application-type",
+      "title": "공고일에 어떤 나이·세대주 상황인가요?",
+      "value": "MINOR_FOREIGN",
+      "label": "외국인 부모를 둔 한국 국적의 미성년 한부모가족 세대주예요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "application-type",
+      "title": "공고일에 어떤 나이·세대주 상황인가요?",
+      "value": "NO",
+      "label": "어느 경우에도 해당하지 않아요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "application-type",
+      "title": "공고일에 어떤 나이·세대주 상황인가요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "minor-consent",
+      "title": "법정대리인의 동의나 대리를 준비했나요?",
+      "value": "YES",
+      "label": "동의나 대리를 준비했어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "minor-consent",
+      "title": "법정대리인의 동의나 대리를 준비했나요?",
+      "value": "NO",
+      "label": "아직 준비하지 못했어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "minor-consent",
+      "title": "법정대리인의 동의나 대리를 준비했나요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "housing-type",
+      "title": "일반형과 주거약자용 중 무엇을 신청하나요?",
+      "value": "GENERAL",
+      "label": "일반형을 신청해요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "housing-type",
+      "title": "일반형과 주거약자용 중 무엇을 신청하나요?",
+      "value": "ACCESSIBLE",
+      "label": "주거약자에 해당하여 주거약자용을 신청해요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "housing-type",
+      "title": "일반형과 주거약자용 중 무엇을 신청하나요?",
+      "value": "CHECK",
+      "label": "주거약자 대상인지 확인이 필요해요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "housing-type",
+      "title": "일반형과 주거약자용 중 무엇을 신청하나요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "general-size",
+      "title": "일반형은 어떤 크기를 신청하나요?",
+      "value": "TYPE29",
+      "label": "29㎡를 신청해요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "general-size",
+      "title": "일반형은 어떤 크기를 신청하나요?",
+      "value": "TYPE37",
+      "label": "37㎡를 신청해요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "general-size",
+      "title": "일반형은 어떤 크기를 신청하나요?",
+      "value": "TYPE46",
+      "label": "46㎡를 신청해요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "general-size",
+      "title": "일반형은 어떤 크기를 신청하나요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "accessible-size",
+      "title": "주거약자용은 어떤 크기를 신청하나요?",
+      "value": "TYPE29",
+      "label": "주거약자용 29㎡를 신청해요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "accessible-size",
+      "title": "주거약자용은 어떤 크기를 신청하나요?",
+      "value": "TYPE46",
+      "label": "주거약자용 46㎡를 신청해요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "accessible-size",
+      "title": "주거약자용은 어떤 크기를 신청하나요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "nationality",
+      "title": "신청자가 한국 국적인가요?",
+      "value": "YES",
+      "label": "한국 국적이에요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "nationality",
+      "title": "신청자가 한국 국적인가요?",
+      "value": "NO",
+      "label": "외국 국적이에요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "nationality",
+      "title": "신청자가 한국 국적인가요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "marriage",
+      "title": "현재 혼인·가족 상황은 무엇인가요?",
+      "value": "NEWLY",
+      "label": "혼인 7년 이내예요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "marriage",
+      "title": "현재 혼인·가족 상황은 무엇인가요?",
+      "value": "MARRIED",
+      "label": "혼인 7년을 넘었어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "marriage",
+      "title": "현재 혼인·가족 상황은 무엇인가요?",
+      "value": "PROSPECTIVE",
+      "label": "입주 전까지 혼인할 예비신혼부부예요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "marriage",
+      "title": "현재 혼인·가족 상황은 무엇인가요?",
+      "value": "ONE_PARENT",
+      "label": "자녀를 혼자 양육하는 한부모예요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "marriage",
+      "title": "현재 혼인·가족 상황은 무엇인가요?",
+      "value": "UNMARRIED",
+      "label": "미혼·이혼·사별이며 위 경우에 해당하지 않아요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "marriage",
+      "title": "현재 혼인·가족 상황은 무엇인가요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "family",
+      "title": "함께 확인할 가족 상황이 있나요?",
+      "value": "SEPARATE",
+      "label": "배우자와 등본이 달라요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "family",
+      "title": "함께 확인할 가족 상황이 있나요?",
+      "value": "FOREIGN",
+      "label": "배우자가 외국인이에요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "family",
+      "title": "함께 확인할 가족 상황이 있나요?",
+      "value": "FOREIGN_FAMILY",
+      "label": "배우자 외에 함께 심사할 외국인 가족이 있어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "family",
+      "title": "함께 확인할 가족 상황이 있나요?",
+      "value": "CHANGED",
+      "label": "공고일 이후 주소·세대주·등본이 바뀌었어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "family",
+      "title": "함께 확인할 가족 상황이 있나요?",
+      "value": "PROSPECTIVE_FAMILY",
+      "label": "예비신혼부부 두 사람 외 가족도 함께 살 예정이에요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "family",
+      "title": "함께 확인할 가족 상황이 있나요?",
+      "value": "EXCLUDED",
+      "label": "실종·행방불명 등으로 가족을 심사에서 제외하려 해요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "family",
+      "title": "함께 확인할 가족 상황이 있나요?",
+      "value": "NONE",
+      "label": "위 상황에 해당하지 않아요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "family",
+      "title": "함께 확인할 가족 상황이 있나요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "foreign-registration",
+      "title": "외국인 배우자의 등록 요건에 맞나요?",
+      "value": "YES",
+      "label": "배우자가 등록 요건을 충족해요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "foreign-registration",
+      "title": "외국인 배우자의 등록 요건에 맞나요?",
+      "value": "FAMILY_ONLY",
+      "label": "외국인 배우자는 없고 다른 외국인 가족만 있어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "foreign-registration",
+      "title": "외국인 배우자의 등록 요건에 맞나요?",
+      "value": "NO",
+      "label": "배우자가 등록 요건에 맞지 않아요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "foreign-registration",
+      "title": "외국인 배우자의 등록 요건에 맞나요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "house",
+      "title": "신청자와 심사 대상 가족에게 집이 있나요?",
+      "value": "NONE",
+      "label": "모두 집·분양권·입주권이 없어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "house",
+      "title": "신청자와 심사 대상 가족에게 집이 있나요?",
+      "value": "INHERITED_RIGHT",
+      "label": "상속·증여로 받은 분양권·입주권만 있어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "house",
+      "title": "신청자와 심사 대상 가족에게 집이 있나요?",
+      "value": "INHERITED_SHARE",
+      "label": "상속받은 주택 지분을 기한 내 처분하는 예외를 확인해요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "house",
+      "title": "신청자와 심사 대상 가족에게 집이 있나요?",
+      "value": "SMALL",
+      "label": "20㎡ 이하 1호 등 공고의 다른 무주택 예외를 확인해요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "house",
+      "title": "신청자와 심사 대상 가족에게 집이 있나요?",
+      "value": "NO",
+      "label": "예외에 해당하지 않는 집·분양권·입주권이 있어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "house",
+      "title": "신청자와 심사 대상 가족에게 집이 있나요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "car-child-count",
+      "title": "자동차 기준에 더해 인정받을 자녀가 있나요?",
+      "value": "NONE",
+      "label": "인정되는 가산 자녀가 없어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "car-child-count",
+      "title": "자동차 기준에 더해 인정받을 자녀가 있나요?",
+      "value": "ONE",
+      "label": "1명이에요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "car-child-count",
+      "title": "자동차 기준에 더해 인정받을 자녀가 있나요?",
+      "value": "TWO",
+      "label": "2명 이상이에요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "car-child-count",
+      "title": "자동차 기준에 더해 인정받을 자녀가 있나요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "car-none",
+      "title": "자동차가 4,542만 원 이하인가요?",
+      "value": "YES",
+      "label": "차가 없거나 기준에 맞는 차만 있어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "car-none",
+      "title": "자동차가 4,542만 원 이하인가요?",
+      "value": "NO",
+      "label": "제외 차량 외에 4,542만 원을 넘는 차가 있어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "car-none",
+      "title": "자동차가 4,542만 원 이하인가요?",
+      "value": "EXCEPTION",
+      "label": "차량 제외·보조금 공제를 확인해야 해요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "car-none",
+      "title": "자동차가 4,542만 원 이하인가요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "car-one",
+      "title": "자동차가 4,996만 원 이하인가요?",
+      "value": "YES",
+      "label": "차가 없거나 기준에 맞는 차만 있어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "car-one",
+      "title": "자동차가 4,996만 원 이하인가요?",
+      "value": "NO",
+      "label": "제외 차량 외에 4,996만 원을 넘는 차가 있어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "car-one",
+      "title": "자동차가 4,996만 원 이하인가요?",
+      "value": "EXCEPTION",
+      "label": "차량 제외·보조금 공제를 확인해야 해요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "car-one",
+      "title": "자동차가 4,996만 원 이하인가요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "car-two",
+      "title": "자동차가 5,451만 원 이하인가요?",
+      "value": "YES",
+      "label": "차가 없거나 기준에 맞는 차만 있어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "car-two",
+      "title": "자동차가 5,451만 원 이하인가요?",
+      "value": "NO",
+      "label": "제외 차량 외에 5,451만 원을 넘는 차가 있어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "car-two",
+      "title": "자동차가 5,451만 원 이하인가요?",
+      "value": "EXCEPTION",
+      "label": "차량 제외·보조금 공제를 확인해야 해요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "car-two",
+      "title": "자동차가 5,451만 원 이하인가요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "children-proof",
+      "title": "태아나 입양 자녀를 인정받나요?",
+      "value": "PREGNANT",
+      "label": "태아를 포함해요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "children-proof",
+      "title": "태아나 입양 자녀를 인정받나요?",
+      "value": "ADOPTED",
+      "label": "입양 자녀를 포함해요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "children-proof",
+      "title": "태아나 입양 자녀를 인정받나요?",
+      "value": "BOTH",
+      "label": "태아와 입양 자녀 모두 포함해요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "children-proof",
+      "title": "태아나 입양 자녀를 인정받나요?",
+      "value": "NONE",
+      "label": "해당하지 않아요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "children-proof",
+      "title": "태아나 입양 자녀를 인정받나요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "residence",
+      "title": "공고일에 어느 지역에 주민등록이 있나요?",
+      "value": "LOCAL",
+      "label": "증평군에 살아요 · 1순위",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "residence",
+      "title": "공고일에 어느 지역에 주민등록이 있나요?",
+      "value": "NEAR",
+      "label": "진천·음성·괴산·청주에 살아요 · 2순위",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "residence",
+      "title": "공고일에 어느 지역에 주민등록이 있나요?",
+      "value": "OTHER_REGION",
+      "label": "다른 지역에 살아요 · 3순위",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "residence",
+      "title": "공고일에 어느 지역에 주민등록이 있나요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "local-years",
+      "title": "증평군에 계속 산 기간은 얼마인가요?",
+      "value": "UNDER1",
+      "label": "1년 미만이에요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "local-years",
+      "title": "증평군에 계속 산 기간은 얼마인가요?",
+      "value": "ONE",
+      "label": "1년 이상 3년 미만이에요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "local-years",
+      "title": "증평군에 계속 산 기간은 얼마인가요?",
+      "value": "THREE",
+      "label": "3년 이상 5년 미만이에요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "local-years",
+      "title": "증평군에 계속 산 기간은 얼마인가요?",
+      "value": "FIVE",
+      "label": "5년 이상이에요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "local-years",
+      "title": "증평군에 계속 산 기간은 얼마인가요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "general-points",
+      "title": "일반형에서 받을 가족·청약 가점이 있나요?",
+      "value": "NEWLY",
+      "label": "혼인 7년 이내 신혼 가점을 신청해요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "general-points",
+      "title": "일반형에서 받을 가족·청약 가점이 있나요?",
+      "value": "SAVINGS",
+      "label": "청약 납입 가점을 신청해요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "general-points",
+      "title": "일반형에서 받을 가족·청약 가점이 있나요?",
+      "value": "CHILDREN",
+      "label": "미성년 자녀 2명 이상이에요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "general-points",
+      "title": "일반형에서 받을 가족·청약 가점이 있나요?",
+      "value": "YOUNG_CHILD",
+      "label": "6세 이하 자녀 또는 태아가 있는 한부모·혼인가구예요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "general-points",
+      "title": "일반형에서 받을 가족·청약 가점이 있나요?",
+      "value": "CARE",
+      "label": "같은 단지에서 부모·자녀 육아지원 가점을 신청해요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "general-points",
+      "title": "일반형에서 받을 가족·청약 가점이 있나요?",
+      "value": "NONE",
+      "label": "해당하지 않아요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "general-points",
+      "title": "일반형에서 받을 가족·청약 가점이 있나요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "newborn-priority",
+      "title": "일반형 우선배정 대상 자녀가 있나요?",
+      "value": "YES",
+      "label": "2세 미만 자녀 또는 태아가 있어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "newborn-priority",
+      "title": "일반형 우선배정 대상 자녀가 있나요?",
+      "value": "NO",
+      "label": "없어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "newborn-priority",
+      "title": "일반형 우선배정 대상 자녀가 있나요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "general-welfare",
+      "title": "일반형 사회취약계층 가점에 해당하나요?",
+      "value": "BENEFIT",
+      "label": "생계·의료급여 수급자 또는 해당 세대원이에요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "general-welfare",
+      "title": "일반형 사회취약계층 가점에 해당하나요?",
+      "value": "VETERAN",
+      "label": "국가유공자·유족·참전유공자 등으로 가점 기준에 맞아요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "general-welfare",
+      "title": "일반형 사회취약계층 가점에 해당하나요?",
+      "value": "COMFORT",
+      "label": "일본군위안부 피해자예요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "general-welfare",
+      "title": "일반형 사회취약계층 가점에 해당하나요?",
+      "value": "ONE_PARENT",
+      "label": "법정 지원대상 한부모가족이에요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "general-welfare",
+      "title": "일반형 사회취약계층 가점에 해당하나요?",
+      "value": "NORTH",
+      "label": "북한이탈주민으로 가점 기준에 맞아요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "general-welfare",
+      "title": "일반형 사회취약계층 가점에 해당하나요?",
+      "value": "ELDER_SUPPORT",
+      "label": "65세 이상 부모 등을 부양하고 가점 기준에 맞아요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "general-welfare",
+      "title": "일반형 사회취약계층 가점에 해당하나요?",
+      "value": "FACILITY",
+      "label": "아동복지시설 퇴소자로 추천·소득·자산 기준에 맞아요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "general-welfare",
+      "title": "일반형 사회취약계층 가점에 해당하나요?",
+      "value": "OLDER_POOR",
+      "label": "65세 이상 수급권자·차상위예요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "general-welfare",
+      "title": "일반형 사회취약계층 가점에 해당하나요?",
+      "value": "AUTHORITY",
+      "label": "국토부·시도지사의 영구임대 필요 인정을 받았어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "general-welfare",
+      "title": "일반형 사회취약계층 가점에 해당하나요?",
+      "value": "NEARPOOR",
+      "label": "차상위 또는 생계·의료 외 수급자·해당 세대원이에요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "general-welfare",
+      "title": "일반형 사회취약계층 가점에 해당하나요?",
+      "value": "PERMANENT",
+      "label": "영구임대 계약자이며 청약저축에 가입했어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "general-welfare",
+      "title": "일반형 사회취약계층 가점에 해당하나요?",
+      "value": "NONE",
+      "label": "해당하지 않아요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "general-welfare",
+      "title": "일반형 사회취약계층 가점에 해당하나요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "accessible-points",
+      "title": "주거약자용 가점에 해당하는 상황이 있나요?",
+      "value": "FAMILY",
+      "label": "부양가족이 있어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "accessible-points",
+      "title": "주거약자용 가점에 해당하는 상황이 있나요?",
+      "value": "BENEFIT",
+      "label": "생계·의료급여 수급자예요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "accessible-points",
+      "title": "주거약자용 가점에 해당하는 상황이 있나요?",
+      "value": "NEARPOOR",
+      "label": "차상위계층이에요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "accessible-points",
+      "title": "주거약자용 가점에 해당하는 상황이 있나요?",
+      "value": "DISABLED",
+      "label": "등록장애인이에요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "accessible-points",
+      "title": "주거약자용 가점에 해당하는 상황이 있나요?",
+      "value": "NONE",
+      "label": "해당하지 않아요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "accessible-points",
+      "title": "주거약자용 가점에 해당하는 상황이 있나요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "past-contract",
+      "title": "최근 3년 안에 LH 국민임대를 계약했나요?",
+      "value": "NONE",
+      "label": "최근 3년 안에 새로 계약한 적이 없어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "past-contract",
+      "title": "최근 3년 안에 LH 국민임대를 계약했나요?",
+      "value": "ONE",
+      "label": "최근 1년 이내 계약했어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "past-contract",
+      "title": "최근 3년 안에 LH 국민임대를 계약했나요?",
+      "value": "THREE",
+      "label": "1년 초과 3년 이내 계약했어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "past-contract",
+      "title": "최근 3년 안에 LH 국민임대를 계약했나요?",
+      "value": "BIRTH",
+      "label": "출산으로 가구원 수가 달라져 다른 면적으로 신청해요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "past-contract",
+      "title": "최근 3년 안에 LH 국민임대를 계약했나요?",
+      "value": "ELDER",
+      "label": "노부모 부양으로 가구원 수가 달라져 다른 면적으로 신청해요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "past-contract",
+      "title": "최근 3년 안에 LH 국민임대를 계약했나요?",
+      "value": "DEATH",
+      "label": "사망으로 가구원 수가 달라져 다른 면적으로 신청해요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "past-contract",
+      "title": "최근 3년 안에 LH 국민임대를 계약했나요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "sublet",
+      "title": "불법 양도·전대 제한 기간에 해당하나요?",
+      "value": "CLEAR",
+      "label": "해당하지 않아요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "sublet",
+      "title": "불법 양도·전대 제한 기간에 해당하나요?",
+      "value": "NO",
+      "label": "적발된 뒤 4년이 지나지 않았어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "sublet",
+      "title": "불법 양도·전대 제한 기간에 해당하나요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "duplicate",
+      "title": "이번 증평군 모집에 중복 신청했나요?",
+      "value": "CLEAR",
+      "label": "이 공고의 한 주택형만 신청해요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "duplicate",
+      "title": "이번 증평군 모집에 중복 신청했나요?",
+      "value": "NO",
+      "label": "증평군 두 모집 또는 여러 주택형에 중복 신청했어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "duplicate",
+      "title": "이번 증평군 모집에 중복 신청했나요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "channel",
+      "title": "어떤 방법으로 신청했나요?",
+      "value": "ONLINE",
+      "label": "인터넷·모바일로 신청했어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "channel",
+      "title": "어떤 방법으로 신청했나요?",
+      "value": "VISIT_SELF",
+      "label": "제가 현장에서 신청했어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "channel",
+      "title": "어떤 방법으로 신청했나요?",
+      "value": "VISIT_SPOUSE",
+      "label": "배우자가 대신 현장에서 신청했어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "channel",
+      "title": "어떤 방법으로 신청했나요?",
+      "value": "VISIT_PROXY",
+      "label": "배우자 외 대리인이 현장에서 신청했어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "channel",
+      "title": "어떤 방법으로 신청했나요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "online-documents",
+      "title": "온라인 신청 후 서류는 어떻게 내나요?",
+      "value": "ONLINE",
+      "label": "온라인으로 제출해요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "online-documents",
+      "title": "온라인 신청 후 서류는 어떻게 내나요?",
+      "value": "POST",
+      "label": "등기우편으로 제출해요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "online-documents",
+      "title": "온라인 신청 후 서류는 어떻게 내나요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "extra-proof",
+      "title": "추가 증빙을 요청받았나요?",
+      "value": "YES",
+      "label": "기관에서 추가 자료를 요청했어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "extra-proof",
+      "title": "추가 증빙을 요청받았나요?",
+      "value": "NO",
+      "label": "요청받지 않았어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "extra-proof",
+      "title": "추가 증빙을 요청받았나요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "renewal",
+      "title": "소득·총자산 면제가 계속 유지되지는 않는 점을 확인했나요?",
+      "value": "YES",
+      "label": "첫 갱신 이후 기준이 달라지는 점을 확인했어요",
+      "requiresFollowUp": false,
+      "state": "complete"
+    },
+    {
+      "question": "renewal",
+      "title": "소득·총자산 면제가 계속 유지되지는 않는 점을 확인했나요?",
+      "value": "CHECK",
+      "label": "갱신 조건을 더 확인하고 싶어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "renewal",
+      "title": "소득·총자산 면제가 계속 유지되지는 않는 점을 확인했나요?",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "followUp"
+    },
+    {
+      "question": "recruitment-total",
+      "title": "모집 인원 합계에서 확인할 내용",
+      "value": "ACK",
+      "label": "안내를 확인했어요",
+      "requiresFollowUp": false,
+      "state": "official"
+    },
+    {
+      "question": "recruitment-total",
+      "title": "모집 인원 합계에서 확인할 내용",
+      "value": "UNKNOWN",
+      "label": "잘 모르겠어요",
+      "requiresFollowUp": true,
+      "state": "official"
+    }
+  ],
+  "pageLinks": [
+    {
+      "location": "content.questions.0.evidence",
+      "label": "공고문 6쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=6&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=6&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 6,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.1.evidence",
+      "label": "공고문 6쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=6&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=6&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 6,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.2.evidence",
+      "label": "공고문 4쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=4&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=4&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 4,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.3.evidence",
+      "label": "공고문 5쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=5&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=5&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 5,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.4.evidence",
+      "label": "공고문 4쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=4&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=4&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 4,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.5.evidence",
+      "label": "공고문 7쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=7&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=7&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 7,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.6.evidence",
+      "label": "공고문 12쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=12&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=12&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 12,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.7.evidence",
+      "label": "공고문 7쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=7&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=7&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 7,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.8.evidence",
+      "label": "공고문 7쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=7&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=7&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 7,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.9.evidence",
+      "label": "공고문 30쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=30&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=30&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 30,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.10.evidence",
+      "label": "공고문 8쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=8&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=8&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 8,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.11.evidence",
+      "label": "공고문 8쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=8&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=8&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 8,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.12.evidence",
+      "label": "공고문 8쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=8&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=8&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 8,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.13.evidence",
+      "label": "공고문 8쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=8&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=8&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 8,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.14.evidence",
+      "label": "공고문 22쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=22&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=22&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 22,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.15.evidence",
+      "label": "공고문 11쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=11&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=11&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 11,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.16.evidence",
+      "label": "공고문 13쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=13&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=13&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 13,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.17.evidence",
+      "label": "공고문 12쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=12&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=12&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 12,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.18.evidence",
+      "label": "공고문 4쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=4&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=4&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 4,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.19.evidence",
+      "label": "공고문 12쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=12&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=12&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 12,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.20.evidence",
+      "label": "공고문 13쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=13&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=13&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 13,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.21.evidence",
+      "label": "공고문 13쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=13&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=13&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 13,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.22.evidence",
+      "label": "공고문 8쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=8&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=8&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 8,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.23.evidence",
+      "label": "공고문 1쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=1&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=1&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 1,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.24.evidence",
+      "label": "공고문 18쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=18&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=18&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 18,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.25.evidence",
+      "label": "공고문 14쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=14&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=14&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 14,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.26.evidence",
+      "label": "공고문 22쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=22&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=22&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 22,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.27.evidence",
+      "label": "공고문 3쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=3&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=3&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 3,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.questions.28.evidence",
+      "label": "공고문 4쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=4&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=4&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 4,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.0.evidence",
+      "label": "공고문 21쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=21&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=21&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 21,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.1.evidence",
+      "label": "공고문 21쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=21&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=21&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 21,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.2.evidence",
+      "label": "공고문 21쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=21&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=21&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 21,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.3.evidence",
+      "label": "공고문 21쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=21&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=21&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 21,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.4.evidence",
+      "label": "공고문 21쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=21&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=21&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 21,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.5.evidence",
+      "label": "공고문 6쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=6&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=6&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 6,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.6.evidence",
+      "label": "공고문 30쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=30&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=30&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 30,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.7.evidence",
+      "label": "공고문 21쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=21&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=21&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 21,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.8.evidence",
+      "label": "공고문 21쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=21&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=21&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 21,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.9.evidence",
+      "label": "공고문 22쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=22&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=22&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 22,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.10.evidence",
+      "label": "공고문 22쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=22&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=22&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 22,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.11.evidence",
+      "label": "공고문 22쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=22&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=22&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 22,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.12.evidence",
+      "label": "공고문 22쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=22&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=22&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 22,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.13.evidence",
+      "label": "공고문 7쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=7&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=7&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 7,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.14.evidence",
+      "label": "공고문 22쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=22&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=22&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 22,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.15.evidence",
+      "label": "공고문 22쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=22&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=22&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 22,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.16.evidence",
+      "label": "공고문 12쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=12&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=12&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 12,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.17.evidence",
+      "label": "공고문 22쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=22&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=22&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 22,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.18.evidence",
+      "label": "공고문 22쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=22&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=22&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 22,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.19.evidence",
+      "label": "공고문 22쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=22&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=22&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 22,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.20.evidence",
+      "label": "공고문 8쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=8&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=8&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 8,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.21.evidence",
+      "label": "공고문 10쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=10&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=10&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 10,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.22.evidence",
+      "label": "공고문 10쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=10&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=10&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 10,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.23.evidence",
+      "label": "공고문 10쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=10&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=10&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 10,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.24.evidence",
+      "label": "공고문 16쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=16&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=16&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 16,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.25.evidence",
+      "label": "공고문 22쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=22&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=22&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 22,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.26.evidence",
+      "label": "공고문 12쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=12&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=12&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 12,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.27.evidence",
+      "label": "공고문 4쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=4&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=4&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 4,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.28.evidence",
+      "label": "공고문 26쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=26&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=26&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 26,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.29.evidence",
+      "label": "공고문 14쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=14&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=14&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 14,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.30.evidence",
+      "label": "공고문 13쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=13&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=13&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 13,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.31.evidence",
+      "label": "공고문 13쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=13&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=13&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 13,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.32.evidence",
+      "label": "공고문 23쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=23&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=23&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 23,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.33.evidence",
+      "label": "공고문 23쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=23&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=23&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 23,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.34.evidence",
+      "label": "공고문 23쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=23&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=23&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 23,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.35.evidence",
+      "label": "공고문 23쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=23&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=23&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 23,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.36.evidence",
+      "label": "공고문 23쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=23&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=23&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 23,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.37.evidence",
+      "label": "공고문 23쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=23&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=23&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 23,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.38.evidence",
+      "label": "공고문 23쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=23&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=23&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 23,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.39.evidence",
+      "label": "공고문 23쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=23&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=23&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 23,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.40.evidence",
+      "label": "공고문 23쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=23&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=23&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 23,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.41.evidence",
+      "label": "공고문 23쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=23&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=23&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 23,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.42.evidence",
+      "label": "공고문 24쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=24&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=24&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 24,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.43.evidence",
+      "label": "공고문 22쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=22&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=22&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 22,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.44.evidence",
+      "label": "공고문 22쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=22&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=22&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 22,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.45.evidence",
+      "label": "공고문 22쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=22&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=22&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 22,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.46.evidence",
+      "label": "공고문 21쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=21&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=21&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 21,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.47.evidence",
+      "label": "공고문 24쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=24&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=24&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 24,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.48.evidence",
+      "label": "공고문 24쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=24&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=24&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 24,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.49.evidence",
+      "label": "공고문 24쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=24&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=24&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 24,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.documents.50.evidence",
+      "label": "공고문 22쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=22&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=22&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 22,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.schedules.0.evidence",
+      "label": "공고문 14쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=14&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=14&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 14,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.schedules.1.evidence",
+      "label": "공고문 14쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=14&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=14&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 14,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.schedules.2.evidence",
+      "label": "공고문 14쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=14&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=14&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 14,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.schedules.3.evidence",
+      "label": "공고문 18쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=18&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=18&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 18,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.schedules.4.evidence",
+      "label": "공고문 14쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=14&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=14&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 14,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.schedules.5.evidence",
+      "label": "공고문 14쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=14&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=14&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 14,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.schedules.6.evidence",
+      "label": "공고문 14쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=14&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=14&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 14,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.schedules.7.evidence",
+      "label": "공고문 14쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=14&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=14&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 14,
+      "physicalPageTextPresent": true,
+      "pass": true
+    },
+    {
+      "location": "content.reviewIssues.0.evidence.0",
+      "label": "공고문 4쪽 보기",
+      "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69473620#page=4&sha256=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "href": "/pdf-viewer.html?file=69473620&page=4&sha=d7867deb9d6f25feb859f07cec452cda7a2fa9bede0cf5cb56e8ba2102f5c5d9",
+      "page": 4,
+      "physicalPageTextPresent": true,
+      "pass": true
+    }
+  ],
+  "render": {
+    "summary": {
+      "success": true,
+      "bytes": 3686,
+      "evidenceLinks": 0,
+      "headings": [
+        "어떤 지원인가요?",
+        "자격과 순위를 구분해요",
+        "필요한 서류 확인"
+      ]
+    },
+    "conditions": {
+      "success": true,
+      "bytes": 41894,
+      "evidenceLinks": 30,
+      "headings": [
+        "공고일에 어떤 나이·세대주 상황인가요?",
+        "법정대리인의 동의나 대리를 준비했나요?",
+        "일반형과 주거약자용 중 무엇을 신청하나요?",
+        "일반형은 어떤 크기를 신청하나요?",
+        "주거약자용은 어떤 크기를 신청하나요?",
+        "신청자가 한국 국적인가요?",
+        "현재 혼인·가족 상황은 무엇인가요?",
+        "함께 확인할 가족 상황이 있나요?",
+        "외국인 배우자의 등록 요건에 맞나요?",
+        "신청자와 심사 대상 가족에게 집이 있나요?",
+        "자동차 기준에 더해 인정받을 자녀가 있나요?",
+        "자동차가 4,542만 원 이하인가요?",
+        "자동차가 4,996만 원 이하인가요?",
+        "자동차가 5,451만 원 이하인가요?",
+        "태아나 입양 자녀를 인정받나요?",
+        "공고일에 어느 지역에 주민등록이 있나요?",
+        "증평군에 계속 산 기간은 얼마인가요?",
+        "일반형에서 받을 가족·청약 가점이 있나요?",
+        "일반형 우선배정 대상 자녀가 있나요?",
+        "일반형 사회취약계층 가점에 해당하나요?",
+        "주거약자용 가점에 해당하는 상황이 있나요?",
+        "최근 3년 안에 LH 국민임대를 계약했나요?",
+        "불법 양도·전대 제한 기간에 해당하나요?",
+        "이번 증평군 모집에 중복 신청했나요?",
+        "어떤 방법으로 신청했나요?",
+        "온라인 신청 후 서류는 어떻게 내나요?",
+        "추가 증빙을 요청받았나요?",
+        "소득·총자산 면제가 계속 유지되지는 않는 점",
+        "모집 인원 합계에서 확인할 내용"
+      ]
+    },
+    "documents": {
+      "success": true,
+      "bytes": 48165,
+      "evidenceLinks": 0,
+      "headings": [
+        "제출서류"
+      ]
+    },
+    "schedule": {
+      "success": true,
+      "bytes": 12360,
+      "evidenceLinks": 10,
+      "headings": [
+        "공식 접수 일정",
+        "회차별 접수 시간",
+        "캘린더 내보내기",
+        "신청 접수 시작",
+        "접수 회차 · 인터넷·모바일 10:00~16:00",
+        "접수 회차 · 현장 10:00~15:00 · 점심 12:00~13:00 제외",
+        "서류 제출 대상자 발표",
+        "서류 제출 시작",
+        "서류 제출 마감",
+        "결과 발표"
+      ]
+    }
+  },
+  "initialFirst": "application-type",
+  "inputQuestionIds": [
+    "application-type",
+    "housing-type",
+    "family",
+    "car-child-count",
+    "residence",
+    "channel",
+    "minor-consent",
+    "general-size",
+    "accessible-size",
+    "nationality",
+    "marriage",
+    "foreign-registration",
+    "house",
+    "car-none",
+    "car-one",
+    "car-two",
+    "children-proof",
+    "local-years",
+    "general-points",
+    "newborn-priority",
+    "general-welfare",
+    "accessible-points",
+    "past-contract",
+    "sublet",
+    "duplicate",
+    "online-documents",
+    "extra-proof",
+    "renewal"
+  ],
+  "reviewOnlyInputIds": [],
+  "documentCases": [
+    {
+      "document": "resident-register",
+      "question": null,
+      "value": "COMMON",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "privacy",
+      "question": null,
+      "value": "COMMON",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "financial",
+      "question": null,
+      "value": "COMMON",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "assets",
+      "question": null,
+      "value": "COMMON",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "duplicate-confirmation",
+      "question": null,
+      "value": "COMMON",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "minor-proof",
+      "question": "application-type",
+      "value": "ADULT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "minor-proof",
+      "question": "application-type",
+      "value": "MINOR_CHILD",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "minor-proof",
+      "question": "application-type",
+      "value": "MINOR_SIBLING",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "minor-proof",
+      "question": "application-type",
+      "value": "MINOR_FOREIGN",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "house-exception",
+      "question": "house",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "family-certificate-marriage",
+      "question": "marriage",
+      "value": "NEWLY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "family-certificate-marriage",
+      "question": "marriage",
+      "value": "MARRIED",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "family-certificate-marriage",
+      "question": "marriage",
+      "value": "PROSPECTIVE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "family-certificate-marriage",
+      "question": "marriage",
+      "value": "ONE_PARENT",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "family-certificate-marriage",
+      "question": "marriage",
+      "value": "UNMARRIED",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "family-certificate",
+      "question": "family",
+      "value": "SEPARATE",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "family-certificate",
+      "question": "family",
+      "value": "FOREIGN",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "family-certificate",
+      "question": "family",
+      "value": "FOREIGN_FAMILY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "family-certificate",
+      "question": "family",
+      "value": "CHANGED",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "family-certificate",
+      "question": "family",
+      "value": "PROSPECTIVE_FAMILY",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "family-certificate",
+      "question": "family",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "spouse-register",
+      "question": "family",
+      "value": "SEPARATE",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "spouse-register",
+      "question": "family",
+      "value": "FOREIGN",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "spouse-register",
+      "question": "family",
+      "value": "FOREIGN_FAMILY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "spouse-register",
+      "question": "family",
+      "value": "CHANGED",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "spouse-register",
+      "question": "family",
+      "value": "PROSPECTIVE_FAMILY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "spouse-register",
+      "question": "family",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "changed-excerpt",
+      "question": "family",
+      "value": "SEPARATE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "changed-excerpt",
+      "question": "family",
+      "value": "FOREIGN",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "changed-excerpt",
+      "question": "family",
+      "value": "FOREIGN_FAMILY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "changed-excerpt",
+      "question": "family",
+      "value": "CHANGED",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "changed-excerpt",
+      "question": "family",
+      "value": "PROSPECTIVE_FAMILY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "changed-excerpt",
+      "question": "family",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "local-excerpt",
+      "question": "residence",
+      "value": "LOCAL",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "local-excerpt",
+      "question": "residence",
+      "value": "NEAR",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "local-excerpt",
+      "question": "residence",
+      "value": "OTHER_REGION",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "foreign-proof",
+      "question": "family",
+      "value": "SEPARATE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "foreign-proof",
+      "question": "family",
+      "value": "FOREIGN",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "foreign-proof",
+      "question": "family",
+      "value": "FOREIGN_FAMILY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "foreign-proof",
+      "question": "family",
+      "value": "CHANGED",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "foreign-proof",
+      "question": "family",
+      "value": "PROSPECTIVE_FAMILY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "foreign-proof",
+      "question": "family",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "exclusion-proof",
+      "question": "family",
+      "value": "SEPARATE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "exclusion-proof",
+      "question": "family",
+      "value": "FOREIGN",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "exclusion-proof",
+      "question": "family",
+      "value": "FOREIGN_FAMILY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "exclusion-proof",
+      "question": "family",
+      "value": "CHANGED",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "exclusion-proof",
+      "question": "family",
+      "value": "PROSPECTIVE_FAMILY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "exclusion-proof",
+      "question": "family",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "prospective-forms",
+      "question": "marriage",
+      "value": "NEWLY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "prospective-forms",
+      "question": "marriage",
+      "value": "MARRIED",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "prospective-forms",
+      "question": "marriage",
+      "value": "PROSPECTIVE",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "prospective-forms",
+      "question": "marriage",
+      "value": "ONE_PARENT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "prospective-forms",
+      "question": "marriage",
+      "value": "UNMARRIED",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "prospective-register",
+      "question": "marriage",
+      "value": "NEWLY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "prospective-register",
+      "question": "marriage",
+      "value": "MARRIED",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "prospective-register",
+      "question": "marriage",
+      "value": "PROSPECTIVE",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "prospective-register",
+      "question": "marriage",
+      "value": "ONE_PARENT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "prospective-register",
+      "question": "marriage",
+      "value": "UNMARRIED",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "prospective-marriage",
+      "question": "marriage",
+      "value": "NEWLY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "prospective-marriage",
+      "question": "marriage",
+      "value": "MARRIED",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "prospective-marriage",
+      "question": "marriage",
+      "value": "PROSPECTIVE",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "prospective-marriage",
+      "question": "marriage",
+      "value": "ONE_PARENT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "prospective-marriage",
+      "question": "marriage",
+      "value": "UNMARRIED",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "marriage-proof",
+      "question": "general-points",
+      "value": "NEWLY",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "marriage-proof",
+      "question": "general-points",
+      "value": "SAVINGS",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "marriage-proof",
+      "question": "general-points",
+      "value": "CHILDREN",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "marriage-proof",
+      "question": "general-points",
+      "value": "YOUNG_CHILD",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "marriage-proof",
+      "question": "general-points",
+      "value": "CARE",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "marriage-proof",
+      "question": "general-points",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "pregnancy-proof",
+      "question": "children-proof",
+      "value": "PREGNANT",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "pregnancy-proof",
+      "question": "children-proof",
+      "value": "ADOPTED",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "pregnancy-proof",
+      "question": "children-proof",
+      "value": "BOTH",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "pregnancy-proof",
+      "question": "children-proof",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "adoption-proof",
+      "question": "children-proof",
+      "value": "PREGNANT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "adoption-proof",
+      "question": "children-proof",
+      "value": "ADOPTED",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "adoption-proof",
+      "question": "children-proof",
+      "value": "BOTH",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "adoption-proof",
+      "question": "children-proof",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "car-child-proof",
+      "question": "car-child-count",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "car-child-proof",
+      "question": "car-child-count",
+      "value": "ONE",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "car-child-proof",
+      "question": "car-child-count",
+      "value": "TWO",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "car-exception-proof-none",
+      "question": "car-none",
+      "value": "YES",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "car-exception-proof-one",
+      "question": "car-one",
+      "value": "YES",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "car-exception-proof-two",
+      "question": "car-two",
+      "value": "YES",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "savings",
+      "question": "general-points",
+      "value": "NEWLY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "savings",
+      "question": "general-points",
+      "value": "SAVINGS",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "savings",
+      "question": "general-points",
+      "value": "CHILDREN",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "savings",
+      "question": "general-points",
+      "value": "YOUNG_CHILD",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "savings",
+      "question": "general-points",
+      "value": "CARE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "savings",
+      "question": "general-points",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "care-family",
+      "question": "general-points",
+      "value": "NEWLY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "care-family",
+      "question": "general-points",
+      "value": "SAVINGS",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "care-family",
+      "question": "general-points",
+      "value": "CHILDREN",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "care-family",
+      "question": "general-points",
+      "value": "YOUNG_CHILD",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "care-family",
+      "question": "general-points",
+      "value": "CARE",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "care-family",
+      "question": "general-points",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "general-child",
+      "question": "general-points",
+      "value": "NEWLY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "general-child",
+      "question": "general-points",
+      "value": "SAVINGS",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "general-child",
+      "question": "general-points",
+      "value": "CHILDREN",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "general-child",
+      "question": "general-points",
+      "value": "YOUNG_CHILD",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "general-child",
+      "question": "general-points",
+      "value": "CARE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "general-child",
+      "question": "general-points",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "newborn",
+      "question": "newborn-priority",
+      "value": "YES",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "newborn",
+      "question": "newborn-priority",
+      "value": "NO",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "accessible-proof",
+      "question": "housing-type",
+      "value": "GENERAL",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "accessible-proof",
+      "question": "housing-type",
+      "value": "ACCESSIBLE",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "accessible-family",
+      "question": "accessible-points",
+      "value": "FAMILY",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "accessible-family",
+      "question": "accessible-points",
+      "value": "BENEFIT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "accessible-family",
+      "question": "accessible-points",
+      "value": "NEARPOOR",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "accessible-family",
+      "question": "accessible-points",
+      "value": "DISABLED",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "accessible-family",
+      "question": "accessible-points",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "accessible-benefit",
+      "question": "accessible-points",
+      "value": "FAMILY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "accessible-benefit",
+      "question": "accessible-points",
+      "value": "BENEFIT",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "accessible-benefit",
+      "question": "accessible-points",
+      "value": "NEARPOOR",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "accessible-benefit",
+      "question": "accessible-points",
+      "value": "DISABLED",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "accessible-benefit",
+      "question": "accessible-points",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "accessible-disability",
+      "question": "accessible-points",
+      "value": "FAMILY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "accessible-disability",
+      "question": "accessible-points",
+      "value": "BENEFIT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "accessible-disability",
+      "question": "accessible-points",
+      "value": "NEARPOOR",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "accessible-disability",
+      "question": "accessible-points",
+      "value": "DISABLED",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "accessible-disability",
+      "question": "accessible-points",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "benefit",
+      "question": "general-welfare",
+      "value": "BENEFIT",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "benefit",
+      "question": "general-welfare",
+      "value": "VETERAN",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "benefit",
+      "question": "general-welfare",
+      "value": "COMFORT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "benefit",
+      "question": "general-welfare",
+      "value": "ONE_PARENT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "benefit",
+      "question": "general-welfare",
+      "value": "NORTH",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "benefit",
+      "question": "general-welfare",
+      "value": "ELDER_SUPPORT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "benefit",
+      "question": "general-welfare",
+      "value": "FACILITY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "benefit",
+      "question": "general-welfare",
+      "value": "OLDER_POOR",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "benefit",
+      "question": "general-welfare",
+      "value": "AUTHORITY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "benefit",
+      "question": "general-welfare",
+      "value": "NEARPOOR",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "benefit",
+      "question": "general-welfare",
+      "value": "PERMANENT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "benefit",
+      "question": "general-welfare",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "veteran",
+      "question": "general-welfare",
+      "value": "BENEFIT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "veteran",
+      "question": "general-welfare",
+      "value": "VETERAN",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "veteran",
+      "question": "general-welfare",
+      "value": "COMFORT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "veteran",
+      "question": "general-welfare",
+      "value": "ONE_PARENT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "veteran",
+      "question": "general-welfare",
+      "value": "NORTH",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "veteran",
+      "question": "general-welfare",
+      "value": "ELDER_SUPPORT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "veteran",
+      "question": "general-welfare",
+      "value": "FACILITY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "veteran",
+      "question": "general-welfare",
+      "value": "OLDER_POOR",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "veteran",
+      "question": "general-welfare",
+      "value": "AUTHORITY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "veteran",
+      "question": "general-welfare",
+      "value": "NEARPOOR",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "veteran",
+      "question": "general-welfare",
+      "value": "PERMANENT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "veteran",
+      "question": "general-welfare",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "comfort",
+      "question": "general-welfare",
+      "value": "BENEFIT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "comfort",
+      "question": "general-welfare",
+      "value": "VETERAN",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "comfort",
+      "question": "general-welfare",
+      "value": "COMFORT",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "comfort",
+      "question": "general-welfare",
+      "value": "ONE_PARENT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "comfort",
+      "question": "general-welfare",
+      "value": "NORTH",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "comfort",
+      "question": "general-welfare",
+      "value": "ELDER_SUPPORT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "comfort",
+      "question": "general-welfare",
+      "value": "FACILITY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "comfort",
+      "question": "general-welfare",
+      "value": "OLDER_POOR",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "comfort",
+      "question": "general-welfare",
+      "value": "AUTHORITY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "comfort",
+      "question": "general-welfare",
+      "value": "NEARPOOR",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "comfort",
+      "question": "general-welfare",
+      "value": "PERMANENT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "comfort",
+      "question": "general-welfare",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "one-parent",
+      "question": "general-welfare",
+      "value": "BENEFIT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "one-parent",
+      "question": "general-welfare",
+      "value": "VETERAN",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "one-parent",
+      "question": "general-welfare",
+      "value": "COMFORT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "one-parent",
+      "question": "general-welfare",
+      "value": "ONE_PARENT",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "one-parent",
+      "question": "general-welfare",
+      "value": "NORTH",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "one-parent",
+      "question": "general-welfare",
+      "value": "ELDER_SUPPORT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "one-parent",
+      "question": "general-welfare",
+      "value": "FACILITY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "one-parent",
+      "question": "general-welfare",
+      "value": "OLDER_POOR",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "one-parent",
+      "question": "general-welfare",
+      "value": "AUTHORITY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "one-parent",
+      "question": "general-welfare",
+      "value": "NEARPOOR",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "one-parent",
+      "question": "general-welfare",
+      "value": "PERMANENT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "one-parent",
+      "question": "general-welfare",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "north",
+      "question": "general-welfare",
+      "value": "BENEFIT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "north",
+      "question": "general-welfare",
+      "value": "VETERAN",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "north",
+      "question": "general-welfare",
+      "value": "COMFORT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "north",
+      "question": "general-welfare",
+      "value": "ONE_PARENT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "north",
+      "question": "general-welfare",
+      "value": "NORTH",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "north",
+      "question": "general-welfare",
+      "value": "ELDER_SUPPORT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "north",
+      "question": "general-welfare",
+      "value": "FACILITY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "north",
+      "question": "general-welfare",
+      "value": "OLDER_POOR",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "north",
+      "question": "general-welfare",
+      "value": "AUTHORITY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "north",
+      "question": "general-welfare",
+      "value": "NEARPOOR",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "north",
+      "question": "general-welfare",
+      "value": "PERMANENT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "north",
+      "question": "general-welfare",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "elder-support",
+      "question": "general-welfare",
+      "value": "BENEFIT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "elder-support",
+      "question": "general-welfare",
+      "value": "VETERAN",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "elder-support",
+      "question": "general-welfare",
+      "value": "COMFORT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "elder-support",
+      "question": "general-welfare",
+      "value": "ONE_PARENT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "elder-support",
+      "question": "general-welfare",
+      "value": "NORTH",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "elder-support",
+      "question": "general-welfare",
+      "value": "ELDER_SUPPORT",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "elder-support",
+      "question": "general-welfare",
+      "value": "FACILITY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "elder-support",
+      "question": "general-welfare",
+      "value": "OLDER_POOR",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "elder-support",
+      "question": "general-welfare",
+      "value": "AUTHORITY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "elder-support",
+      "question": "general-welfare",
+      "value": "NEARPOOR",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "elder-support",
+      "question": "general-welfare",
+      "value": "PERMANENT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "elder-support",
+      "question": "general-welfare",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "facility",
+      "question": "general-welfare",
+      "value": "BENEFIT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "facility",
+      "question": "general-welfare",
+      "value": "VETERAN",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "facility",
+      "question": "general-welfare",
+      "value": "COMFORT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "facility",
+      "question": "general-welfare",
+      "value": "ONE_PARENT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "facility",
+      "question": "general-welfare",
+      "value": "NORTH",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "facility",
+      "question": "general-welfare",
+      "value": "ELDER_SUPPORT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "facility",
+      "question": "general-welfare",
+      "value": "FACILITY",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "facility",
+      "question": "general-welfare",
+      "value": "OLDER_POOR",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "facility",
+      "question": "general-welfare",
+      "value": "AUTHORITY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "facility",
+      "question": "general-welfare",
+      "value": "NEARPOOR",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "facility",
+      "question": "general-welfare",
+      "value": "PERMANENT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "facility",
+      "question": "general-welfare",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "older-poor",
+      "question": "general-welfare",
+      "value": "BENEFIT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "older-poor",
+      "question": "general-welfare",
+      "value": "VETERAN",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "older-poor",
+      "question": "general-welfare",
+      "value": "COMFORT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "older-poor",
+      "question": "general-welfare",
+      "value": "ONE_PARENT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "older-poor",
+      "question": "general-welfare",
+      "value": "NORTH",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "older-poor",
+      "question": "general-welfare",
+      "value": "ELDER_SUPPORT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "older-poor",
+      "question": "general-welfare",
+      "value": "FACILITY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "older-poor",
+      "question": "general-welfare",
+      "value": "OLDER_POOR",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "older-poor",
+      "question": "general-welfare",
+      "value": "AUTHORITY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "older-poor",
+      "question": "general-welfare",
+      "value": "NEARPOOR",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "older-poor",
+      "question": "general-welfare",
+      "value": "PERMANENT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "older-poor",
+      "question": "general-welfare",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "authority",
+      "question": "general-welfare",
+      "value": "BENEFIT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "authority",
+      "question": "general-welfare",
+      "value": "VETERAN",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "authority",
+      "question": "general-welfare",
+      "value": "COMFORT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "authority",
+      "question": "general-welfare",
+      "value": "ONE_PARENT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "authority",
+      "question": "general-welfare",
+      "value": "NORTH",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "authority",
+      "question": "general-welfare",
+      "value": "ELDER_SUPPORT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "authority",
+      "question": "general-welfare",
+      "value": "FACILITY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "authority",
+      "question": "general-welfare",
+      "value": "OLDER_POOR",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "authority",
+      "question": "general-welfare",
+      "value": "AUTHORITY",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "authority",
+      "question": "general-welfare",
+      "value": "NEARPOOR",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "authority",
+      "question": "general-welfare",
+      "value": "PERMANENT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "authority",
+      "question": "general-welfare",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "nearpoor",
+      "question": "general-welfare",
+      "value": "BENEFIT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "nearpoor",
+      "question": "general-welfare",
+      "value": "VETERAN",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "nearpoor",
+      "question": "general-welfare",
+      "value": "COMFORT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "nearpoor",
+      "question": "general-welfare",
+      "value": "ONE_PARENT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "nearpoor",
+      "question": "general-welfare",
+      "value": "NORTH",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "nearpoor",
+      "question": "general-welfare",
+      "value": "ELDER_SUPPORT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "nearpoor",
+      "question": "general-welfare",
+      "value": "FACILITY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "nearpoor",
+      "question": "general-welfare",
+      "value": "OLDER_POOR",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "nearpoor",
+      "question": "general-welfare",
+      "value": "AUTHORITY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "nearpoor",
+      "question": "general-welfare",
+      "value": "NEARPOOR",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "nearpoor",
+      "question": "general-welfare",
+      "value": "PERMANENT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "nearpoor",
+      "question": "general-welfare",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "permanent",
+      "question": "general-welfare",
+      "value": "BENEFIT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "permanent",
+      "question": "general-welfare",
+      "value": "VETERAN",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "permanent",
+      "question": "general-welfare",
+      "value": "COMFORT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "permanent",
+      "question": "general-welfare",
+      "value": "ONE_PARENT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "permanent",
+      "question": "general-welfare",
+      "value": "NORTH",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "permanent",
+      "question": "general-welfare",
+      "value": "ELDER_SUPPORT",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "permanent",
+      "question": "general-welfare",
+      "value": "FACILITY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "permanent",
+      "question": "general-welfare",
+      "value": "OLDER_POOR",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "permanent",
+      "question": "general-welfare",
+      "value": "AUTHORITY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "permanent",
+      "question": "general-welfare",
+      "value": "NEARPOOR",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "permanent",
+      "question": "general-welfare",
+      "value": "PERMANENT",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "permanent",
+      "question": "general-welfare",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "deduction-birth",
+      "question": "past-contract",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "deduction-birth",
+      "question": "past-contract",
+      "value": "ONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "deduction-birth",
+      "question": "past-contract",
+      "value": "THREE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "deduction-birth",
+      "question": "past-contract",
+      "value": "BIRTH",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "deduction-birth",
+      "question": "past-contract",
+      "value": "ELDER",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "deduction-birth",
+      "question": "past-contract",
+      "value": "DEATH",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "deduction-elder",
+      "question": "past-contract",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "deduction-elder",
+      "question": "past-contract",
+      "value": "ONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "deduction-elder",
+      "question": "past-contract",
+      "value": "THREE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "deduction-elder",
+      "question": "past-contract",
+      "value": "BIRTH",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "deduction-elder",
+      "question": "past-contract",
+      "value": "ELDER",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "deduction-elder",
+      "question": "past-contract",
+      "value": "DEATH",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "deduction-death",
+      "question": "past-contract",
+      "value": "NONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "deduction-death",
+      "question": "past-contract",
+      "value": "ONE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "deduction-death",
+      "question": "past-contract",
+      "value": "THREE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "deduction-death",
+      "question": "past-contract",
+      "value": "BIRTH",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "deduction-death",
+      "question": "past-contract",
+      "value": "ELDER",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "deduction-death",
+      "question": "past-contract",
+      "value": "DEATH",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "supply-form",
+      "question": "channel",
+      "value": "ONLINE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "supply-form",
+      "question": "channel",
+      "value": "VISIT_SELF",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "supply-form",
+      "question": "channel",
+      "value": "VISIT_SPOUSE",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "supply-form",
+      "question": "channel",
+      "value": "VISIT_PROXY",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "identity-self",
+      "question": "channel",
+      "value": "ONLINE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "identity-self",
+      "question": "channel",
+      "value": "VISIT_SELF",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "identity-self",
+      "question": "channel",
+      "value": "VISIT_SPOUSE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "identity-self",
+      "question": "channel",
+      "value": "VISIT_PROXY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "identity-spouse",
+      "question": "channel",
+      "value": "ONLINE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "identity-spouse",
+      "question": "channel",
+      "value": "VISIT_SELF",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "identity-spouse",
+      "question": "channel",
+      "value": "VISIT_SPOUSE",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "identity-spouse",
+      "question": "channel",
+      "value": "VISIT_PROXY",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "identity-proxy",
+      "question": "channel",
+      "value": "ONLINE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "identity-proxy",
+      "question": "channel",
+      "value": "VISIT_SELF",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "identity-proxy",
+      "question": "channel",
+      "value": "VISIT_SPOUSE",
+      "expected": false,
+      "visible": false
+    },
+    {
+      "document": "identity-proxy",
+      "question": "channel",
+      "value": "VISIT_PROXY",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "extra-proof",
+      "question": "extra-proof",
+      "value": "YES",
+      "expected": true,
+      "visible": true
+    },
+    {
+      "document": "extra-proof",
+      "question": "extra-proof",
+      "value": "NO",
+      "expected": false,
+      "visible": false
+    }
+  ],
+  "supportRows": [
+    {
+      "label": "지원 대상",
+      "text": "무주택 세대의 성년자와 공고의 미성년 세대주 예외 대상자가 신청해요."
+    },
+    {
+      "label": "지원 내용",
+      "text": "증평송산5의 29·37·46㎡ 국민임대 예비입주자를 모집하며, 이번 모집은 소득·총자산 제한 없이 자동차 기준을 적용해요. 주거약자용은 29·46㎡로 따로 모집해요."
+    }
+  ],
+  "qualificationRows": [
+    {
+      "label": "신청 자격",
+      "text": "무주택 세대의 성년자와 공고의 미성년 세대주 예외 대상자가 신청해요."
+    },
+    {
+      "label": "선정 순위",
+      "text": "선정 기준은 조건 탭과 공식 공고에서 확인해요."
+    }
+  ],
+  "branchFailures": [],
+  "failedPageLinks": [],
+  "documentFailures": []
+}

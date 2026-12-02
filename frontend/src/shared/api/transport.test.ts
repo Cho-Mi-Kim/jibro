@@ -150,6 +150,25 @@ describe('실제 서버 API 전송', () => {
         expect(fetch.mock.calls[0][1].signal).toBeInstanceOf(AbortSignal);
         expect(fetch.mock.calls[1][1].signal).toBeUndefined();
     });
+
+    it('사람 확인 요청만 제한 시간 뒤 재시도 가능하게 하고 토큰을 자동 재전송하지 않는다', async () => {
+        const timeout = vi.spyOn(AbortSignal, 'timeout');
+        const fetch = vi
+            .fn()
+            .mockResolvedValueOnce(Response.json({ token: 'csrf' }))
+            .mockRejectedValueOnce(new DOMException('timeout', 'TimeoutError'));
+        vi.stubGlobal('fetch', fetch);
+        try {
+            await expect(
+                call('/security/visitor', 'POST', { token: 'single-use' }),
+            ).rejects.toThrow('서버 응답이 지연');
+            expect(timeout).toHaveBeenLastCalledWith(15000);
+            expect(fetch.mock.calls[1][1].signal).toBeInstanceOf(AbortSignal);
+            expect(fetch).toHaveBeenCalledTimes(2);
+        } finally {
+            timeout.mockRestore();
+        }
+    });
     it('로그인 복귀 경로가 외부 사이트를 가리키지 않는다', () => {
         expect(safeReturn('https://example.com')).toBe('/preparations');
         expect(safeReturn('//example.com')).toBe('/preparations');

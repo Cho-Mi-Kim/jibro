@@ -74,7 +74,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/v1/health", "/api/v1/auth/csrf", "/api/v1/auth/providers", "/api/v1/meta", "/api/v1/auth/mail-mode", "/api/v1/notices/**", "/api/v1/guides").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/trial", "/api/v1/auth/signup", "/api/v1/auth/login", "/api/v1/auth/refresh", "/api/v1/auth/logout", "/api/v1/auth/reset/request", "/api/v1/auth/reset/complete", "/api/v1/auth/verify").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/notices/*/check-once").permitAll()
-                        .requestMatchers("/api/v1/member/verify", "/api/v1/member/closure/**", "/api/v1/member/password", "/api/v1/member/channels", "/api/v1/member/channels/**", "/api/v1/member/connections", "/api/v1/member/connections/**").hasAnyRole("USER", "ADMIN")
+                        .requestMatchers("/api/v1/member/regions", "/api/v1/member/verify", "/api/v1/member/closure/**", "/api/v1/member/password", "/api/v1/member/channels", "/api/v1/member/channels/**", "/api/v1/member/connections", "/api/v1/member/connections/**").hasAnyRole("USER", "ADMIN")
                         .requestMatchers("/api/v1/admin/**").hasRole("ADMIN").anyRequest().authenticated())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .csrf(c -> c.csrfTokenRepository(csrf))

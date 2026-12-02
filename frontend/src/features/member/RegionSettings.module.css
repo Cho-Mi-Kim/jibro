@@ -1,0 +1,109 @@
+.panel,
+.dialog {
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    color: var(--ink);
+}
+.panel {
+    margin-bottom: 1rem;
+}
+.dialog {
+    width: min(100% - 2rem, 520px);
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+}
+.dialog::backdrop {
+    background: rgb(0 0 0 / 40%);
+}
+.dialog h2,
+.panel h2 {
+    margin-top: 0;
+}
+.hint {
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+.choices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0;
+    border: 0;
+    margin: 1rem 0;
+    min-width: 0;
+}
+.choices legend {
+    padding: 0 0 0.75rem;
+    font-weight: 600;
+}
+.choices label {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 44px;
+    padding: 0.25rem 0.125rem;
+    margin: 0;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    cursor: pointer;
+    font-size: 0.875rem;
+}
+.choices label:has(:checked) {
+    border-color: var(--brand);
+    background: var(--brand-soft, var(--surface));
+}
+.choices input {
+    margin: 0;
+    width: 1rem;
+    height: 1rem;
+    min-height: 0;
+    flex-shrink: 0;
+}
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+.alertChoice {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+}
+.alertChoice label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    margin: 0;
+    font-weight: 600;
+    cursor: pointer;
+}
+.alertChoice input {
+    width: 1.125rem;
+    height: 1.125rem;
+    min-height: 0;
+    margin: 0;
+    flex-shrink: 0;
+}
+.alertChoice p {
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+.actions button {
+    flex: 1 1 120px;
+    min-width: 0;
+    width: auto;
+}
+@media (min-width: 768px) {
+    .panel .choices {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}

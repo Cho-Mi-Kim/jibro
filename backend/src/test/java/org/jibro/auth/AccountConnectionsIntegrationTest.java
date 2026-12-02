@@ -292,6 +292,28 @@ class AccountConnectionsIntegrationTest {
     }
 
     @Test
+    void normalOAuthPersistenceComesFromStateBoundStartNotCallbackParameters() throws Exception {
+        String subject = "persist-" + UUID.randomUUID();
+        for (boolean keep : List.of(false, true)) {
+            var flow = flow();
+            var start = new MockHttpServletRequest("GET", "/oauth2/authorization/google");
+            start.setServletPath("/oauth2/authorization/google");
+            start.setParameter("keepSignedIn", Boolean.toString(keep));
+            var authorization = flow.resolve(start);
+            flow.saveAuthorizationRequest(authorization, start, new MockHttpServletResponse());
+            var callback = new MockHttpServletRequest();
+            callback.setSession((MockHttpSession) start.getSession());
+            callback.setParameter("state", authorization.getState());
+            callback.setParameter("keepSignedIn", Boolean.toString(!keep));
+            assertNotNull(flow.removeAuthorizationRequest(callback, new MockHttpServletResponse()));
+            assertEquals(keep, ConnectionOAuthFlow.persistent(callback));
+            var response = new MockHttpServletResponse();
+            handler().onAuthenticationSuccess(callback, response, oauthToken("google", subject));
+            assertEquals(keep ? 604800 : -1, response.getCookie("jibro_refresh").getMaxAge());
+        }
+    }
+
+    @Test
     void configuredProviderCallbackCannotBeChangedByRequestHost() throws Exception {
         for (String provider : List.of("google", "kakao")) {
             var response = mvc.perform(get("/oauth2/authorization/" + provider)

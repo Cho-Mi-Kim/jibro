@@ -193,6 +193,167 @@ class AutomaticFollowupPublicationIntegrationTest {
     }
 
     @Test
+    void parserUpgradeInvalidatesUnchangedPartialItemsUntilFreshVerification() {
+        var notice = notices.entity(id);
+        notice.startDate = start;
+        notice.endDate = end;
+        clear();
+        var section = new org.jibro.notice.source.NoticeSourceInformationModels.Section("verified-registry",
+                org.jibro.notice.source.NoticeSourceInformationModels.Area.DOCUMENT, "주민등록등본", "모든 신청자가 제출해요.", content.evidence());
+        var sections = List.of(section);
+        var job = claim();
+        var primary = queue.primary(job).orElseThrow();
+        var receipt = queue.stage(job, primary, "c".repeat(64), Instant.now(),
+                json.writeValueAsString(Map.of("confirmedItems", sections)), new Decision("ITEMS", null, null, null, List.of()));
+        assertEquals("ITEMS", publication.publish(receipt).state());
+        due();
+        assertEquals("UNCHANGED", publication.publish(stage(claim(), "c", Decision.unchanged())).state());
+        assertEquals(sections, information.get(id).confirmedItems());
+
+        db.update("UPDATE notice_extraction SET parser_policy='legacy' WHERE id=?", extractionId);
+        assertTrue(information.get(id).confirmedItems().isEmpty());
+        assertTrue(queue.completedPreview(id, extractionId, primary.snapshot().fingerprint()).isEmpty());
+        due();
+        var next = claim();
+        assertTrue(queue.primary(next).isEmpty(), "an unchanged receipt cannot revive an older parser result");
+        var fresh = extraction.enqueue(id, false);
+        UUID freshId = UUID.fromString(fresh.id());
+        db.update("UPDATE notice_extraction SET created_at=clock_timestamp()+interval '1 second' WHERE id=?", freshId);
+        extraction.finish(extraction.claim(id), primary.snapshot().draft().sources(), "READY", "새 판독 완료");
+        var current = queue.primary(next).orElseThrow();
+        assertEquals(fresh.id(), current.snapshot().draft().id());
+        assertTrue(information.get(id).confirmedItems().isEmpty(), "re-extraction alone does not certify the old items");
+        var renewed = queue.stage(next, current, "d".repeat(64), Instant.now(),
+                json.writeValueAsString(Map.of("confirmedItems", sections)), new Decision("ITEMS", null, null, null, List.of()));
+        assertEquals("ITEMS", publication.publish(renewed).state());
+        assertEquals(sections, information.get(id).confirmedItems());
+        due();
+        assertEquals("UNCHANGED", publication.publish(stage(claim(), "d", Decision.unchanged())).state());
+        assertEquals(sections, information.get(id).confirmedItems());
+        assertFalse(notices.notice(id).canStart(), "verified excerpts do not establish a complete personal checklist");
+    }
+
+    @Test
+    void legacyParserCannotReuseAnExactAutomaticPublicationAndOldPolicyCannotSkipReview() {
+        assertEquals("PASS", publish().state());
+        due();
+        var job = claim();
+        assertTrue(queue.primary(job).isPresent());
+        db.update("UPDATE notice_extraction SET parser_policy='legacy' WHERE id=?", extractionId);
+        assertTrue(queue.primary(job).isEmpty());
+        db.update("UPDATE notice_followup_queue SET last_policy='official-followup-v7-reading-failures' WHERE notice_id=?", id);
+        assertFalse(queue.sameBundle(job, "c".repeat(64)));
+        assertTrue(queue.previousCoverage(job, "c".repeat(64)).isEmpty());
+    }
+
+    @Test
+    void rereadingTheSameRevisionRetainsThePriorGuideAndDetectsMissingItemsWithoutSelfReference() {
+        assertEquals("PASS", publish().state());
+        int priorRevision = notices.entity(id).revision;
+        assertTrue(queue.priorGuides(id).isEmpty());
+        var fresh = extraction.enqueue(id, true);
+        UUID freshId = UUID.fromString(fresh.id());
+        db.update("UPDATE notice_extraction SET created_at=clock_timestamp()+interval '1 second' WHERE id=?", freshId);
+        extraction.finish(extraction.claim(id), List.of(source("원문 전체 자격과 서류 및 일정")), "READY", "다시 판독 완료");
+        // Production finishes extraction in a later transaction; this test holds one transaction.
+        db.update("UPDATE notice_extraction SET finished_at=clock_timestamp() WHERE id=?", freshId);
+        var prior = queue.priorGuides(id);
+        assertEquals(1, prior.size());
+        assertEquals(priorRevision, prior.get(0).revision());
+        assertEquals(content.questions(), prior.get(0).guide().questions());
+        assertEquals(content.documents(), prior.get(0).guide().documents());
+        String priorToken = FollowupReviewRepository.priorToken(prior);
+        var missingItems = new Content(content.summary(), content.evidence(), content.attachments(),
+                List.of(content.questions().get(0)), List.of(content.documents().get(0)), content.schedules());
+        var comparison = new org.jibro.collection.review.PreparationItemComparison(evidence.snapshot(freshId).draft(), missingItems, List.of());
+        comparison.compare(prior.get(0), Optional.empty());
+        assertTrue(comparison.requiresScopedPublication());
+        assertTrue(comparison.coverage().comparisons().stream().anyMatch(check -> check.id().equals("income") && check.state().equals("RECHECK")));
+        assertTrue(comparison.coverage().comparisons().stream().anyMatch(check -> check.id().equals("income-proof") && check.state().equals("RECHECK")));
+
+        var revised = new Content(content.summary() + " 재검증 완료.", content.evidence(), content.attachments(),
+                content.questions(), content.documents(), content.schedules());
+        var job = claim();
+        var receipt = queue.stage(job, queue.primary(job).orElseThrow(), "d".repeat(64), Instant.now(),
+                json.writeValueAsString(Map.of("priorGuideToken", priorToken)), Decision.ready(revised, start, end));
+        assertEquals("PASS", publication.publish(receipt).state());
+        assertEquals(priorToken, FollowupReviewRepository.priorToken(queue.priorGuides(id)), "publication must not become its own baseline");
+        due();
+        assertEquals("UNCHANGED", publication.publish(stage(claim(), "d", Decision.unchanged())).state());
+        assertEquals(priorToken, FollowupReviewRepository.priorToken(queue.priorGuides(id)));
+    }
+
+    @Test
+    void policyAndCompletedExtractionEachAllowOnlyOneAttemptBeforeBackoffResumes() {
+        var first = claim();
+        queue.defer(first, "SOURCE_UNREAD");
+        assertTrue(queue.claim(id).isEmpty());
+        db.update("UPDATE automatic_followup_review SET policy='official-followup-v7-reading-failures' WHERE id=?", first.runId());
+        var policyAttempt = claim();
+        assertTrue(queue.claim(id).isEmpty(), "an active worker still owns the lease");
+        queue.defer(policyAttempt, "SOURCE_STILL_UNREAD");
+        assertTrue(queue.claim(id).isEmpty(), "a policy upgrade cannot reset the backoff after every failure");
+
+        var fresh = extraction.enqueue(id, true);
+        UUID freshId = UUID.fromString(fresh.id());
+        db.update("UPDATE notice_extraction SET created_at=clock_timestamp()+interval '1 second' WHERE id=?", freshId);
+        assertTrue(queue.claim(id).isEmpty(), "a queued extraction is not new verified evidence");
+        extraction.finish(extraction.claim(id), List.of(source("추가 판독 내용")), "READY", "새 판독 완료");
+        db.update("UPDATE notice_extraction SET finished_at=clock_timestamp() WHERE id=?", freshId);
+        var evidenceAttempt = claim();
+        assertEquals(fresh.id(), queue.primary(evidenceAttempt).orElseThrow().snapshot().draft().id());
+        queue.defer(evidenceAttempt, "UNRESOLVED_SCOPE");
+        assertTrue(queue.claim(id).isEmpty(), "the finished extraction event is consumed by the new attempt");
+    }
+
+    @Test
+    void policyUpgradeWaitsForLatestCurrentParserToFinishBeforeBypassingBackoff() {
+        var previous = claim();
+        queue.defer(previous, "PRIMARY_EXTRACTION_PENDING");
+        db.update("UPDATE automatic_followup_review SET policy='official-followup-v7-reading-failures' WHERE id=?", previous.runId());
+        db.update("UPDATE notice_extraction SET parser_policy='legacy' WHERE id=?", extractionId);
+        assertTrue(queue.claim(id).isEmpty(), "legacy terminal evidence cannot trigger the policy shortcut");
+        var fresh = extraction.enqueue(id, false);
+        UUID freshId = UUID.fromString(fresh.id());
+        db.update("UPDATE notice_extraction SET created_at=clock_timestamp()+interval '1 second' WHERE id=?", freshId);
+        assertTrue(queue.claim(id).isEmpty(), "a queued current-parser extraction must finish first");
+        var extracting = extraction.claim(id);
+        assertTrue(queue.claim(id).isEmpty(), "running extraction also keeps the review backoff");
+        extraction.finish(extracting, List.of(source("새로 판독한 공식 원문")), "READY", "새 판독 완료");
+        db.update("UPDATE notice_extraction SET finished_at=clock_timestamp() WHERE id=?", freshId);
+        var resumed = claim();
+        assertEquals(fresh.id(), queue.primary(resumed).orElseThrow().snapshot().draft().id());
+        queue.defer(resumed, "UNRESOLVED_SCOPE");
+        assertTrue(queue.claim(id).isEmpty(), "the successful wakeup consumes the policy and extraction events");
+    }
+
+    @Test
+    void completedCurrentEvidenceHasPriorityOverOlderDueExtractionWork() {
+        var previous = claim();
+        queue.defer(previous, "SOURCE_UNREAD");
+        db.update("UPDATE automatic_followup_review SET policy='official-followup-v7-reading-failures' WHERE id=?", previous.runId());
+        db.update("UPDATE notice_followup_queue SET next_check_at=clock_timestamp()+interval '6 hours' WHERE notice_id=?", id);
+
+        String pendingUrl = "https://apply.lh.or.kr/detail.do?id=" + UUID.randomUUID();
+        UUID pending = notices.importSource(new LhNoticeClient.Item(LhNoticeClient.sourceKey(pendingUrl), "판독 대기 공고",
+                "서울", "청년 매입임대", pendingUrl, LocalDate.now(), "f".repeat(64)));
+        assertTrue(automatic.basic(pending));
+        entities.flush();
+        String queuedExtraction = extraction.enqueue(pending, false).id();
+        db.update("INSERT INTO notice_followup_queue(notice_id,next_check_at) VALUES(?,clock_timestamp()-interval '7 days')", pending);
+
+        var ready = queue.claim().orElseThrow();
+        assertEquals(id, ready.noticeId(), "ready evidence wins even when pending extraction work has an older due date");
+        assertTrue(queue.primary(ready).isPresent());
+        queue.defer(ready, "UNRESOLVED_SCOPE");
+        assertTrue(queue.claim(id).isEmpty());
+        var waiting = queue.claim().orElseThrow();
+        assertEquals(pending, waiting.noticeId(), "ordinary due work may still enqueue or await its primary extraction");
+        assertTrue(queue.primary(waiting).isEmpty());
+        assertEquals(queuedExtraction, extraction.enqueue(pending, false).id());
+    }
+
+    @Test
     void intakeDecisionChangesOnlySchedulesAndRejectsAlreadyEndedResults() {
         assertTrue(publish().changed());
         due();
@@ -568,6 +729,27 @@ class AutomaticFollowupPublicationIntegrationTest {
         assertTrue(queue.primary(job).isPresent());
         db.update("UPDATE automatic_notice_review SET content_fingerprint=NULL WHERE notice_id=? AND phase='GUIDANCE'", id);
         assertTrue(queue.primary(job).isEmpty(), "old unaudited legacy content requires fresh extraction");
+    }
+
+    @Test
+    void historicalLegacyEvidenceRemainsComparableButCannotAuthorizeCurrentPublication() {
+        String oldToken = db.queryForObject("""
+                SELECT encode(sha256(convert_to(jsonb_build_object('sources',e.sources,'status',e.status,
+                    'checkedAt',extract(epoch FROM e.finished_at))::text,'UTF8')),'hex')
+                FROM notice_extraction e WHERE e.id=?
+                """, String.class, extractionId);
+        var prior = new FollowupReviewRepository.PriorGuide(id, notices.entity(id).revision, content,
+                extractionId, oldToken, "historical-content", List.of());
+        assertTrue(queue.verifiedPrior(prior).isEmpty(), "a current parser result cannot present a pre-policy audit token");
+
+        db.update("UPDATE notice_extraction SET parser_policy='legacy' WHERE id=?", extractionId);
+        assertEquals(extractionId.toString(), queue.verifiedPrior(prior).orElseThrow().id());
+        assertFalse(evidence.matchesCurrentEvidence(id, prior.revision(), extractionId, oldToken));
+        assertFalse(evidence.matchesCurrentEvidence(id, prior.revision(), extractionId, evidence.snapshot(extractionId).fingerprint()));
+        assertTrue(queue.primary(claim()).isEmpty(), "historical compatibility does not bypass the current parser gate");
+
+        db.update("UPDATE notice_extraction SET sources=?::jsonb WHERE id=?", json.writeValueAsString(List.of(source("변경된 공식 원문"))), extractionId);
+        assertTrue(queue.verifiedPrior(prior).isEmpty(), "a changed historical extraction must not inherit its old audit");
     }
 
     @Test

@@ -24,7 +24,7 @@ export function AlertSettingsControl({
                 type="button"
                 aria-label="알림 설정"
                 aria-haspopup="dialog"
-                className={className ?? s.settingsTrigger}
+                className={className ?? (children ? s.link : s.settingsTrigger)}
                 onClick={() => {
                     setOpen(true);
                     dialog.current?.showModal();
@@ -53,7 +53,9 @@ export function AlertSettingsControl({
                         (loading ? (
                             <State loading />
                         ) : user ? (
-                            <SettingsContent />
+                            <SettingsContent
+                                close={() => dialog.current?.close()}
+                            />
                         ) : (
                             <>
                                 <p>로그인이 필요합니다.</p>
@@ -76,7 +78,7 @@ export function AlertSettingsControl({
     );
 }
 
-function SettingsContent() {
+function SettingsContent({ close }: { close: () => void }) {
     const { user } = useSession();
     const client = useQueryClient();
     const queryKey = ['alerts', user?.id];
@@ -99,6 +101,16 @@ function SettingsContent() {
                         pending={save.isPending}
                         save={(value) => save.mutate(value)}
                     />
+                    {!user?.trial && (
+                        <p>
+                            {user?.preferredRegions?.length
+                                ? `${user.preferredRegions.join('·')} 및 전국 모집의 새 공고도 알려드려요.`
+                                : '관심 지역을 설정하면 해당 지역과 전국 모집의 새 공고도 알려드려요.'}{' '}
+                            <Link to="/settings" onClick={close}>
+                                관심 지역 설정
+                            </Link>
+                        </p>
+                    )}
                     {save.error && <p role="alert">{save.error.message}</p>}
                     {save.isSuccess && (
                         <p role="status">알림 설정을 저장했습니다.</p>
@@ -135,8 +147,12 @@ function Preferences({
                         setValue({ ...value, enabled: e.target.checked })
                     }
                 />
-                관심 공고의 변경 소식을 받습니다
+                공고 알림 받기
             </label>
+            <p>
+                새 공고와 준비·관심 공고의 변경 사항, 다가오는 일정을 알림함에서
+                확인해요.
+            </p>
             <label className={s.field}>
                 일정 사전 알림
                 <select

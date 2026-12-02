@@ -20,17 +20,18 @@ public class LoginSessions {
     }
 
     @Transactional
-    public UUID create(UUID user) {
+    public UUID create(UUID user, boolean persistent) {
         UUID id = UUID.randomUUID();
-        repository.insert(id, user, expiresAt());
+        repository.insert(id, user, expiresAt(), persistent);
         return id;
     }
 
     @Transactional
-    public void renew(UUID user, UUID id) {
+    public boolean renew(UUID user, UUID id) {
         if (id == null || !repository.lockActiveSession(user, id))
             throw unauthorized();
         repository.extendExpiry(id, expiresAt());
+        return repository.persistent(id);
     }
 
     @Transactional

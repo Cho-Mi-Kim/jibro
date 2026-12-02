@@ -61,8 +61,8 @@ public class AutomaticFollowupPublicationService {
         var staged = stored.get();
         var job = staged.job();
         if (!reviews.active(job) || !reviews.current(job) || !reviews.primaryMatches(job, staged.primary())
-            || staged.checkedAt().isBefore(Instant.now().minusSeconds(FollowupReviewRepository.VERIFICATION_TTL_SECONDS))
-            || staged.checkedAt().isAfter(Instant.now().plusSeconds(5))) {
+                || staged.checkedAt().isBefore(Instant.now().minusSeconds(FollowupReviewRepository.VERIFICATION_TTL_SECONDS))
+                || staged.checkedAt().isAfter(Instant.now().plusSeconds(5))) {
             reviews.unsuccessful(job, "SUPERSEDED", "FOLLOWUP_EVIDENCE_OR_NOTICE_CHANGED");
             return new Outcome("SUPERSEDED", false, n.revision);
         }
@@ -81,10 +81,11 @@ public class AutomaticFollowupPublicationService {
             return new Outcome("FAILED", false, n.revision);
         }
         if (decision.state().equals("ITEMS")) {
-            var status = ApplicationPeriod.status(n.startDate, n.endDate, new ApplicationPeriod.Window(n.applicationStartAt, n.applicationEndAt), Instant.now());
+            var status = ApplicationPeriod.status(n.startDate, n.endDate, new ApplicationPeriod.Window(n.applicationStartAt, n.applicationEndAt), Instant.now(),
+                    OpenEndedApplication.confirmed(json.readValue(n.content, Content.class).schedules()));
             boolean scopeChange = sources.path("scopedCorrection").asBoolean(false) && "PASS".equals(n.guideReview);
             if (!java.util.Set.of("OPEN", "UPCOMING").contains(status) || !scopeChange && !"HOLD".equals(n.guideReview)
-                || json.readTree(staged.sourcesJson()).path("confirmedItems").isEmpty()) {
+                    || json.readTree(staged.sourcesJson()).path("confirmedItems").isEmpty()) {
                 reviews.unsuccessful(job, "SUPERSEDED", "VERIFIED_ITEMS_INELIGIBLE");
                 return new Outcome("SUPERSEDED", false, n.revision);
             }
@@ -136,10 +137,10 @@ public class AutomaticFollowupPublicationService {
         try {
             validation.validateContent(content);
             if (content.applicationClosure() != null || !decision.blockers().isEmpty()
-                || content.questions().isEmpty() || content.documents().isEmpty()
-                || decision.startDate() == null || decision.endDate() == null || decision.startDate().isAfter(decision.endDate())
-                || !AutomaticPublicationService.containsBoundary(content, decision.startDate(), false)
-                || !AutomaticPublicationService.containsBoundary(content, decision.endDate(), true))
+                    || content.questions().isEmpty() || content.documents().isEmpty()
+                    || decision.startDate() == null || decision.endDate() == null || decision.startDate().isAfter(decision.endDate())
+                    || !AutomaticPublicationService.containsBoundary(content, decision.startDate(), false)
+                    || !AutomaticPublicationService.containsBoundary(content, decision.endDate(), true))
                 throw new IllegalArgumentException();
             timing = ApplicationPeriod.resolve(decision.startDate(), decision.endDate(), content.schedules());
             if (timing.startsAt() != null && timing.endsAt() != null && timing.startsAt().isAfter(timing.endsAt()))
@@ -153,8 +154,8 @@ public class AutomaticFollowupPublicationService {
             return new Outcome("SUPERSEDED", false, n.revision);
         }
         boolean unchanged = json.readValue(n.content, Content.class).equals(content)
-            && Objects.equals(n.startDate, decision.startDate()) && Objects.equals(n.endDate, decision.endDate())
-            && n.guideReview.equals("PASS") && !n.changeReview;
+                && Objects.equals(n.startDate, decision.startDate()) && Objects.equals(n.endDate, decision.endDate())
+                && n.guideReview.equals("PASS") && !n.changeReview;
         if (unchanged) {
             reviews.completed(staged, "UNCHANGED", n.revision, job.contentFingerprint(), "UNCHANGED_COMPILED_GUIDANCE");
             return new Outcome("UNCHANGED", false, n.revision);
@@ -169,7 +170,7 @@ public class AutomaticFollowupPublicationService {
         n.guideCheckedAt = Instant.now();
         n.changeReview = false;
         n.reason = outcome.equals("PARTIAL") ? "자동 후속 자료 대조 · 일부 항목은 확인 필요로 남겼습니다."
-            : "자동 후속 자료 대조 · 확인된 조건·서류·일정을 제공합니다.";
+                : "자동 후속 자료 대조 · 확인된 조건·서류·일정을 제공합니다.";
         n.revision++;
         n.version++;
         notices.saveAndFlush(n);
@@ -184,7 +185,7 @@ public class AutomaticFollowupPublicationService {
         var start = decision.startDate();
         var end = decision.endDate();
         if (intake.isEmpty() || start != null && end != null && start.isAfter(end)
-            || AutomaticReviewEligibility.closed(start, end, intake, Instant.now())) {
+                || AutomaticReviewEligibility.closed(start, end, intake, Instant.now())) {
             reviews.unsuccessful(staged.job(), "SUPERSEDED", "APPLICATION_PERIOD_INELIGIBLE");
             return new Outcome("SUPERSEDED", false, n.revision);
         }
@@ -194,7 +195,7 @@ public class AutomaticFollowupPublicationService {
         validation.validateContent(content);
         var timing = ApplicationPeriod.resolve(start, end, content.schedules());
         boolean changed = scope || !before.equals(content) || !Objects.equals(start, n.startDate) || !Objects.equals(end, n.endDate)
-            || !Objects.equals(n.applicationStartAt, timing.startsAt()) || !Objects.equals(n.applicationEndAt, timing.endsAt());
+                || !Objects.equals(n.applicationStartAt, timing.startsAt()) || !Objects.equals(n.applicationEndAt, timing.endsAt());
         if (changed) {
             if (scope) markScoped(n);
             n.content = json.writeValueAsString(content);

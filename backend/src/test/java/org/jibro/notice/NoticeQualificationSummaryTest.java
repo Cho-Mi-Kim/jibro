@@ -93,7 +93,7 @@ class NoticeQualificationSummaryTest {
     @Test
     void viewPublishesOnlyReviewedNonClosedGuidanceWithoutMutatingStoredContent() {
         var json = JsonMapper.builder().build();
-        var service = new NoticeService(null, null, json, org.mockito.Mockito.mock(NoticeAuditRepository.class));
+        var service = new NoticeService(null, null, json, org.mockito.Mockito.mock(NoticeAuditRepository.class), org.mockito.Mockito.mock(org.jibro.notice.station.StationAccessRepository.class));
         var entity = new NoticeEntity();
         entity.id = UUID.randomUUID();
         entity.title = "테스트 공고";

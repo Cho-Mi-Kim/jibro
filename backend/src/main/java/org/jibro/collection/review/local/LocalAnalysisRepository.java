@@ -2,6 +2,8 @@ package org.jibro.collection.review.local;
 
 import java.util.*;
 
+import org.jibro.collection.extraction.ExtractionStore;
+import org.jibro.notice.AutomaticReviewRepository;
 import org.jibro.notice.AutomaticReviewRepository.ExtractionSnapshot;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -16,9 +18,10 @@ import tools.jackson.databind.JsonNode;
 public class LocalAnalysisRepository {
     private static final String CURRENT = """
             e.notice_id=n.id AND e.source_revision=n.revision AND e.status IN ('READY','PARTIAL','FAILED') AND e.finished_at IS NOT NULL
+            AND e.source_fingerprint IS NOT DISTINCT FROM n.source_fingerprint AND e.parser_policy='%s'
             AND e.id=(SELECT x.id FROM notice_extraction x WHERE x.notice_id=n.id AND x.source_revision=n.revision ORDER BY x.created_at DESC,x.id DESC LIMIT 1)
-            AND encode(sha256(convert_to(jsonb_build_object('sources',e.sources,'status',e.status,'checkedAt',extract(epoch FROM e.finished_at))::text,'UTF8')),'hex')=a.extraction_fingerprint
-            """;
+            AND %s=a.extraction_fingerprint
+            """.formatted(ExtractionStore.POLICY, AutomaticReviewRepository.EVIDENCE_TOKEN_SQL);
     private static final String ELIGIBLE = """
             n.source_key LIKE 'LH:%' AND n.collected_at IS NOT NULL AND n.source_fingerprint IS NOT NULL
             AND n.basic_review='PASS' AND n.guide_review='HOLD' AND n.lifecycle_state='NORMAL' AND NOT n.automatic_review_blocked
@@ -65,15 +68,16 @@ public class LocalAnalysisRepository {
         return db.queryForList("""
                 SELECT e.id FROM notice_extraction e JOIN notice n ON n.id=e.notice_id
                 WHERE e.source_revision=n.revision AND e.status IN ('READY','PARTIAL','FAILED') AND e.finished_at IS NOT NULL
+                AND e.source_fingerprint IS NOT DISTINCT FROM n.source_fingerprint AND e.parser_policy=?
                 AND e.id=(SELECT x.id FROM notice_extraction x WHERE x.notice_id=n.id AND x.source_revision=n.revision ORDER BY x.created_at DESC,x.id DESC LIMIT 1)
                 AND n.source_key LIKE 'LH:%%' AND n.collected_at IS NOT NULL AND NOT n.automatic_review_blocked
                 AND n.basic_review='PASS' AND n.guide_review='HOLD' AND n.lifecycle_state='NORMAL'
                 AND NOT EXISTS(SELECT 1 FROM review_audit r WHERE r.notice_id=n.id)
                 AND NOT EXISTS(SELECT 1 FROM notice_local_analysis a WHERE a.extraction_id=e.id AND a.policy=?
-                  AND a.extraction_fingerprint=encode(sha256(convert_to(jsonb_build_object('sources',e.sources,'status',e.status,'checkedAt',extract(epoch FROM e.finished_at))::text,'UTF8')),'hex'))
+                  AND a.extraction_fingerprint=%s)
                 AND %s
                 ORDER BY e.finished_at,e.id LIMIT 3
-                """.formatted(org.jibro.notice.AutomaticReviewEligibility.NOT_CLOSED_SQL), UUID.class, policy);
+                """.formatted(AutomaticReviewRepository.EVIDENCE_TOKEN_SQL, org.jibro.notice.AutomaticReviewEligibility.NOT_CLOSED_SQL), UUID.class, ExtractionStore.POLICY, policy);
     }
 
     public boolean current(Entry entry) {

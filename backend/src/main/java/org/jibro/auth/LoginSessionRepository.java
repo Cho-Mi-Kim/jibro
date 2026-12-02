@@ -15,8 +15,12 @@ public class LoginSessionRepository {
         this.db = db;
     }
 
-    void insert(UUID id, UUID user, Instant expiresAt) {
-        db.update("INSERT INTO auth_session(id,user_id,expires_at) VALUES (?,?,?)", id, user, Timestamp.from(expiresAt));
+    void insert(UUID id, UUID user, Instant expiresAt, boolean persistent) {
+        db.update("INSERT INTO auth_session(id,user_id,expires_at,persistent) VALUES (?,?,?,?)", id, user, Timestamp.from(expiresAt), persistent);
+    }
+
+    boolean persistent(UUID id) {
+        return Boolean.TRUE.equals(db.queryForObject("SELECT persistent FROM auth_session WHERE id=?", Boolean.class, id));
     }
 
     boolean lockActiveSession(UUID user, UUID id) {

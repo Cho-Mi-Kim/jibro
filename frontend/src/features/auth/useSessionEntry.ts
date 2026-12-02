@@ -4,7 +4,12 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
 import { api } from '../housing/api';
 
-type Credentials = { name: string; email: string; password: string };
+type Credentials = {
+    name: string;
+    email: string;
+    password: string;
+    keepSignedIn?: boolean;
+};
 
 export function useSessionEntry(destination: string, signup = false) {
     const client = useQueryClient();
@@ -15,7 +20,11 @@ export function useSessionEntry(destination: string, signup = false) {
             if (entry === 'trial') return api.startTrial();
             if (signup)
                 await api.signup(entry.name, entry.email, entry.password);
-            return api.login(entry.email, entry.password);
+            return api.login(
+                entry.email,
+                entry.password,
+                entry.keepSignedIn ?? false,
+            );
         },
         onSuccess: async (user) => {
             await client.cancelQueries();

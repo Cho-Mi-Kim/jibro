@@ -13,7 +13,7 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public class AccountRepository {
-    record Profile(String name, String email, String region, boolean verified, boolean passwordLogin) {
+    record Profile(String name, String email, boolean verified, boolean passwordLogin) {
     }
 
     record PasswordCredential(String hash) {
@@ -26,12 +26,23 @@ public class AccountRepository {
     }
 
     Optional<Profile> findProfile(UUID id) {
-        return db.query("SELECT name,CASE WHEN trial_expires_at IS NULL THEN email ELSE '' END,interest_region,email_verified,password_hash IS NOT NULL FROM app_user WHERE id=? AND NOT disabled",
-                (r, i) -> new Profile(r.getString(1), r.getString(2), r.getString(3), r.getBoolean(4), r.getBoolean(5)), id).stream().findFirst();
+        return db.query("SELECT name,CASE WHEN trial_expires_at IS NULL THEN email ELSE '' END,email_verified,password_hash IS NOT NULL FROM app_user WHERE id=? AND NOT disabled",
+                (r, i) -> new Profile(r.getString(1), r.getString(2), r.getBoolean(3), r.getBoolean(4)), id).stream().findFirst();
     }
 
-    void updateProfile(UUID id, String name, String region) {
-        db.update("UPDATE app_user SET name=?,interest_region=? WHERE id=? AND NOT disabled", name, region, id);
+    void updateProfile(UUID id, String name) {
+        db.update("UPDATE app_user SET name=? WHERE id=? AND NOT disabled", name, id);
+    }
+
+    boolean updateRegions(UUID id, String regions) {
+        return db.update("""
+                UPDATE app_user SET regions_changed_at=CASE
+                    WHEN string_to_array(interest_region,',') @> string_to_array(?,',')
+                     AND string_to_array(interest_region,',') <@ string_to_array(?,',')
+                    THEN regions_changed_at ELSE clock_timestamp() END,
+                    interest_region=?,region_prompt_pending=false
+                WHERE id=? AND NOT disabled AND trial_expires_at IS NULL
+                """, regions, regions, regions, id) == 1;
     }
 
     void replacePasswordAndInvalidateCredentials(UUID id, String passwordHash) {

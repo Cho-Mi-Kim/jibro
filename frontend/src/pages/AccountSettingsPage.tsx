@@ -9,6 +9,7 @@ import { Button, Heading, State } from '../shared/ui/ui';
 import s from '../features/member/Controls.module.css';
 import { mailHint } from '../features/member/mailHint';
 import { AccountConnections } from '../features/auth/AccountConnections';
+import { RegionSettings } from '../features/member/RegionSettings';
 function ProfileEditor({
     profile,
     onSave,
@@ -16,13 +17,11 @@ function ProfileEditor({
     profile: Profile;
     onSave: (p: Profile) => void;
 }) {
-    const [name, setName] = useState(profile.name),
-        [region, setRegion] = useState(profile.region);
+    const [name, setName] = useState(profile.name);
     const save = useMutation({
-        mutationFn: () => memberApi.edit(name, region),
+        mutationFn: () => memberApi.edit(name),
         onSuccess: (saved) => {
             setName(saved.name);
-            setRegion(saved.region);
             onSave(saved);
         },
     });
@@ -43,14 +42,6 @@ function ProfileEditor({
                     minLength={2}
                     maxLength={30}
                     onChange={(e) => setName(e.target.value)}
-                />
-            </label>
-            <label className={s.field}>
-                관심 지역 (선택)
-                <input
-                    value={region}
-                    maxLength={50}
-                    onChange={(e) => setRegion(e.target.value)}
                 />
             </label>
             <Button disabled={save.isPending}>정보 저장</Button>
@@ -118,6 +109,7 @@ export function AccountSettingsPage() {
                             });
                         }}
                     />
+                    <RegionSettings />
                     <AccountConnections />
                     {!user?.trial && (
                         <section className={s.section}>

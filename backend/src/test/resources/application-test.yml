@@ -8,6 +8,8 @@ spring:
     locations: classpath:db/migration,classpath:db/test-migration
 
 app:
+  housing-supply:
+    enabled: false
   collection:
     supply-regions-enabled: false
     official-files-enabled: false

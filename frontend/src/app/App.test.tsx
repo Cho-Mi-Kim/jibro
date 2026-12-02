@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -20,8 +20,8 @@ vi.mock('../shared/api/transport', () => ({
     clearToken: vi.fn(),
     setToken: vi.fn(),
 }));
-function mount(path = '/') {
-    return render(
+async function mount(path = '/') {
+    const view = render(
         <QueryClientProvider
             client={
                 new QueryClient({
@@ -37,6 +37,12 @@ function mount(path = '/') {
             </MemoryRouter>
         </QueryClientProvider>,
     );
+    // Wait for real lazy route imports before timing assertions about page content.
+    // Cold module transforms under parallel test load are not an API/UI timeout.
+    await act(async () => {
+        await vi.dynamicImportSettled();
+    });
+    return view;
 }
 const elementScrollTo = Object.getOwnPropertyDescriptor(
     HTMLElement.prototype,
@@ -156,7 +162,7 @@ describe('사용자 준비 흐름', () => {
             evidence,
         }));
         await api.login('demo@example.invalid', 'demo');
-        mount('/notices/1/check/once');
+        await mount('/notices/1/check/once');
         await userEvent.click(
             await screen.findByRole('radio', {
                 name: '거주 조건을 확인했어요',
@@ -284,7 +290,7 @@ describe('사용자 준비 흐름', () => {
             method: 'ONLINE',
             work: 'NOT_MY_TYPE',
         });
-        let view = mount('/preparations/' + p.id + '/conditions');
+        let view = await mount('/preparations/' + p.id + '/conditions');
         await screen.findByText('내 답변에 맞춘 안내');
         expect(
             screen.queryByText('산업단지 추가 조건'),
@@ -317,7 +323,7 @@ describe('사용자 준비 흐름', () => {
             method: 'VISIT',
             work: 'UNKNOWN',
         });
-        view = mount('/preparations/' + p.id + '/documents');
+        view = await mount('/preparations/' + p.id + '/documents');
         expect(
             await screen.findByRole('button', {
                 name: '방문 신청 확인 서류',
@@ -361,7 +367,7 @@ describe('사용자 준비 흐름', () => {
             });
         const detail = vi.spyOn(api, 'notice').mockResolvedValue(notice);
         try {
-            mount('/notices');
+            await mount('/notices');
             await screen.findByRole('heading', {
                 name: '조건에 맞는 공고가 없어요',
             });
@@ -400,7 +406,7 @@ describe('사용자 준비 흐름', () => {
                 await api.login('demo@example.invalid', 'demo');
                 await api.start('1', 1);
             }
-            mount(path);
+            await mount(path);
             expect(await screen.findByText('접수 중')).toBeVisible();
             expect(
                 screen.queryByRole('button', { name: /^준비 안내/ }),
@@ -411,7 +417,7 @@ describe('사용자 준비 흐름', () => {
         await api.login('demo@example.invalid', 'demo');
         const notice = notices.find((item) => item.guideState === 'REVIEWING')!;
         await memberApi.save(notice.id, true);
-        mount('/saved');
+        await mount('/saved');
         const button = await screen.findByRole('button', {
             name: '준비 안내 검수 중',
         });
@@ -438,7 +444,7 @@ describe('사용자 준비 흐름', () => {
             .spyOn(window, 'scrollY', 'get')
             .mockReturnValue(147);
         try {
-            mount('/saved');
+            await mount('/saved');
             await userEvent.click(
                 await screen.findByRole('button', { name: first.title }),
             );
@@ -500,7 +506,7 @@ describe('사용자 준비 흐름', () => {
             .spyOn(window, 'scrollY', 'get')
             .mockReturnValue(284);
         try {
-            mount('/saved');
+            await mount('/saved');
             const firstCard = await screen.findByRole('button', {
                 name: first.title,
             });
@@ -552,7 +558,7 @@ describe('사용자 준비 흐름', () => {
                 path + '?' + new URLSearchParams({ a: first.id, b: second.id });
             const y = vi.spyOn(window, 'scrollY', 'get').mockReturnValue(368);
             try {
-                mount(comparison);
+                await mount(comparison);
                 const slot = (index: number) =>
                     within(
                         screen.getByRole('region', {
@@ -600,7 +606,7 @@ describe('사용자 준비 흐름', () => {
             const y = vi.spyOn(window, 'scrollY', 'get').mockReturnValue(419);
             try {
                 const detailPath = '/notices/' + notice.id + '?tab=schedule';
-                mount(detailPath);
+                await mount(detailPath);
                 await userEvent.click(
                     await screen.findByText('공고 자료와 비교'),
                 );
@@ -644,7 +650,7 @@ describe('사용자 준비 흐름', () => {
             const y = vi.spyOn(window, 'scrollY', 'get').mockReturnValue(317);
             try {
                 const path = '/notices/1?tab=documents';
-                mount(path);
+                await mount(path);
                 await userEvent.click(
                     await screen.findByText('공고 자료와 비교'),
                 );
@@ -689,7 +695,7 @@ describe('사용자 준비 흐름', () => {
             const y = vi.spyOn(window, 'scrollY', 'get').mockReturnValue(294);
             try {
                 const detailPath = '/notices/1?tab=documents';
-                mount(detailPath);
+                await mount(detailPath);
                 await screen.findByRole('tab', {
                     name: '제출서류',
                     selected: true,
@@ -753,7 +759,7 @@ describe('사용자 준비 흐름', () => {
         const [original, other] = notices;
         const y = vi.spyOn(window, 'scrollY', 'get').mockReturnValue(384);
         try {
-            mount('/notices/' + original.id);
+            await mount('/notices/' + original.id);
             await userEvent.click(
                 await screen.findByRole('tab', { name: '제출서류' }),
             );
@@ -794,7 +800,7 @@ describe('사용자 준비 흐름', () => {
             .spyOn(window, 'scrollY', 'get')
             .mockReturnValue(513);
         try {
-            mount('/notices?sort=deadline&page=0');
+            await mount('/notices?sort=deadline&page=0');
             const title = notices[0].title;
             await userEvent.click(
                 await screen.findByRole('button', { name: title }),
@@ -832,7 +838,7 @@ describe('사용자 준비 흐름', () => {
             .spyOn(window, 'scrollY', 'get')
             .mockReturnValue(419);
         try {
-            mount('/notices');
+            await mount('/notices');
             await userEvent.click(
                 await screen.findByRole('button', { name: notices[0].title }),
             );
@@ -865,7 +871,7 @@ describe('사용자 준비 흐름', () => {
         const p = await api.start('1', 1);
         const detail = vi.spyOn(api, 'preparation');
         try {
-            mount('/preparations');
+            await mount('/preparations');
             await screen.findByRole('heading', { name: p.title });
             for (const name of ['조건', '서류', '일정', '개요']) {
                 const nav = screen.getByRole('navigation', {
@@ -891,7 +897,7 @@ describe('사용자 준비 흐름', () => {
     it.each(['/notices', '/notices?sort='])(
         '%s 기본 정렬은 접수·준비 안내 순이고 명시적 마감순으로 전환할 수 있다',
         async (path) => {
-            mount(path);
+            await mount(path);
             const results = screen.getByRole('region', {
                 name: '공고 검색 결과',
             });
@@ -937,7 +943,7 @@ describe('사용자 준비 흐름', () => {
                 includeSaved: true,
             });
             await memberApi.save(notices[0].id, true);
-            mount('/notices');
+            await mount('/notices');
             const link = await screen.findByRole('link', {
                 name: '알림 확인, 읽지 않은 알림 있음',
             });
@@ -971,7 +977,7 @@ describe('사용자 준비 흐름', () => {
             });
             const targets = notices.slice(0, 2);
             for (const notice of targets) await memberApi.save(notice.id, true);
-            mount('/alerts');
+            await mount('/alerts');
             await screen.findByRole('heading', {
                 name: '공고 소식 · 읽지 않음 2건',
             });
@@ -1024,7 +1030,7 @@ describe('사용자 준비 흐름', () => {
     });
     it('알림에서 이전을 누르면 검색어가 있는 공고 목록으로 돌아간다', async () => {
         await api.login('demo@example.invalid', 'demo');
-        mount('/notices?keyword=청년&sort=newest');
+        await mount('/notices?keyword=청년&sort=newest');
         await userEvent.click(
             await screen.findByRole('link', { name: '알림 확인' }),
         );
@@ -1038,7 +1044,7 @@ describe('사용자 준비 흐름', () => {
     it('내 준비의 조건 탭에서 연 알림은 같은 준비 건의 조건 탭으로 복귀한다', async () => {
         await api.login('demo@example.invalid', 'demo');
         const p = await api.start('1', 1);
-        mount('/preparations');
+        await mount('/preparations');
         const nav = await screen.findByRole('navigation', {
             name: '개인 준비',
         });
@@ -1060,7 +1066,7 @@ describe('사용자 준비 흐름', () => {
     });
     it('알림 상단의 설정 버튼으로 팝업을 열고 저장한 설정을 다시 확인한다', async () => {
         await api.login('demo@example.invalid', 'demo');
-        mount('/alerts');
+        await mount('/alerts');
         const gear = await screen.findByRole('button', { name: '알림 설정' });
         expect(
             screen.queryByRole('link', { name: '알림 확인' }),
@@ -1089,7 +1095,7 @@ describe('사용자 준비 흐름', () => {
     });
     it('알림 주소를 직접 열면 이전 버튼이 마이로 이동한다', async () => {
         await api.login('demo@example.invalid', 'demo');
-        mount('/alerts');
+        await mount('/alerts');
         await userEvent.click(
             await screen.findByRole('button', { name: '이전 화면으로' }),
         );
@@ -1098,7 +1104,7 @@ describe('사용자 준비 흐름', () => {
         ).toBeVisible();
     });
     it('공고 카드를 클릭하거나 키보드로 펼치고 다른 카드를 선택하면 이전 카드를 접는다', async () => {
-        mount('/notices');
+        await mount('/notices');
         const first = await screen.findByRole('button', {
             name: notices[0].title,
         });
@@ -1129,7 +1135,7 @@ describe('사용자 준비 흐름', () => {
         await api.login('demo@example.invalid', 'demo');
         const p = await api.start('1', 1);
         await api.answers(p.id, p.revision, { [p.questions[0].id]: 'YES' });
-        mount('/preparations');
+        await mount('/preparations');
         const nav = await screen.findByRole('navigation', {
             name: '개인 준비',
         });
@@ -1188,7 +1194,7 @@ describe('사용자 준비 흐름', () => {
                 answers: answered ? { [question.id]: 'YES' } : {},
             });
             try {
-                mount('/preparations/' + p.id + '/conditions');
+                await mount('/preparations/' + p.id + '/conditions');
                 if (answered)
                     await userEvent.click(
                         await screen.findByText('답변 완료 1개 보기'),
@@ -1219,7 +1225,7 @@ describe('사용자 준비 흐름', () => {
     it('결과 카드에서 선택한 추가 확인 질문의 선택지를 바로 보여준다', async () => {
         await api.login('demo@example.invalid', 'demo');
         const preparation = await api.start('1', 1);
-        mount('/preparations/' + preparation.id + '/conditions/result');
+        await mount('/preparations/' + preparation.id + '/conditions/result');
         const card = (
             await screen.findByRole('heading', {
                 name: '본인에게 적용되는 무주택 기준',
@@ -1243,7 +1249,7 @@ describe('사용자 준비 흐름', () => {
         async (section, inTab) => {
             await api.login('demo@example.invalid', 'demo');
             const p = await api.start('1', 1);
-            mount('/preparations/' + p.id + '/' + section);
+            await mount('/preparations/' + p.id + '/' + section);
             await screen.findByRole('heading', { name: '추가로 확인할 조건' });
             if (inTab) {
                 const navigation = screen.getByRole('navigation', {
@@ -1279,7 +1285,7 @@ describe('사용자 준비 흐름', () => {
     it('홈에서 질문을 마치고 결과의 이전 버튼을 누르면 선택 공고의 홈으로 돌아간다', async () => {
         await api.login('demo@example.invalid', 'demo');
         const p = await api.start('1', 1);
-        mount('/?notice=1');
+        await mount('/?notice=1');
         await userEvent.click(
             await screen.findByRole('link', { name: '준비 이어하기' }),
         );
@@ -1305,7 +1311,7 @@ describe('사용자 준비 흐름', () => {
         const p = await api.start('1', 1);
         const save = vi.spyOn(api, 'schedule');
         try {
-            mount('/');
+            await mount('/');
             await userEvent.click(
                 await screen.findByRole('link', { name: '공식 신청' }),
             );
@@ -1338,7 +1344,7 @@ describe('사용자 준비 흐름', () => {
             await api.answers(p.id, p.revision, {
                 [p.questions[0].id]: answer,
             });
-            mount('/preparations');
+            await mount('/preparations');
             await userEvent.click(
                 await screen.findByRole('link', { name: /^지금 할 일/ }),
             );
@@ -1378,7 +1384,7 @@ describe('사용자 준비 흐름', () => {
             [p.questions[0].id]: 'YES',
             [p.questions[1].id]: 'UNKNOWN',
         });
-        mount('/preparations');
+        await mount('/preparations');
         await userEvent.click(
             await screen.findByRole('link', { name: /^지금 할 일/ }),
         );
@@ -1437,9 +1443,9 @@ describe('사용자 준비 흐름', () => {
             if (mode === '저장') {
                 const p = await api.start('1', 1);
                 preparationId = p.id;
-                mount(`/preparations/${p.id}/conditions/edit`);
+                await mount(`/preparations/${p.id}/conditions/edit`);
             } else {
-                mount('/notices/1/check/once');
+                await mount('/notices/1/check/once');
             }
             await screen.findByRole('group', {
                 name: '어떤 방법으로 신청하나요?',
@@ -1534,7 +1540,7 @@ describe('사용자 준비 흐름', () => {
         ];
         await api.login('demo@example.invalid', 'demo');
         const p = await api.start('1', 1);
-        mount('/preparations/' + p.id + '/conditions/edit');
+        await mount('/preparations/' + p.id + '/conditions/edit');
         const first = within(
             await screen.findByRole('group', {
                 name: '신청자의 성년 또는 미성년 예외를 확인했나요?',
@@ -1593,7 +1599,7 @@ describe('사용자 준비 흐름', () => {
         ];
         await api.login('demo@example.invalid', 'demo');
         const p = await api.start('1', 1);
-        mount('/preparations/' + p.id + '/conditions/edit');
+        await mount('/preparations/' + p.id + '/conditions/edit');
         await userEvent.click(
             await screen.findByRole('radio', { name: '확인했어요' }),
         );
@@ -1637,7 +1643,7 @@ describe('사용자 준비 흐름', () => {
             .spyOn(api, 'answers')
             .mockRejectedValueOnce(new Error('저장 실패 테스트'));
         try {
-            mount('/preparations/' + p.id + '/conditions/edit');
+            await mount('/preparations/' + p.id + '/conditions/edit');
             await userEvent.click(
                 await screen.findByRole('radio', { name: '잘 모르겠어요' }),
             );
@@ -1693,7 +1699,7 @@ describe('사용자 준비 흐름', () => {
         await api.login('demo@example.invalid', 'demo');
         const p = await api.start('1', 1);
         await api.answers(p.id, p.revision, { residence: 'YES', house: 'NO' });
-        mount('/preparations/' + p.id + '/documents');
+        await mount('/preparations/' + p.id + '/documents');
         await screen.findByRole('button', { name: /거주 확인 서류/ });
         expect(
             screen.queryByRole('button', { name: /조건별 확인 서류/ }),
@@ -1706,7 +1712,7 @@ describe('사용자 준비 흐름', () => {
     it('미확정 서류는 준비 목록 대신 추가 확인 안내에만 표시한다', async () => {
         await api.login('demo@example.invalid', 'demo');
         const p = await api.start('1', 1);
-        mount('/preparations/' + p.id + '/documents');
+        await mount('/preparations/' + p.id + '/documents');
         await screen.findByRole('button', { name: /거주 확인 서류/ });
         const disclosure = screen
             .getByText('조건별 확인 서류')
@@ -1727,7 +1733,7 @@ describe('사용자 준비 흐름', () => {
         await api.login('demo@example.invalid', 'demo');
         const p = await api.start('1', 1);
         await api.answers(p.id, p.revision, { residence: 'YES', house: 'YES' });
-        mount('/preparations/' + p.id + '/documents');
+        await mount('/preparations/' + p.id + '/documents');
         await userEvent.click(
             await screen.findByRole('button', { name: /거주 확인 서류/ }),
         );
@@ -1774,7 +1780,7 @@ describe('사용자 준비 흐름', () => {
         );
     });
     it('비회원 공고 조회와 미검수 안내 시작 차단', async () => {
-        mount('/notices/2');
+        await mount('/notices/2');
         expect(
             await screen.findByRole('heading', {
                 name: '[시연] 주거비 지원 예시',
@@ -1814,7 +1820,7 @@ describe('사용자 준비 흐름', () => {
             );
         const write = vi.spyOn(api, 'start');
         try {
-            mount('/notices/1');
+            await mount('/notices/1');
             await userEvent.click(
                 await screen.findByRole('button', { name: '내 조건 확인하기' }),
             );
@@ -1859,7 +1865,7 @@ describe('사용자 준비 흐름', () => {
         await api.login('demo@example.invalid', 'demo');
         const write = vi.spyOn(api, 'start');
         try {
-            mount('/notices/1/start');
+            await mount('/notices/1/start');
             expect(
                 await screen.findByRole('button', { name: '준비 시작' }),
             ).toBeVisible();
@@ -1874,7 +1880,7 @@ describe('사용자 준비 흐름', () => {
             const write = vi.spyOn(api, 'start');
             const notice = notices[index];
             try {
-                mount('/?notice=' + notice.id);
+                await mount('/?notice=' + notice.id);
                 expect(
                     await screen.findByRole('heading', { name: notice.title }),
                 ).toBeVisible();
@@ -1895,7 +1901,7 @@ describe('사용자 준비 흐름', () => {
     it('선택한 공고에서 준비를 시작하면 그 준비 건의 홈을 연다', async () => {
         await api.login('demo@example.invalid', 'demo');
         try {
-            mount('/?notice=1');
+            await mount('/?notice=1');
             await userEvent.click(
                 await screen.findByRole('button', {
                     name: '이 공고로 준비 시작',
@@ -1941,7 +1947,7 @@ describe('사용자 준비 흐름', () => {
     it('준비 탭을 바꿔도 열린 준비 선택기와 탭 줄은 유지되고 선택한 내용만 바뀐다', async () => {
         await api.login('demo@example.invalid', 'demo');
         const preparation = await api.start('1', 1);
-        mount('/preparations');
+        await mount('/preparations');
         const nav = await screen.findByRole('navigation', {
             name: '개인 준비',
         });
@@ -1992,7 +1998,7 @@ describe('사용자 준비 흐름', () => {
             .mockReturnValueOnce(false)
             .mockReturnValue(true);
         try {
-            mount('/preparations/' + first.id + '/documents');
+            await mount('/preparations/' + first.id + '/documents');
             await userEvent.click(
                 await screen.findByRole('button', {
                     name: first.documents[0].title,
@@ -2068,7 +2074,7 @@ describe('사용자 준비 흐름', () => {
             );
         try {
             localStorage.setItem('jibro.active.' + user.id, first.id);
-            mount('/preparations');
+            await mount('/preparations');
             expect(
                 await screen.findByRole('heading', { name: first.title }),
             ).toBeVisible();
@@ -2177,7 +2183,7 @@ describe('사용자 준비 흐름', () => {
             );
         try {
             localStorage.setItem('jibro.active.' + user.id, second.id);
-            mount('/');
+            await mount('/');
             expect(
                 await screen.findByRole('heading', { name: second.title }),
             ).toBeVisible();
@@ -2225,7 +2231,7 @@ describe('사용자 준비 흐름', () => {
         }
     });
     it('로그인 복귀부터 모름 응답 저장과 서류 실패 후 재시도까지', async () => {
-        mount('/notices/1');
+        await mount('/notices/1');
         await userEvent.click(
             await screen.findByRole('button', { name: '내 조건 확인하기' }),
         );
@@ -2295,7 +2301,7 @@ describe('사용자 준비 흐름', () => {
         );
     }, 15000);
     it('검색의 AND 조건과 빈 결과 초기화', async () => {
-        mount('/notices?region=서울&type=주거비+지원');
+        await mount('/notices?region=서울&type=주거비+지원');
         expect(
             await screen.findByText('조건에 맞는 공고가 없어요'),
         ).toBeInTheDocument();
@@ -2313,7 +2319,9 @@ describe('사용자 준비 흐름', () => {
         const lastParams = () =>
             new URLSearchParams(read.mock.calls.at(-1)?.[0]);
         try {
-            mount('/notices?region=서울+외&region=서울&sort=newest&page=2');
+            await mount(
+                '/notices?region=서울+외&region=서울&sort=newest&page=2',
+            );
             await screen.findByText('조건에 맞는 공고가 없어요');
             await userEvent.click(screen.getByRole('button', { name: /지역/ }));
             let dialog = within(
@@ -2388,7 +2396,7 @@ describe('사용자 준비 흐름', () => {
     it('서류 카드 본문으로 펼치고 접을 수 있다', async () => {
         await api.login('demo@example.invalid', 'demo');
         const p = await api.start('1', 1);
-        mount('/preparations/' + p.id + '/documents');
+        await mount('/preparations/' + p.id + '/documents');
         const title = p.documents[0].title;
         const toggle = await screen.findByRole('button', {
             name: new RegExp(title),
@@ -2406,7 +2414,7 @@ describe('사용자 준비 흐름', () => {
         const p = await api.answers(started.id, started.revision, {
             house: 'YES',
         });
-        mount('/preparations/' + p.id + '/documents');
+        await mount('/preparations/' + p.id + '/documents');
         const cardToggle = await screen.findByRole('button', {
             name: p.documents[0].title,
         });
@@ -2551,14 +2559,14 @@ describe('사용자 준비 흐름', () => {
             preparation.revision,
             true,
         );
-        mount('/notices/1');
+        await mount('/notices/1');
         expect(await screen.findByText('신청 완료로 기록함')).toBeVisible();
     });
 
     it('일정 탭에서 신청 기록 카드를 표시하지 않는다', async () => {
         await api.login('demo@example.invalid', 'demo');
         const p = await api.start('1', 1);
-        mount('/preparations/' + p.id + '/schedule');
+        await mount('/preparations/' + p.id + '/schedule');
         await screen.findByRole('heading', { name: '전체 일정' });
         expect(
             screen.queryByRole('heading', { name: '나의 신청 기록' }),
@@ -2578,7 +2586,7 @@ describe('사용자 준비 흐름', () => {
                     true,
                 );
             const before = structuredClone(p.schedules);
-            mount('/preparations/' + p.id + '/schedule');
+            await mount('/preparations/' + p.id + '/schedule');
             await userEvent.click(
                 await screen.findByLabelText('일정 근거와 안내 펼치기'),
             );
@@ -2611,7 +2619,7 @@ describe('사용자 준비 흐름', () => {
     );
     it('마이에서 로그아웃한 뒤 내 준비 접근은 로그인을 요구한다', async () => {
         await api.login('demo@example.invalid', 'demo');
-        mount('/my');
+        await mount('/my');
         await userEvent.click(
             await screen.findByRole('button', { name: '로그아웃' }),
         );
@@ -2625,7 +2633,7 @@ describe('사용자 준비 흐름', () => {
     });
     it('일반 회원에게 관리자 접근을 허용하지 않는다', async () => {
         await api.login('demo@example.invalid', 'demo');
-        mount('/admin');
+        await mount('/admin');
         expect(
             await screen.findByRole('heading', {
                 name: '관리자 권한이 필요합니다',

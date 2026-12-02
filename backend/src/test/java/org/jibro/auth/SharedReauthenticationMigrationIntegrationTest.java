@@ -40,8 +40,11 @@ class SharedReauthenticationMigrationIntegrationTest {
     }
 
     private Flyway upgrade() {
+        // This regression covers V46 -> V47. Later migrations are exercised by
+        // the test application startup and must not change the exactly-once assertion.
         return Flyway.configure().dataSource(source).schemas(schema).defaultSchema(schema)
-                .locations("classpath:db/migration").javaMigrations(new V47__shared_reauthentication_limits(SECRET)).load();
+                .locations("classpath:db/migration").target("47")
+                .javaMigrations(new V47__shared_reauthentication_limits(SECRET)).load();
     }
 
     private UUID user(String name) {

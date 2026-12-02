@@ -1,0 +1,225 @@
+{
+  "kind": "AI_ASSISTED_EDITORIAL_ANSWER_STATE_AMENDMENT",
+  "scope": "원문과 질문/옵션 내용, 조건·서류·일정 참조는 변경하지 않고 지정 NO 답변 상태 필드만 보정",
+  "files": [
+    {
+      "noticeId": "4788eb85-ca45-4713-b7a3-25032a4654b0",
+      "path": ".tools\\qa\\gpt-source-review-20261201\\group-c\\4788eb85-ca45-4713-b7a3-25032a4654b0.package.json",
+      "beforeSha256": "26b14ce22178599ba1537ecb62e4535b78577f53f32a2d8ea2372501aa9c7868",
+      "afterSha256": "0c0bd6da3f991649c462e92345c92f8c498e3e22e685ad0c453e0b154971fcf9"
+    },
+    {
+      "noticeId": "5732d39c-4228-4c20-b490-cee28bf8e642",
+      "path": ".tools\\qa\\gpt-source-review-20261201\\group-c\\5732d39c-4228-4c20-b490-cee28bf8e642.package.json",
+      "beforeSha256": "d36388c3ca697f2bbf5a1e33b479ab4bc8e3fd31bcb2c5e36eecfd9df8f0fc35",
+      "afterSha256": "a994e1b852f03a04039997fb51eceb1c7e889fa3dbfe9b6db260238456070e63"
+    },
+    {
+      "noticeId": "7e24ebde-e0a4-4fe8-8ad1-ff267d1cee98",
+      "path": ".tools\\qa\\gpt-source-review-20261201\\group-c\\7e24ebde-e0a4-4fe8-8ad1-ff267d1cee98.package.json",
+      "beforeSha256": "b1e6605c496645df9541e15dee8ade26d32f362d78773072d29310a1bef43c01",
+      "afterSha256": "4b969e1d4684c0f03e7af77aed2b01210f10f00d11e1ef1398bfe0428016975c"
+    },
+    {
+      "noticeId": "987a184e-505d-4a94-9487-b8bd8e0a1c56",
+      "path": ".tools\\qa\\gpt-source-review-20261201\\group-c\\987a184e-505d-4a94-9487-b8bd8e0a1c56.package.json",
+      "beforeSha256": "8b8c6bdeca72d47d81b6894c0c192914d1925c9c35b8e0bce0b47b9e8e3e3135",
+      "afterSha256": "b75ea3dda1b39b2e46f59764e8b16682ae6afa5b0f3f0939e30a36dc1fd27326"
+    },
+    {
+      "noticeId": "b23d1f7e-0203-4da4-9045-37d2b405a955",
+      "path": ".tools\\qa\\gpt-source-review-20261201\\group-c\\b23d1f7e-0203-4da4-9045-37d2b405a955.package.json",
+      "beforeSha256": "d970e785788fa4a02280c4efdd1516fe51814ce6e817dae771c49ab15c4bd719",
+      "afterSha256": "b1c2db06712728ad11ca1d650d69fdb7441f62ce9568abddf88aff2409a9cdf5"
+    }
+  ],
+  "changes": [
+    {
+      "noticeId": "4788eb85-ca45-4713-b7a3-25032a4654b0",
+      "questionId": "household",
+      "questionTitle": "심사 대상 가족 모두 집·분양권이 없나요?",
+      "value": "NO",
+      "label": "해당하지 않아요",
+      "field": "requiresFollowUp",
+      "old": false,
+      "new": true,
+      "reason": "필수 무주택·소득자산·자동차·청약통장·신청주택형·예비창업 증빙 기준을 충족/준비하지 못한 답변을 확인 완료로 처리하지 않도록 보정. 자격 탈락을 자동 확정하지 않고 추가 확인으로 표시."
+    },
+    {
+      "noticeId": "4788eb85-ca45-4713-b7a3-25032a4654b0",
+      "questionId": "car",
+      "questionTitle": "해당 세대의 자동차가 4,542만원 이하인가요?",
+      "value": "NO",
+      "label": "해당하지 않아요",
+      "field": "requiresFollowUp",
+      "old": false,
+      "new": true,
+      "reason": "필수 무주택·소득자산·자동차·청약통장·신청주택형·예비창업 증빙 기준을 충족/준비하지 못한 답변을 확인 완료로 처리하지 않도록 보정. 자격 탈락을 자동 확정하지 않고 추가 확인으로 표시."
+    },
+    {
+      "noticeId": "4788eb85-ca45-4713-b7a3-25032a4654b0",
+      "questionId": "subscription",
+      "questionTitle": "본인 청약통장을 입주 전까지 준비할 수 있나요?",
+      "value": "NO",
+      "label": "해당하지 않아요",
+      "field": "requiresFollowUp",
+      "old": false,
+      "new": true,
+      "reason": "필수 무주택·소득자산·자동차·청약통장·신청주택형·예비창업 증빙 기준을 충족/준비하지 못한 답변을 확인 완료로 처리하지 않도록 보정. 자격 탈락을 자동 확정하지 않고 추가 확인으로 표시."
+    },
+    {
+      "noticeId": "4788eb85-ca45-4713-b7a3-25032a4654b0",
+      "questionId": "unit",
+      "questionTitle": "신청 유형에 맞는 주택형을 골랐나요?",
+      "value": "NO",
+      "label": "해당하지 않아요",
+      "field": "requiresFollowUp",
+      "old": false,
+      "new": true,
+      "reason": "필수 무주택·소득자산·자동차·청약통장·신청주택형·예비창업 증빙 기준을 충족/준비하지 못한 답변을 확인 완료로 처리하지 않도록 보정. 자격 탈락을 자동 확정하지 않고 추가 확인으로 표시."
+    },
+    {
+      "noticeId": "5732d39c-4228-4c20-b490-cee28bf8e642",
+      "questionId": "family-home",
+      "questionTitle": "함께 심사하는 가족 모두 집·분양권이 없나요?",
+      "value": "NO",
+      "label": "해당하지 않아요",
+      "field": "requiresFollowUp",
+      "old": false,
+      "new": true,
+      "reason": "필수 무주택·소득자산·자동차·청약통장·신청주택형·예비창업 증빙 기준을 충족/준비하지 못한 답변을 확인 완료로 처리하지 않도록 보정. 자격 탈락을 자동 확정하지 않고 추가 확인으로 표시."
+    },
+    {
+      "noticeId": "5732d39c-4228-4c20-b490-cee28bf8e642",
+      "questionId": "unit",
+      "questionTitle": "신청 유형에 맞는 단지를 골랐나요?",
+      "value": "NO",
+      "label": "해당하지 않아요",
+      "field": "requiresFollowUp",
+      "old": false,
+      "new": true,
+      "reason": "필수 무주택·소득자산·자동차·청약통장·신청주택형·예비창업 증빙 기준을 충족/준비하지 못한 답변을 확인 완료로 처리하지 않도록 보정. 자격 탈락을 자동 확정하지 않고 추가 확인으로 표시."
+    },
+    {
+      "noticeId": "5732d39c-4228-4c20-b490-cee28bf8e642",
+      "questionId": "youth-assets",
+      "questionTitle": "청년의 총자산·자동차 한도를 충족하나요?",
+      "value": "NO",
+      "label": "해당하지 않아요",
+      "field": "requiresFollowUp",
+      "old": false,
+      "new": true,
+      "reason": "필수 무주택·소득자산·자동차·청약통장·신청주택형·예비창업 증빙 기준을 충족/준비하지 못한 답변을 확인 완료로 처리하지 않도록 보정. 자격 탈락을 자동 확정하지 않고 추가 확인으로 표시."
+    },
+    {
+      "noticeId": "5732d39c-4228-4c20-b490-cee28bf8e642",
+      "questionId": "family-assets",
+      "questionTitle": "신혼·한부모 세대의 총자산·자동차 한도를 충족하나요?",
+      "value": "NO",
+      "label": "해당하지 않아요",
+      "field": "requiresFollowUp",
+      "old": false,
+      "new": true,
+      "reason": "필수 무주택·소득자산·자동차·청약통장·신청주택형·예비창업 증빙 기준을 충족/준비하지 못한 답변을 확인 완료로 처리하지 않도록 보정. 자격 탈락을 자동 확정하지 않고 추가 확인으로 표시."
+    },
+    {
+      "noticeId": "5732d39c-4228-4c20-b490-cee28bf8e642",
+      "questionId": "subscription",
+      "questionTitle": "입주 전까지 청약통장을 준비할 수 있나요?",
+      "value": "NO",
+      "label": "해당하지 않아요",
+      "field": "requiresFollowUp",
+      "old": false,
+      "new": true,
+      "reason": "필수 무주택·소득자산·자동차·청약통장·신청주택형·예비창업 증빙 기준을 충족/준비하지 못한 답변을 확인 완료로 처리하지 않도록 보정. 자격 탈락을 자동 확정하지 않고 추가 확인으로 표시."
+    },
+    {
+      "noticeId": "7e24ebde-e0a4-4fe8-8ad1-ff267d1cee98",
+      "questionId": "family-home",
+      "questionTitle": "심사 대상 가족 모두 집·분양권이 없나요?",
+      "value": "NO",
+      "label": "해당하지 않아요",
+      "field": "requiresFollowUp",
+      "old": false,
+      "new": true,
+      "reason": "필수 무주택·소득자산·자동차·청약통장·신청주택형·예비창업 증빙 기준을 충족/준비하지 못한 답변을 확인 완료로 처리하지 않도록 보정. 자격 탈락을 자동 확정하지 않고 추가 확인으로 표시."
+    },
+    {
+      "noticeId": "7e24ebde-e0a4-4fe8-8ad1-ff267d1cee98",
+      "questionId": "income",
+      "questionTitle": "세대 월소득이 공고 한도 이하인가요?",
+      "value": "NO",
+      "label": "해당하지 않아요",
+      "field": "requiresFollowUp",
+      "old": false,
+      "new": true,
+      "reason": "필수 무주택·소득자산·자동차·청약통장·신청주택형·예비창업 증빙 기준을 충족/준비하지 못한 답변을 확인 완료로 처리하지 않도록 보정. 자격 탈락을 자동 확정하지 않고 추가 확인으로 표시."
+    },
+    {
+      "noticeId": "7e24ebde-e0a4-4fe8-8ad1-ff267d1cee98",
+      "questionId": "assets",
+      "questionTitle": "세대 자산·자동차 한도를 충족하나요?",
+      "value": "NO",
+      "label": "해당하지 않아요",
+      "field": "requiresFollowUp",
+      "old": false,
+      "new": true,
+      "reason": "필수 무주택·소득자산·자동차·청약통장·신청주택형·예비창업 증빙 기준을 충족/준비하지 못한 답변을 확인 완료로 처리하지 않도록 보정. 자격 탈락을 자동 확정하지 않고 추가 확인으로 표시."
+    },
+    {
+      "noticeId": "7e24ebde-e0a4-4fe8-8ad1-ff267d1cee98",
+      "questionId": "subscription",
+      "questionTitle": "본인이나 배우자의 청약통장이 있나요?",
+      "value": "NO",
+      "label": "해당하지 않아요",
+      "field": "requiresFollowUp",
+      "old": false,
+      "new": true,
+      "reason": "필수 무주택·소득자산·자동차·청약통장·신청주택형·예비창업 증빙 기준을 충족/준비하지 못한 답변을 확인 완료로 처리하지 않도록 보정. 자격 탈락을 자동 확정하지 않고 추가 확인으로 표시."
+    },
+    {
+      "noticeId": "7e24ebde-e0a4-4fe8-8ad1-ff267d1cee98",
+      "questionId": "prebusiness",
+      "questionTitle": "예비창업 증빙을 기한에 제출할 수 있나요?",
+      "value": "NO",
+      "label": "해당하지 않아요",
+      "field": "requiresFollowUp",
+      "old": false,
+      "new": true,
+      "reason": "필수 무주택·소득자산·자동차·청약통장·신청주택형·예비창업 증빙 기준을 충족/준비하지 못한 답변을 확인 완료로 처리하지 않도록 보정. 자격 탈락을 자동 확정하지 않고 추가 확인으로 표시."
+    },
+    {
+      "noticeId": "987a184e-505d-4a94-9487-b8bd8e0a1c56",
+      "questionId": "income",
+      "questionTitle": "세대 월소득이 공고 한도 이하인가요?",
+      "value": "NO",
+      "label": "해당하지 않아요",
+      "field": "requiresFollowUp",
+      "old": false,
+      "new": true,
+      "reason": "필수 무주택·소득자산·자동차·청약통장·신청주택형·예비창업 증빙 기준을 충족/준비하지 못한 답변을 확인 완료로 처리하지 않도록 보정. 자격 탈락을 자동 확정하지 않고 추가 확인으로 표시."
+    },
+    {
+      "noticeId": "987a184e-505d-4a94-9487-b8bd8e0a1c56",
+      "questionId": "assets",
+      "questionTitle": "총자산과 자동차가 적용 한도 이하인가요?",
+      "value": "NO",
+      "label": "해당하지 않아요",
+      "field": "requiresFollowUp",
+      "old": false,
+      "new": true,
+      "reason": "필수 무주택·소득자산·자동차·청약통장·신청주택형·예비창업 증빙 기준을 충족/준비하지 못한 답변을 확인 완료로 처리하지 않도록 보정. 자격 탈락을 자동 확정하지 않고 추가 확인으로 표시."
+    },
+    {
+      "noticeId": "b23d1f7e-0203-4da4-9045-37d2b405a955",
+      "questionId": "subscription",
+      "questionTitle": "입주 전까지 청약통장 가입을 증명할 수 있나요?",
+      "value": "NO",
+      "label": "해당하지 않아요",
+      "field": "requiresFollowUp",
+      "old": false,
+      "new": true,
+      "reason": "필수 무주택·소득자산·자동차·청약통장·신청주택형·예비창업 증빙 기준을 충족/준비하지 못한 답변을 확인 완료로 처리하지 않도록 보정. 자격 탈락을 자동 확정하지 않고 추가 확인으로 표시."
+    }
+  ]
+}

@@ -19,6 +19,9 @@ const regionNames: Record<string, string[]> = {
 };
 
 const labels = new Map<string, string>();
+export const preferredRegionOptions = Object.keys(regionNames).filter(
+    (name) => name !== '전국',
+);
 for (const [label, aliases] of Object.entries(regionNames)) {
     for (const name of [label, ...aliases]) labels.set(name, label);
 }
