@@ -25,7 +25,7 @@
 
 `python scripts/source_quality.py --base origin/develop`은 Git 추적 대상과 새 소스 파일에서 열 줄짜리 동일 구간, 주석 처리된 문장, 반복 주석의 증가를 검사한다. 기존 복사 구간의 개수는 서로 겹칠 수 있다. PR CI는 비교할 기준 커밋을 고정한다.
 
-배포 ZIP 검증은 작은 화면 두 개에서 가이드·공고 목록·상세·뒤로 가기와 준비/기록 테이블을 대조하고, 가입 양식과 저장 화면 새로고침 시간을 결과 JSON에 남긴다. 정적 데모에서는 Bombadil이 가이드 주제와 질문을 선택해 활성 주제와 열린 답변 수를 검사한다.
+배포 ZIP 검증은 작은 화면 두 개에서 가이드·공고 목록·상세·뒤로 가기와 준비/기록 테이블을 대조하고, 가입 양식과 저장 화면 새로고침 시간을 결과 JSON에 남긴다. Bombadil은 정적 데모의 가이드 주제와 질문을 선택하고, ZIP 검증에서는 격리된 서버에서 공개 경로도 탐색한다.
 
 ## 검증·결과
 
@@ -41,4 +41,6 @@
 
 ## 후속 작업
 
-호스팅된 카탈로그 수정 초안의 게시에는 `kangjoonkim` 계정의 저장소 한정 `JIBRO_REPAIR_PR_TOKEN`이 필요하다. 설정 위치는 Actions secrets이고 필요한 쓰기 범위는 Contents와 Pull requests다. 검증된 패치는 게시 단계와 독립적으로 보관한다. 공식 발표는 [AI Engineer의 Lauren Tan 발표](https://ai.engineer/code/2026/talks/lauren-tan)에서 확인한다.
+사용자가 선택한 게시 환경은 GitHub Actions다. 같은 저장소에서 develop으로 보내는 PR이 검토 원본을 바꾸면 기준 브랜치의 도구로 지정된 데이터 파일만 읽고 재생성한다. 새 수정 초안은 해당 PR 브랜치를 대상으로 연다. develop에 이미 생긴 불일치도 같은 방식으로 초안을 만든다. 임시 Git 저장소에서 오래된 색인 적발, 원본 복원, 수정 커밋의 부모, 다른 수정 및 삭제 보존을 확인했다.
+
+자동 게시에는 `kangjoonkim` 계정의 저장소 한정 `JIBRO_REPAIR_PR_TOKEN`이 필요하다. 사용자가 Actions secrets에 등록하며 필요한 쓰기 범위는 Contents와 Pull requests다. 워크플로가 활성화된 뒤에도 병합은 직접 승인한다. 검증된 패치는 게시 단계와 독립적으로 보관한다. 공식 발표는 [AI Engineer의 Lauren Tan 발표](https://ai.engineer/code/2026/talks/lauren-tan)에서 확인한다.
