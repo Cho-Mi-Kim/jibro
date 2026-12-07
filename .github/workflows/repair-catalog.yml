@@ -2,7 +2,7 @@ name: Reviewed catalog repair draft
 on:
   push:
     branches: [develop]
-  pull_request_target:
+  pull_request:
     branches: [develop]
     types: [opened, synchronize, reopened]
     paths:
@@ -24,10 +24,10 @@ env:
 jobs:
   prepare:
     if: >-
-      (github.event_name == 'pull_request_target' &&
+      (github.event_name == 'pull_request' &&
        github.event.pull_request.head.repo.full_name == github.repository &&
        !startsWith(github.event.pull_request.head.ref, 'repair/reviewed-catalog-')) ||
-      (github.event_name != 'pull_request_target' && github.ref == 'refs/heads/develop')
+      (github.event_name != 'pull_request' && github.ref == 'refs/heads/develop')
     runs-on: ubuntu-latest
     outputs:
       repair: ${{ steps.catalog.outputs.repair }}
@@ -41,7 +41,7 @@ jobs:
       - run: npm ci
         working-directory: frontend
       - name: Load reviewed inputs from the proposed change
-        if: github.event_name == 'pull_request_target'
+        if: github.event_name == 'pull_request'
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
