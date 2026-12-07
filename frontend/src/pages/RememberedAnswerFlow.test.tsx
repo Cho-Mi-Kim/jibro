@@ -76,6 +76,52 @@ function singleUse(current: User | null = user) {
         </MemoryRouter>
     );
 }
+
+type Boundary = '계정 A→B' | '계정 A→B→A' | '이탈 후 재진입' | '페이지 복원';
+
+function crossBoundary(view: ReturnType<typeof render>, boundary: Boundary) {
+    if (boundary === '페이지 복원') {
+        act(() => {
+            window.dispatchEvent(new Event('pagehide'));
+            window.dispatchEvent(
+                new PageTransitionEvent('pageshow', { persisted: true }),
+            );
+        });
+    } else if (boundary === '이탈 후 재진입') {
+        view.rerender(<></>);
+        view.rerender(singleUse());
+    } else {
+        view.rerender(singleUse({ ...user, id: 'account-b' }));
+        if (boundary === '계정 A→B→A') view.rerender(singleUse());
+    }
+}
+
+function deferred<T>() {
+    let resolve!: (value: T) => void;
+    let reject!: (error: Error) => void;
+    const promise = new Promise<T>((ok, fail) => {
+        resolve = ok;
+        reject = fail;
+    });
+    return { promise, resolve, reject };
+}
+
+function responseOrders(boundaries: Boundary[]) {
+    return boundaries.flatMap((boundary) =>
+        (['이전 먼저', '현재 먼저'] as const).flatMap((order) =>
+            (['성공', '실패'] as const).map((outcome) => ({
+                boundary,
+                order,
+                outcome,
+                replies:
+                    order === '이전 먼저'
+                        ? ['old', 'current']
+                        : ['current', 'old'],
+            })),
+        ),
+    );
+}
+
 beforeEach(() => {
     vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
     vi.stubGlobal(
@@ -105,6 +151,125 @@ beforeEach(() => {
 afterEach(() => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
+});
+
+describe('세션 경계와 응답 도착 순서', () => {
+    const boundaries: Boundary[] = ['계정 A→B', '계정 A→B→A', '이탈 후 재진입'];
+
+    it.each(responseOrders(boundaries))(
+        '이전 답변 조회 / $boundary / $order / 이전 응답 $outcome',
+        async ({ boundary, order, outcome, replies }) => {
+            const old = deferred<typeof previous>();
+            const current = deferred<typeof previous>();
+            const read = vi
+                .mocked(api.answerMemory)
+                .mockReturnValueOnce(old.promise);
+            if (boundary === '계정 A→B→A') read.mockResolvedValueOnce([]);
+            read.mockReturnValueOnce(current.promise);
+            const view = render(singleUse());
+            crossBoundary(view, boundary);
+            expect(read).toHaveBeenCalledTimes(
+                boundary === '계정 A→B→A' ? 3 : 2,
+            );
+            const other = () =>
+                screen.getByRole('checkbox', {
+                    name: '배우자와 등본이 달라요',
+                });
+            const mine = () =>
+                screen.getByRole('checkbox', {
+                    name: '배우자와 같은 등본이에요',
+                });
+            for (const reply of replies) {
+                await act(async () => {
+                    if (reply === 'current')
+                        current.resolve([
+                            { ...previous[0], answers: { family: ['SAME'] } },
+                        ]);
+                    else if (outcome === '성공') old.resolve(previous);
+                    else old.reject(new Error('지난 조회 오류'));
+                });
+                expect(other()).not.toBeChecked();
+                if (reply === 'current' || order === '현재 먼저')
+                    expect(mine()).toBeChecked();
+                else expect(mine()).not.toBeChecked();
+                expect(
+                    screen.queryByText(/이전 답변을 불러오지 못했어요/),
+                ).toBeNull();
+            }
+            expect(api.answers).not.toHaveBeenCalled();
+        },
+    );
+
+    it.each(responseOrders([...boundaries, '페이지 복원']))(
+        '일회성 평가 / $boundary / $order / 이전 응답 $outcome',
+        async ({ boundary, order, outcome, replies }) => {
+            type Evaluation = Awaited<
+                ReturnType<typeof oneTimeCheckApi.evaluate>
+            >;
+            const old = deferred<Evaluation>();
+            const current = deferred<Evaluation>();
+            vi.mocked(api.answerMemory).mockResolvedValue([]);
+            const evaluate = vi
+                .mocked(oneTimeCheckApi.evaluate)
+                .mockReturnValueOnce(old.promise)
+                .mockReturnValueOnce(current.promise);
+            const view = render(singleUse());
+            const input = userEvent.setup();
+            const submit = () =>
+                input.click(screen.getByRole('button', { name: '결과 확인' }));
+            await input.click(
+                screen.getByRole('checkbox', {
+                    name: '배우자와 등본이 달라요',
+                }),
+            );
+            await submit();
+            crossBoundary(view, boundary);
+            expect(
+                screen.getByRole('button', { name: '결과 확인' }),
+            ).toBeDisabled();
+            await input.click(
+                screen.getByRole('checkbox', {
+                    name: '배우자와 같은 등본이에요',
+                }),
+            );
+            await submit();
+            expect(evaluate.mock.calls.map((call) => call[2])).toEqual([
+                { family: ['SEPARATE'] },
+                { family: ['SAME'] },
+            ]);
+            const payload = (value: string): Evaluation => ({
+                noticeId: notice.id,
+                version: notice.version,
+                title: notice.title,
+                questions: [question],
+                answers: { family: [value] },
+                documents: [],
+                warnings: [],
+            });
+            for (const reply of replies) {
+                await act(async () => {
+                    if (reply === 'current') current.resolve(payload('SAME'));
+                    else if (outcome === '성공')
+                        old.resolve(payload('SEPARATE'));
+                    else old.reject(new Error('지난 평가 오류'));
+                });
+                expect(screen.queryByRole('alert')).toBeNull();
+                expect(
+                    screen.queryByText('내 답변: 배우자와 등본이 달라요'),
+                ).toBeNull();
+                if (reply === 'old' && order === '이전 먼저') {
+                    expect(
+                        screen.getByRole('button', { name: '확인 중…' }),
+                    ).toBeDisabled();
+                } else {
+                    expect(
+                        screen.getByText('내 답변: 배우자와 같은 등본이에요'),
+                    ).toBeVisible();
+                }
+            }
+            expect(api.answers).not.toHaveBeenCalled();
+        },
+    );
 });
 
 describe('실제 질문 화면의 이전 답변 자동 입력', () => {
