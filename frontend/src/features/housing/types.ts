@@ -216,6 +216,7 @@ export interface Preparation {
     reviewIssues?: ReviewIssue[];
     questions: Question[];
     answers: Record<string, Answer>;
+    answerRecordedAt?: Record<string, string>;
     documents: DocumentItem[];
     schedules: Schedule[];
     progress: number;

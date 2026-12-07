@@ -1,3 +1,4 @@
+import { recordApplicantAnswerTimes } from './applicantAnswerMemory';
 import { demoNoticeListItem } from './demoNoticeListItem';
 import { validatedFollowUp } from './followUp';
 import { canRecordSchedule } from './schedules';
@@ -367,7 +368,15 @@ export async function demoRequest<T>(
         result = demoGuides(url.searchParams);
     } else if (parts[0] === 'preparations') {
         requireUser();
-        if (parts.length === 1 && method === 'GET')
+        if (parts[1] === 'answer-memory' && method === 'GET')
+            result = preparations.slice(-50).map((p) => ({
+                preparationId: p.id,
+                noticeId: p.noticeId,
+                questions: p.questions,
+                answers: p.answers,
+                answerRecordedAt: p.answerRecordedAt ?? {},
+            }));
+        else if (parts.length === 1 && method === 'GET')
             result = preparations
                 .filter((p) => !isDemoArchived(p.id))
                 .map(currentPreparation)
@@ -421,10 +430,27 @@ export async function demoRequest<T>(
                     );
                 p = structuredClone(p);
                 if (parts[2] === 'answers') {
+                    const previous = p;
+                    if (
+                        input.answeredQuestionId != null &&
+                        !(
+                            String(input.answeredQuestionId) in
+                            (input.answers as Record<string, Answer>)
+                        )
+                    )
+                        throw new ApiError(
+                            400,
+                            '질문과 선택지를 다시 확인해 주세요.',
+                        );
                     p = answerDemoPreparation(
                         p,
                         input.answers as Record<string, Answer>,
                         preparationDocumentRules(p),
+                    );
+                    p.answerRecordedAt = recordApplicantAnswerTimes(
+                        previous,
+                        p,
+                        input.answeredQuestionId as string | undefined,
                     );
                 }
                 if (parts[2] === 'documents') {

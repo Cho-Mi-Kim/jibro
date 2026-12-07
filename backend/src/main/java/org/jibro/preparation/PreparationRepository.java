@@ -68,6 +68,21 @@ public class PreparationRepository {
         return !db.queryForList("SELECT id FROM app_user WHERE id=? FOR UPDATE", owner).isEmpty();
     }
 
+    public List<ApplicantAnswerHistory> answerHistory(UUID owner) {
+        // The active snapshot of an archived preparation is still the owner's saved input.
+        // Never use updated_at as the time an answer was confirmed (document edits also change it).
+        return db.query("""
+            SELECT jsonb_build_object('preparationId', p.id, 'noticeId', p.notice_id,
+                'questions', p.snapshot #> '{preparation,questions}',
+                'answers', p.snapshot #> '{preparation,answers}',
+                'answerRecordedAt', coalesce(nullif(p.snapshot #> '{preparation,answerRecordedAt}', 'null'::jsonb), '{}'::jsonb))::text
+            FROM preparation p JOIN notice n ON n.id=p.notice_id
+            WHERE p.user_id=? AND p.snapshot #> '{preparation,answers}' <> '{}'::jsonb
+                AND (n.source_key IS NULL OR n.source_key NOT LIKE 'local-sample-%')
+            ORDER BY p.updated_at DESC, p.id LIMIT 50
+            """, (rs, row) -> json.readValue(rs.getString(1), ApplicantAnswerHistory.class), owner);
+    }
+
     public Optional<Existing> findByNotice(UUID owner, UUID notice) {
         return db.query("SELECT id,archived_at FROM preparation WHERE user_id=? AND notice_id=?",
                         (rs, row) -> new Existing(rs.getObject("id", UUID.class), rs.getObject("archived_at") != null), owner, notice)

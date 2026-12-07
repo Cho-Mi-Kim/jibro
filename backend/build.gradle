@@ -106,6 +106,12 @@ tasks.named('bootJar') {
     from(parserWorker.flatMap { it.archiveFile }) { into 'BOOT-INF/classes/worker' }
 }
 
+tasks.register('stageLocalBackend', Copy) {
+    from tasks.named('bootJar').flatMap { it.archiveFile }
+    into layout.buildDirectory.dir('local-runtime')
+    rename { 'jibro.jar' }
+}
+
 tasks.named('bootRun') {
     dependsOn parserWorker
     systemProperty 'jibro.parser.worker-jar', parserWorker.get().archiveFile.get().asFile.absolutePath

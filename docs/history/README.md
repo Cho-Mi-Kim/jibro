@@ -133,6 +133,7 @@ hook이 추가할 수 있는 파일은 새 자동 수집 기록과 이 문서의
 | 확인 필요 | [사이트 기본 운영 항목 점검](entries/2026-11-24-site-basics-audit.md) | 확인 필요 |
 | 확인 필요 | [첫 접속 Cloudflare 사람 확인](entries/2026-11-24-visitor-verification.md) | 확인 필요 |
 | 확인 필요 | [모집 완료 시 마감 공고의 접수 상태](entries/2026-12-02-open-ended-intake-status.md) | 확인 필요 |
+| 확인 필요 | [내 준비의 계정 전환과 브라우저 이동 검증](entries/2026-12-07-preparation-session-browser.md) | 확인 필요 |
 | 2026-12-02 | [새 공고 확인 필요 사유의 쉬운 요약 자동 적용](entries/2026-12-02-automatic-review-reason-summary.md) | 근거 정리·담당자 검토 전 |
 | 2026-12-02 | [핵심 요약의 평면도·주택형별 임대조건](entries/2026-12-02-housing-supply-summary.md) | 완료 |
 | 2026-12-02 | [증평 송산5 최신 정정본 검토와 확인 필요 사유 목록](entries/2026-12-02-jeungpyeong-review-partial-inventory.md) | 근거 정리·담당자 검토 전 |

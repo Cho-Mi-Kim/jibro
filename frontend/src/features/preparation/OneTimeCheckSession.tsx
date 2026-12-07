@@ -1,5 +1,5 @@
 import { showQuestionEvidence } from '../housing/conditionOverview';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Answer, Notice } from '../housing/types';
 import {
     answerableQuestions,
@@ -23,9 +23,23 @@ import { answerConflictMessages } from '../housing/answerDependencies';
 import { getQuestionStep } from './questionNavigation';
 import { updateApplicantAnswer } from './applicantQuestion';
 import { applicantInputQuestions } from '../housing/preparationApplicability';
+import { useSession } from '../auth/useSession';
+import { useRememberedAnswer } from './useRememberedAnswer';
+import { RememberedAnswerNotice } from './RememberedAnswerNotice';
 
 export function OneTimeCheckSession({ notice }: { notice: Notice }) {
+    const { user } = useSession();
+    return (
+        <OneTimeQuestions
+            key={`${user?.id ?? 'guest'}:${notice.id}:${notice.version}`}
+            notice={notice}
+        />
+    );
+}
+
+function OneTimeQuestions({ notice }: { notice: Notice }) {
     const [answers, setAnswers] = useState<Record<string, Answer>>({});
+    const [reuseEnabled, setReuseEnabled] = useState(true);
     const [questionId, setQuestionId] = useState<string | null>(null);
     function questionsFor(nextAnswers: Record<string, Answer>) {
         return answerableQuestions(
@@ -48,7 +62,19 @@ export function OneTimeCheckSession({ notice }: { notice: Notice }) {
     const [error, setError] = useState('');
     const request = useRef({ version: 0 });
     const busy = useRef(false);
-    function clear() {
+    const question = questions[step];
+    const remembered = useRememberedAnswer({
+        question,
+        questions: notice.questions,
+        answers,
+        scope: `${notice.id}:${notice.version}`,
+        enabled: reuseEnabled,
+    });
+    const displayedAnswers =
+        question && remembered.answer !== undefined
+            ? { ...answers, [question.id]: remembered.answer }
+            : answers;
+    const clear = useCallback(() => {
         request.current.version++;
         busy.current = false;
         setAnswers({});
@@ -56,30 +82,21 @@ export function OneTimeCheckSession({ notice }: { notice: Notice }) {
         setQuestionId(null);
         setError('');
         setPending(false);
-    }
+        setReuseEnabled(false);
+    }, []);
     useEffect(() => {
         const lifetime = request.current;
-        // Clear before a page can enter the browser's back/forward cache.
-        function discard() {
-            lifetime.version++;
-            busy.current = false;
-            setAnswers({});
-            setResult(null);
-            setQuestionId(null);
-            setError('');
-            setPending(false);
-        }
         function restore(event: PageTransitionEvent) {
-            if (event.persisted) discard();
+            if (event.persisted) clear();
         }
-        window.addEventListener('pagehide', discard);
+        window.addEventListener('pagehide', clear);
         window.addEventListener('pageshow', restore);
         return () => {
             lifetime.version++;
-            window.removeEventListener('pagehide', discard);
+            window.removeEventListener('pagehide', clear);
             window.removeEventListener('pageshow', restore);
         };
-    }, []);
+    }, [clear]);
     async function advance(next: Record<string, Answer>, automatic = false) {
         const question = questions[step];
         if (
@@ -98,6 +115,7 @@ export function OneTimeCheckSession({ notice }: { notice: Notice }) {
             ).length
         )
             return;
+        setAnswers(next);
         const nextQuestions = questionsFor(next);
         const currentIndex = nextQuestions.findIndex(
             (item) => item.id === question?.id,
@@ -132,7 +150,6 @@ export function OneTimeCheckSession({ notice }: { notice: Notice }) {
             }
         }
     }
-    const question = questions[step];
     return (
         <div className={styles.content} data-question-page>
             {!result && (
@@ -183,20 +200,21 @@ export function OneTimeCheckSession({ notice }: { notice: Notice }) {
                                 className={styles.questions}
                                 key={question.id}
                             >
+                                <RememberedAnswerNotice {...remembered} />
                                 <QuestionPrompt
                                     question={question}
                                     reviewIssues={notice.reviewIssues}
-                                    answers={answers}
+                                    answers={displayedAnswers}
                                     questions={notice.questions}
                                 />
                                 <QuestionInput
                                     question={question}
-                                    answers={answers}
+                                    answers={displayedAnswers}
                                     questions={notice.questions}
-                                    value={answers[question.id]}
+                                    value={displayedAnswers[question.id]}
                                     disabled={pending}
                                     onRepeatChoice={() =>
-                                        void advance(answers, true)
+                                        void advance(displayedAnswers, true)
                                     }
                                     onChange={(value) => {
                                         const next = updateApplicantAnswer(
@@ -236,10 +254,10 @@ export function OneTimeCheckSession({ notice }: { notice: Notice }) {
                                     (!!question &&
                                         !validSubmittedAnswer(
                                             question,
-                                            answers[question.id],
+                                            displayedAnswers[question.id],
                                         ))
                                 }
-                                onClick={() => void advance(answers)}
+                                onClick={() => void advance(displayedAnswers)}
                             >
                                 {pending
                                     ? '확인 중…'
