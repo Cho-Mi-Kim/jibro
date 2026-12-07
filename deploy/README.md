@@ -10,7 +10,7 @@
 - 서버: Java 17에서 `backend/gradlew -p backend test integrationTest bootJar`. 통합 검사는 별도 PostgreSQL 테스트 DB를 사용한다. `build/libs`의 실행 jar는 문서 파서 worker도 포함해야 한다.
 - 저장소 루트: `python scripts/ops/package_release.py --output .tools/releases/<고유-버전>`.
 - `manifest.json`에는 파일별 SHA-256, 소스 HEAD, 미커밋 변경 유무가 기록된다. 패키징은 테스트나 배포 성공 판정이 아니다. `.env`, DB, 로그, 개인 자료는 패키징 대상이 아니다.
-- GitHub의 `Release package` 수동 workflow는 검사 후 프런트/서버 산출물과 패키지를 만든다. 원격 레지스트리 push나 서버 적용은 수행하지 않는다.
+- GitHub의 `Release package` 수동 workflow와 PR checks는 같은 릴리스 후보 검사를 실행한다. 생산용 웹과 서버를 묶은 ZIP에서 실제 브라우저 검사가 통과하면 해당 ZIP을 `deployment-package`로 제공한다. [검증 경로와 실패 재현](../.agents/skills/verify-jibro/features/release-candidate.md)
 
 압축을 푼 패키지 루트에서 이미지를 각각 빌드한다. 이미지 이름/태그는 운영자가 사용할 레지스트리와 적용 버전으로 지정한다. 베이스 이미지의 승인된 digest를 함께 기록하여 재현성을 확보한다.
 

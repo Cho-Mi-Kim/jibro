@@ -3,9 +3,33 @@ import path from 'node:path';
 
 export const verificationPassword = 'Journey-test-2026!';
 
-export async function openFixtureNotice(page) {
+export async function openFixtureNotice(page, searchForId) {
     const menu = page.getByRole('navigation', { name: '주 메뉴', exact: true });
     await menu.getByRole('link', { name: '공고', exact: true }).click();
+    if (searchForId) {
+        const search = page.getByRole('search');
+        const submitSearch = async (keyword) => {
+            await search.getByLabel('공고 검색').fill(keyword);
+            const response = page.waitForResponse((response) => {
+                const url = new URL(response.url());
+                return (
+                    url.pathname === '/api/v1/notices' &&
+                    url.searchParams.get('keyword') === keyword
+                );
+            });
+            await search
+                .getByRole('button', { name: '검색', exact: true })
+                .click();
+            const list = await response;
+            assert.equal(list.status(), 200);
+            return (await list.json()).items.map((notice) => notice.id);
+        };
+        assert.deepEqual(await submitSearch('없는공고-' + searchForId), []);
+        await page
+            .getByRole('heading', { name: '조건에 맞는 공고가 없어요' })
+            .waitFor();
+        assert.deepEqual(await submitSearch('준비 검증 공고'), [searchForId]);
+    }
     const title = page.getByRole('button', {
         name: '준비 검증 공고',
         exact: true,
@@ -13,6 +37,13 @@ export async function openFixtureNotice(page) {
     if ((await title.getAttribute('aria-expanded')) !== 'true')
         await title.click();
     await page.getByRole('link', { name: '공고 자세히 보기' }).click();
+    if (searchForId) {
+        await page.waitForURL(
+            (url) => url.pathname === '/notices/' + searchForId,
+        );
+        await page.reload();
+        await page.getByText('준비 검증 공고', { exact: true }).waitFor();
+    }
 }
 
 export async function registerAccount(page, email) {

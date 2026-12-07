@@ -8,12 +8,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createInterface } from 'node:readline';
 import { chromium } from 'playwright-core';
-import { createServer } from 'vite';
+import { createServer, preview } from 'vite';
 import { verifyJourney } from './verify-preparation-journey.mjs';
 
 const frontend = fileURLToPath(new URL('../', import.meta.url));
 const root = path.dirname(path.resolve(frontend));
 const jar = path.resolve(process.argv[2] ?? '');
+const packagedWeb = process.argv[3] && path.resolve(process.argv[3]);
 assert.ok(
     process.argv[2] && jar.endsWith('.jar') && existsSync(jar),
     'Pass the current bootJar path',
@@ -27,7 +28,9 @@ assert.ok(
     'Expected a loopback jibro_test database',
 );
 const schema = 'jibro_verify_' + randomUUID().replaceAll('-', '');
-const evidence = path.join(root, '.tools', 'verification', schema);
+const evidence =
+    process.env.JIBRO_VERIFY_EVIDENCE ||
+    path.join(root, '.tools', 'verification', schema);
 await mkdir(evidence, { recursive: true });
 const localPsql = path.join(root, '.tools/pgsql/bin/psql.exe');
 const psql = existsSync(localPsql) ? localPsql : 'psql';
@@ -160,20 +163,50 @@ try {
             ).replaceAll('FIXTURE_NOTICE_ID', id),
     );
     const target = 'http://127.0.0.1:' + port;
-    process.env.VITE_API_MODE = 'server';
-    server = await createServer({
-        root: frontend,
-        logLevel: 'error',
-        cacheDir: path.join(frontend, 'node_modules/.vite-verification'),
-        server: {
-            host: '127.0.0.1',
-            port: Number(process.env.JIBRO_VERIFY_PORT ?? 5183),
-            strictPort: true,
-            proxy: { '/api': { target, changeOrigin: true } },
-        },
-    });
-    await server.listen();
+    const listener = {
+        host: '127.0.0.1',
+        port: Number(process.env.JIBRO_VERIFY_PORT ?? (packagedWeb ? 0 : 5183)),
+        strictPort: true,
+        proxy: { '/api': { target, changeOrigin: true } },
+    };
+    if (packagedWeb) {
+        server = await preview({
+            configFile: false,
+            root: packagedWeb,
+            logLevel: 'error',
+            build: { outDir: packagedWeb },
+            preview: listener,
+        });
+    } else {
+        process.env.VITE_API_MODE = 'server';
+        server = await createServer({
+            root: frontend,
+            logLevel: 'error',
+            cacheDir: path.join(frontend, 'node_modules/.vite-verification'),
+            server: listener,
+        });
+        await server.listen();
+    }
     const origin = 'http://127.0.0.1:' + server.httpServer.address().port;
+    if (packagedWeb) {
+        const index = await readFile(path.join(packagedWeb, 'index.html'));
+        const entry = await fetch(origin + '/index.html', {
+            headers: { Range: 'bytes=0-' },
+        });
+        assert.equal(
+            entry.status,
+            206,
+            'Expected the complete static index file as a byte range',
+        );
+        report.servedIndexSHA256 = createHash('sha256')
+            .update(Buffer.from(await entry.arrayBuffer()))
+            .digest('hex');
+        assert.equal(
+            report.servedIndexSHA256,
+            createHash('sha256').update(index).digest('hex'),
+            'Served index differs from the packaged index',
+        );
+    }
     const health = await (await fetch(origin + '/api/v1/health')).json();
     assert.equal(health.database, 'UP');
     browser = await chromium.launch({
@@ -209,8 +242,9 @@ try {
             origin,
     );
 } catch (error) {
-    report.error = error.message.split('\n')[0];
+    report.error = error.message.slice(0, 1000);
     if (page) {
+        report.failedPath = new URL(page.url()).pathname;
         await page
             .screenshot({ path: path.join(evidence, 'failure.png') })
             .catch(() => {});

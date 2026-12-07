@@ -1,6 +1,6 @@
 ---
 name: verify-jibro
-description: 집으로의 내 준비 저장, 일회성 조건 확인, 보관·복원·삭제 흐름을 수정할 때 브라우저, Spring API, PostgreSQL로 동작을 재검증한다.
+description: 집으로의 공고 검색·상세·준비 재개, 내 준비 저장, 일회성 확인, 보관·복원·삭제를 개발 빌드와 릴리스 후보 ZIP에서 브라우저·Spring·PostgreSQL로 검증한다.
 ---
 
 # 집으로 준비 검증
@@ -14,6 +14,8 @@ Windows에서 로컬 PostgreSQL과 프런트 의존성이 준비된 상태로 �
 `.tools/pgsql/bin/pg_isready.exe -h 127.0.0.1 -p 15432`로 기본 로컬 DB를 확인한다. 검증기는 loopback의 `jibro_test`에 고유 스키마를 만들고 Flyway를 적용한다. 준비 공고를 넣고 프런트 프록시의 `/api/v1/health`에서 DB 응답을 확인한 뒤 새 브라우저 컨텍스트를 연다.
 
 ## 화면 조작과 판정
+
+릴리스 후보 ZIP은 [검색·상세·준비 재개](features/release-candidate.md)의 명령으로 실행한다.
 
 [기능별 검증 경로](features/README.md)를 따른다. 실행 코드는 `frontend/scripts/verify-preparation-journey.mjs`에 있다. Windows·CI에서 같은 공고와 조작 경로를 사용한다.
 
