@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 export async function verifyPublicRoutes(page, id, width, personalState) {
     const routes = [
         ['/guide', page.getByRole('searchbox', { name: '가이드 검색' })],
-        ['/notices', page.getByRole('searchbox', { name: '공고 검색' })],
+        [
+            '/notices',
+            page.getByRole('button', { name: '준비 검증 공고', exact: true }),
+        ],
         [
             '/notices/' + id,
             page.getByText('준비 검증 공고', { exact: true }).first(),
