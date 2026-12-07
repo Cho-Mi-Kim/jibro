@@ -305,8 +305,9 @@ class OneTimeCheckIntegrationTest {
         var assessment = org.jibro.collection.review.SuwonSupplementarySources.assess(org.jibro.collection.review.SuwonSupplementarySources.sources());
         assertTrue(assessment.ready(), assessment.issues().toString());
         var candidate = assessment.candidate();
+        var today = LocalDate.now();
         var generated = notices.insert(UUID.randomUUID().toString(), "자동 대조한 수원 안내", "LH", "경기", "행복주택",
-            assessment.startDate(), assessment.endDate(), LocalDate.of(2026, 11, 18), candidate);
+            today.minusDays(1), today.plusDays(30), today, candidate);
         notices.samplePublish(generated, "PASS");
         var recorded = saved.start(owner, generated, 1);
         for (String type : List.of("STUDENT", "YOUTH", "HOUSING_BENEFIT", "UNKNOWN")) {

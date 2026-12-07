@@ -55,6 +55,10 @@ export const api = {
         clearToken();
     },
     preparations: () => call<PreparationListItem[]>('/preparations'),
+    answerMemory: () =>
+        call<import('./applicantAnswerMemory').ApplicantAnswerHistory[]>(
+            '/preparations/answer-memory',
+        ),
     preparation: (id: string) =>
         call<Preparation>('/preparations/' + encodeURIComponent(id)).then(
             withReviewedConditions,
@@ -66,10 +70,16 @@ export const api = {
             revision,
             version,
         }),
-    answers: (id: string, revision: number, answers: Record<string, Answer>) =>
+    answers: (
+        id: string,
+        revision: number,
+        answers: Record<string, Answer>,
+        answeredQuestionId?: string,
+    ) =>
         call<Preparation>('/preparations/' + id + '/answers', 'PUT', {
             revision,
             answers,
+            answeredQuestionId,
         }),
     document: (
         id: string,

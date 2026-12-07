@@ -22,7 +22,8 @@ public class PreparationController {
     public record Start(@NotNull UUID noticeId, @Min(1) int version) {
     }
 
-    public record Answers(@Min(1) int revision, @NotNull Map<String, Object> answers) {
+    public record Answers(@Min(1) int revision, @NotNull Map<String, Object> answers,
+                          @Size(max = 200) String answeredQuestionId) {
     }
 
     public record Refresh(@Min(1) int revision, @Min(1) int version) {
@@ -62,6 +63,12 @@ public class PreparationController {
         return service.get(jwt.getSubject(), id);
     }
 
+    @GetMapping("/answer-memory")
+    org.springframework.http.ResponseEntity<List<ApplicantAnswerHistory>> answerHistory(@AuthenticationPrincipal Jwt jwt) {
+        return org.springframework.http.ResponseEntity.ok().cacheControl(org.springframework.http.CacheControl.noStore())
+            .body(service.answerHistory(jwt.getSubject()));
+    }
+
     @PostMapping
     Preparation start(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody Start body) {
         return service.start(jwt.getSubject(), body.noticeId(), body.version());
@@ -69,7 +76,7 @@ public class PreparationController {
 
     @PutMapping("/{id}/answers")
     Preparation answers(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id, @Valid @RequestBody Answers body) {
-        return service.answers(jwt.getSubject(), id, body.revision(), body.answers());
+        return service.answers(jwt.getSubject(), id, body.revision(), body.answers(), body.answeredQuestionId());
     }
 
     @PatchMapping("/{id}/documents/{documentId}")

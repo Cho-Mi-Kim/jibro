@@ -286,6 +286,7 @@ public final class HousingModels {
         public Map<String, String> documentConditions = Map.of();
         public Map<String, List<String>> documentConditionValues = Map.of();
         public Map<String, Object> answers = new LinkedHashMap<>();
+        public Map<String, String> answerRecordedAt = new LinkedHashMap<>();
         public List<Document> documents = new ArrayList<>();
         public List<Schedule> schedules = new ArrayList<>();
         public List<String> warnings = new ArrayList<>();

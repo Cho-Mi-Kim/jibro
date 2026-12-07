@@ -12,7 +12,12 @@ import { QuestionInput } from '../features/preparation/QuestionInput';
 import { bindClasses } from '../shared/styles/classes';
 import { useEffect, useRef, useState } from 'react';
 import { useUnsavedChanges } from '../shared/ui/useUnsavedChanges';
-import { useLocation, useNavigate, useSearchParams } from 'react-router';
+import {
+    useLocation,
+    useNavigate,
+    useSearchParams,
+    useParams,
+} from 'react-router';
 import { useMutation } from '@tanstack/react-query';
 import { api } from '../features/housing/api';
 import type { Answer } from '../features/housing/types';
@@ -32,6 +37,9 @@ import { getQuestionStep } from '../features/preparation/questionNavigation';
 import { answerConflictMessages } from '../features/housing/answerDependencies';
 import { updateApplicantAnswer } from '../features/preparation/applicantQuestion';
 import { applicantInputQuestions } from '../features/housing/preparationApplicability';
+import { useRememberedAnswer } from '../features/preparation/useRememberedAnswer';
+import { RememberedAnswerNotice } from '../features/preparation/RememberedAnswerNotice';
+import { useSession } from '../features/auth/useSession';
 
 const cx = bindClasses(questionsClasses);
 
@@ -40,6 +48,17 @@ export function ConditionsPage({
 }: {
     mode: 'questions' | 'tab' | 'result';
 }) {
+    const { user } = useSession();
+    const { preparationId } = useParams();
+    return (
+        <ConditionsContent
+            key={`${user?.id ?? 'guest'}:${preparationId}:${mode}`}
+            mode={mode}
+        />
+    );
+}
+
+function ConditionsContent({ mode }: { mode: 'questions' | 'tab' | 'result' }) {
     const edit = mode === 'questions';
     const { state } = useLocation();
     const q = usePreparation();
@@ -87,6 +106,18 @@ export function ConditionsPage({
         : 0;
     const question = questions[step];
     const questionId = question?.id;
+    const remembered = useRememberedAnswer({
+        question,
+        questions: p?.questions ?? [],
+        answers: { ...p?.answers, ...answers },
+        scope: `${p?.id ?? ''}:${p?.version ?? ''}`,
+        preparationId: p?.id,
+        enabled: edit && p?.guideState === 'AVAILABLE',
+    });
+    const displayedAnswers =
+        question && remembered.answer !== undefined
+            ? { ...answers, [question.id]: remembered.answer }
+            : answers;
     useEffect(() => {
         if (!edit || !questionId || params.get('question') === questionId)
             return;
@@ -108,6 +139,7 @@ export function ConditionsPage({
                 p!.id,
                 p!.revision,
                 updateApplicantAnswer(p!.questions, p!.answers, id, value),
+                id,
             ),
         onSuccess: (next, { id, value }) => {
             saved(next);
@@ -239,25 +271,34 @@ export function ConditionsPage({
                             onClick={handleDisclosureCardClick}
                         >
                             <fieldset key={question.id}>
+                                <RememberedAnswerNotice {...remembered} />
                                 <QuestionPrompt
                                     question={question}
                                     reviewIssues={p.reviewIssues}
-                                    answers={{ ...p.answers, ...answers }}
+                                    answers={{
+                                        ...p.answers,
+                                        ...displayedAnswers,
+                                    }}
                                     questions={p.questions}
                                 />
                                 <QuestionInput
                                     question={question}
-                                    answers={{ ...p.answers, ...answers }}
+                                    answers={{
+                                        ...p.answers,
+                                        ...displayedAnswers,
+                                    }}
                                     questions={p.questions}
                                     value={
-                                        answers[question.id] ??
+                                        displayedAnswers[question.id] ??
                                         p.answers[question.id]
                                     }
                                     disabled={
                                         save.isPending ||
                                         p.guideState !== 'AVAILABLE'
                                     }
-                                    onRepeatChoice={() => submit(answers, true)}
+                                    onRepeatChoice={() =>
+                                        submit(displayedAnswers, true)
+                                    }
                                     onChange={(value) => {
                                         const next = {
                                             ...answers,
@@ -300,12 +341,12 @@ export function ConditionsPage({
                                         save.isPending ||
                                         !validSubmittedAnswer(
                                             question,
-                                            answers[question.id] ??
+                                            displayedAnswers[question.id] ??
                                                 p.answers[question.id],
                                         ) ||
                                         p.guideState !== 'AVAILABLE'
                                     }
-                                    onClick={() => submit(answers)}
+                                    onClick={() => submit(displayedAnswers)}
                                 >
                                     {save.isPending ? '저장 중…' : '다음'}
                                 </Button>

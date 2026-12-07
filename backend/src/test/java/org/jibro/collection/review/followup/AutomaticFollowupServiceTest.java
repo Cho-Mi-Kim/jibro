@@ -138,15 +138,17 @@ class AutomaticFollowupServiceTest {
     void workerRechecksMethodEvidenceBeforePublishingOnlyTheIntakeDates() throws Exception {
         var content = primary.originalContent();
         String file = "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=321";
-        var parts = List.of(new Part("공고문 1쪽", "현장 접수 기간: 2026.12.01 10:00 ~ 2026.12.02 15:00"));
+        var start = LocalDate.now(java.time.ZoneId.of("Asia/Seoul")).plusDays(1);
+        var end = start.plusDays(1);
+        var parts = List.of(new Part("공고문 1쪽", "현장 접수 기간: " + start + " 10:00 ~ " + end + " 15:00"));
         var sources = List.of(new Source("공식 상세 본문", content.evidence().url(), "a".repeat(64), "EXTRACTED", "", List.of(),
-                        List.of(new Part("공식 상세 본문 · 항목 1", "접수기간: 2026.12.01 ~ 2026.12.03"))),
+                        List.of(new Part("공식 상세 본문 · 항목 1", "접수기간: " + start + " ~ " + end.plusDays(1)))),
                 new Source("모집공고.pdf", file, "b".repeat(64), "EXTRACTED", "", List.of(), parts));
         var draft = new Draft(UUID.randomUUID().toString(), notice.toString(), 2, "READY", Instant.now().minusSeconds(10), "", sources);
         var input = new Primary(new AutomaticReviewRepository.ExtractionSnapshot(draft, "e".repeat(64)), content);
         var found = new OfficialFollowupModels.Discovery(Instant.now(), List.of(), List.of());
-        var window = new org.jibro.collection.review.IntakeChannelDates.Window("현장", "", LocalDate.of(2026, 12, 1),
-                LocalDate.of(2026, 12, 2), "https://www.myhome.go.kr/");
+        var window = new org.jibro.collection.review.IntakeChannelDates.Window("현장", "", start,
+                end, "https://www.myhome.go.kr/");
         when(queue.primary(job)).thenReturn(Optional.of(input));
         when(queue.stage(eq(job), eq(input), anyString(), any(), anyString(), any())).thenReturn(receipt);
         when(discovery.discover(any(), any())).thenReturn(found);

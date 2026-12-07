@@ -68,8 +68,11 @@ public class PreparationService {
         p.followUp = old.followUp;
         for (var question : p.questions) {
             // Only an identical question contract may retain an old answer.
-            if (old.questions.contains(question) && old.answers.containsKey(question.id()))
+            if (old.questions.contains(question) && old.answers.containsKey(question.id())) {
                 p.answers.put(question.id(), old.answers.get(question.id()));
+                if (old.answerRecordedAt != null && old.answerRecordedAt.containsKey(question.id()))
+                    p.answerRecordedAt.put(question.id(), old.answerRecordedAt.get(question.id()));
+            }
         }
         PreparationSnapshots.recalculateDocuments(next);
         for (var d : p.documents) {
@@ -88,9 +91,40 @@ public class PreparationService {
     }
 
     public Preparation answers(String user, UUID id, int revision, Map<String, ?> answers) {
+        return answers(user, id, revision, answers, null);
+    }
+
+    public Preparation answers(String user, UUID id, int revision, Map<String, ?> answers, String answeredQuestionId) {
         Snapshot snap = editable(user, id, revision);
+        if (answeredQuestionId != null && (answers == null || !answers.containsKey(answeredQuestionId)))
+            throw new IllegalArgumentException();
+        Map<String, Object> previous = new LinkedHashMap<>(snap.preparation().answers);
         PreparationSnapshots.applyAnswers(snap, answers);
+        var p = snap.preparation();
+        var recordedAt = p.answerRecordedAt == null ? new LinkedHashMap<String, String>() : new LinkedHashMap<>(p.answerRecordedAt);
+        recordedAt.keySet().retainAll(p.answers.keySet());
+        String now = java.time.Instant.now().toString();
+        for (var question : p.questions) {
+            if (!p.answers.containsKey(question.id())) continue;
+            if (question.id().equals(answeredQuestionId) || !sameAnswer(question, previous.get(question.id()), p.answers.get(question.id())))
+                recordedAt.put(question.id(), now);
+        }
+        p.answerRecordedAt = recordedAt;
         return save(snap);
+    }
+
+    private boolean sameAnswer(Question question, Object previous, Object next) {
+        if (previous == null) return false;
+        try {
+            return Objects.equals(org.jibro.notice.QuestionAnswers.normalize(question, previous), next);
+        } catch (IllegalArgumentException invalidLegacyAnswer) {
+            return false;
+        }
+    }
+
+    @Transactional(readOnly = true)
+    public List<ApplicantAnswerHistory> answerHistory(String user) {
+        return repository.answerHistory(UUID.fromString(user));
     }
 
     public Preparation document(String user, UUID id, String documentId, int revision, DocumentState state, String note) {
