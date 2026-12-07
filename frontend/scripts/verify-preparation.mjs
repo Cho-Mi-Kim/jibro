@@ -205,7 +205,7 @@ try {
     delete report.active;
     report.status = 'passed';
     console.log(
-        'PASS: saved answers survive reload, one-time answers leave the DB unchanged. ' +
+        'PASS: preparation persistence, account switch, archive, restore and deletion. ' +
             origin,
     );
 } catch (error) {

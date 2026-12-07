@@ -1,13 +1,27 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
 
+export const verificationPassword = 'Journey-test-2026!';
+
+export async function openFixtureNotice(page) {
+    const menu = page.getByRole('navigation', { name: '주 메뉴', exact: true });
+    await menu.getByRole('link', { name: '공고', exact: true }).click();
+    const title = page.getByRole('button', {
+        name: '준비 검증 공고',
+        exact: true,
+    });
+    if ((await title.getAttribute('aria-expanded')) !== 'true')
+        await title.click();
+    await page.getByRole('link', { name: '공고 자세히 보기' }).click();
+}
+
 export async function registerAccount(page, email) {
     await page.locator('input[name=name]').fill('검증 사용자');
     await page.locator('input[name=email]').fill(email);
-    await page.locator('input[name=password]').fill('Journey-test-2026!');
+    await page.locator('input[name=password]').fill(verificationPassword);
     await page
         .locator('input[name=confirmPassword]')
-        .fill('Journey-test-2026!');
+        .fill(verificationPassword);
     await page.getByRole('button', { name: '가입 후 로그인' }).click();
     await page.waitForURL((url) => url.pathname !== '/signup');
     const regionSaved = page.waitForResponse(
@@ -100,11 +114,7 @@ export async function verifyAccountSwitch(
         };
         sample();
     });
-    await menu.getByRole('link', { name: '공고', exact: true }).click();
-    await page
-        .getByRole('button', { name: '준비 검증 공고', exact: true })
-        .click();
-    await page.getByRole('link', { name: '공고 자세히 보기' }).click();
+    await openFixtureNotice(page);
     await page.getByRole('button', { name: '내 조건 확인하기' }).click();
     step('B의 빈 답변 목록 확인 후 A 응답 전달');
     const bResponse = page.waitForResponse((response) =>

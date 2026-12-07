@@ -21,6 +21,6 @@ export function useSaved() {
     const { user } = useSession();
     return (p: Preparation) => {
         client.setQueryData(['preparation', user?.id, p.id], p);
-        void client.invalidateQueries({ queryKey: ['preparations'] });
+        void client.invalidateQueries({ queryKey: ['preparations', user?.id] });
     };
 }

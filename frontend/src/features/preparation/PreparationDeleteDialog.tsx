@@ -5,6 +5,10 @@ import { useNavigate } from 'react-router';
 import { useSession } from '../auth/useSession';
 import { demoMode } from '../../shared/api/transport';
 import { preparationDeletionApi } from './preparationDeletionApi';
+import {
+    refreshPreparationLists,
+    removeDeletedPreparation,
+} from './preparationCache';
 import { forgetPreparation } from './useActivePreparation';
 import { Icon } from '../../shared/ui/Icon';
 import styles from './PreparationDeleteDialog.module.css';
@@ -55,38 +59,14 @@ export function PreparationDeleteDialog({
             }),
         onSuccess: async () => {
             if (user) forgetPreparation(user.id, id);
-            // Cancel requests that could put the deleted snapshot back into a mounted screen.
-            const removedKeys = [
-                'preparation',
-                'preparation-history',
-                'preparation-history-detail',
-                'preparation-deletion',
-            ];
-            await Promise.all(
-                removedKeys.map((key) =>
-                    client.cancelQueries({ queryKey: [key, user?.id, id] }),
-                ),
-            );
-            removedKeys.forEach((key) =>
-                client.removeQueries({ queryKey: [key, user?.id, id] }),
-            );
-            ['preparations', 'archive', 'references'].forEach((key) => {
-                client.setQueriesData(
-                    { queryKey: [key, user?.id] },
-                    (previous: unknown) =>
-                        Array.isArray(previous)
-                            ? previous.filter((item) => item.id !== id)
-                            : previous,
-                );
-            });
+            await removeDeletedPreparation(client, user?.id, id);
             dialog.current?.close();
             setOpen(false);
             if (afterDeleteTo) navigate(afterDeleteTo, { replace: true });
-            await Promise.all(
-                ['preparations', 'archive', 'references', 'alerts'].map((key) =>
-                    client.invalidateQueries({ queryKey: [key, user?.id] }),
-                ),
-            );
+            await Promise.all([
+                refreshPreparationLists(client, user?.id),
+                client.invalidateQueries({ queryKey: ['alerts', user?.id] }),
+            ]);
         },
     });
     const usesMail = !details.data?.passwordLogin || byMail;

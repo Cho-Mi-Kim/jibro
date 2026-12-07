@@ -1,6 +1,6 @@
 ---
 name: verify-jibro
-description: 집으로의 내 준비 저장과 일회성 조건 확인을 수정하거나 검토할 때 실제 모바일 브라우저, Spring API, PostgreSQL로 동작을 재검증한다.
+description: 집으로의 내 준비 저장, 일회성 조건 확인, 보관·복원·삭제 흐름을 수정할 때 브라우저, Spring API, PostgreSQL로 동작을 재검증한다.
 ---
 
 # 집으로 준비 검증

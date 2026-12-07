@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import { verifyLifecycle } from './verify-preparation-lifecycle.mjs';
 import {
     registerAccount,
     verifyAccountSwitch,
@@ -90,7 +91,15 @@ export async function verifyJourney(
         personalState,
         step,
     });
+    const lifecycle = await verifyLifecycle(page, {
+        id,
+        width,
+        evidence,
+        personalState,
+        step,
+    });
     return {
+        lifecycle,
         historyNavigationCleared: true,
         accountSwitch,
         saved: Number(saved),

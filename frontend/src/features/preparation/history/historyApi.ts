@@ -2,7 +2,8 @@ import { call, demoMode } from '../../../shared/api/transport';
 import { ApiError } from '../../../shared/api/client';
 import { withReviewedConditions } from '../../housing/reviewedConditionPresentation';
 import type { Preparation } from '../../housing/types';
-import type { Experience } from '../../member/memberApi';
+import { memberApi } from '../../member/memberApi';
+import { api } from '../../housing/api';
 
 export interface PreparationHistoryEntry {
     version: number;
@@ -27,8 +28,8 @@ export const preparationHistoryApi = {
         if (!demoMode) return call<PreparationHistory>(path(id));
         // The local demo has no persisted guidance-refresh snapshots. Do not invent one.
         const [active, archived] = await Promise.all([
-            call<Preparation[]>('/preparations'),
-            call<Experience[]>('/member/archive'),
+            api.preparations(),
+            memberApi.archive(),
         ]);
         const preparation = active.find((item) => item.id === id);
         const previous = archived.find((item) => item.id === id);
