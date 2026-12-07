@@ -359,43 +359,66 @@ describe('실제 질문 화면의 이전 답변 자동 입력', () => {
         );
         expect(screen.getByRole('button', { name: '결과 확인' })).toBeEnabled();
     });
-    it('내 준비에서도 동일하게 자동 선택하고 다음 버튼을 누를 때만 기존 저장 API로 반영한다', async () => {
-        vi.spyOn(api, 'preparation').mockResolvedValue(preparation);
-        const client = new QueryClient({
-            defaultOptions: { queries: { retry: false } },
-        });
-        render(
-            <QueryClientProvider client={client}>
-                <Session.Provider value={session(user)}>
-                    <MemoryRouter
-                        initialEntries={['/preparations/new/conditions/edit']}
-                    >
-                        <Routes>
-                            <Route
-                                path="/preparations/:preparationId/conditions/edit"
-                                element={<ConditionsPage mode="questions" />}
-                            />
-                            <Route
-                                path="/preparations/:preparationId/conditions/result"
-                                element={<p>저장 결과</p>}
-                            />
-                        </Routes>
-                    </MemoryRouter>
-                </Session.Provider>
-            </QueryClientProvider>,
-        );
-        await screen.findByText('이전 답변을 불러왔어요');
-        expect(api.answers).not.toHaveBeenCalled();
-        await userEvent.click(screen.getByRole('button', { name: '다음' }));
-        await screen.findByText('저장 결과');
-        expect(api.answers).toHaveBeenCalledWith(
-            'new',
-            1,
-            { family: ['SEPARATE'] },
-            'family',
-        );
-        expect(
-            client.getQueryData(['preparation', user.id, 'new']),
-        ).toMatchObject({ answers: { family: ['SEPARATE'] } });
-    });
+    it.each(['다음', '화면 이탈'])(
+        '내 준비에서 이전 답변을 불러온 뒤 %s',
+        async (action) => {
+            vi.spyOn(api, 'preparation').mockResolvedValue(preparation);
+            const client = new QueryClient({
+                defaultOptions: { queries: { retry: false } },
+            });
+            const view = render(
+                <QueryClientProvider client={client}>
+                    <Session.Provider value={session(user)}>
+                        <MemoryRouter
+                            initialEntries={[
+                                '/preparations/new/conditions/edit',
+                            ]}
+                        >
+                            <Routes>
+                                <Route
+                                    path="/preparations/:preparationId/conditions/edit"
+                                    element={
+                                        <ConditionsPage mode="questions" />
+                                    }
+                                />
+                                <Route
+                                    path="/preparations/:preparationId/conditions/result"
+                                    element={<p>저장 결과</p>}
+                                />
+                            </Routes>
+                        </MemoryRouter>
+                    </Session.Provider>
+                </QueryClientProvider>,
+            );
+            await screen.findByText('이전 답변을 불러왔어요');
+            expect(api.answers).not.toHaveBeenCalled();
+            if (action === '화면 이탈') {
+                await userEvent.click(
+                    screen.getByRole('button', { name: '직접 입력' }),
+                );
+                const choice = screen.getByRole('checkbox', {
+                    name: '배우자와 같은 등본이에요',
+                });
+                await userEvent.click(choice);
+                expect(choice).toBeChecked();
+                view.unmount();
+                expect(api.answers).not.toHaveBeenCalled();
+                expect(
+                    client.getQueryData(['preparation', user.id, 'new']),
+                ).toMatchObject({ answers: {} });
+                return;
+            }
+            await userEvent.click(screen.getByRole('button', { name: '다음' }));
+            await screen.findByText('저장 결과');
+            expect(api.answers).toHaveBeenCalledWith(
+                'new',
+                1,
+                { family: ['SEPARATE'] },
+                'family',
+            );
+            expect(
+                client.getQueryData(['preparation', user.id, 'new']),
+            ).toMatchObject({ answers: { family: ['SEPARATE'] } });
+        },
+    );
 });

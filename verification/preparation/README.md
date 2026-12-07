@@ -26,6 +26,6 @@ git -C .tools/pstack checkout dc596cc050ee187d0a3d67360e764e4c8238f543
 python scripts/verify_preparation_model.py --statechart .tools/pstack/pstack/skills/statechart
 ```
 
-검사기는 pstack과 같은 TLC 1.7.4 JAR의 SHA-256을 확인한다. 정상 모델을 검사한 뒤 임시 사본에 결함을 하나씩 넣어 일회성 평가가 저장값을 쓰면 `OnlyExplicitSave`, 이전 평가가 같은 계정의 새 결과를 열면 `StaleIsInert`가 실패하는지 확인한다. 각 실행의 `full.txt`, 반례 경로 2개, `chart/report.md`, `chart/chart.mmd`는 `.tools/verification/preparation-model/run-*/`에 남는다. PR checks의 `preparation-state-model` 아티팩트에서도 내려받을 수 있다. [pstack 원본](https://github.com/cursor/plugins/tree/dc596cc050ee187d0a3d67360e764e4c8238f543/pstack/skills/statechart)
+검사기는 pstack과 같은 TLC 1.7.4 JAR의 SHA-256을 확인한다. 실제 저장값과 사용자가 명시적으로 확정한 계정별 답변이 일치해야 한다. 임시 모델에 결함을 하나씩 넣어 일회성 평가 또는 편집 화면 이탈이 저장값을 쓰면 `OnlyExplicitSave`, 이전 평가가 같은 계정의 새 결과를 열면 `StaleIsInert`가 실패하는지 확인한다. 각 실행의 `full.txt`, 반례 경로 3개, `chart/report.md`, `chart/chart.mmd`는 `.tools/verification/preparation-model/run-*/`에 남는다. PR checks의 `preparation-state-model` 아티팩트에서도 내려받을 수 있다. [pstack 원본](https://github.com/cursor/plugins/tree/dc596cc050ee187d0a3d67360e764e4c8238f543/pstack/skills/statechart)
 
 화면 단독 검사는 `frontend`에서 `npm exec -- vitest run src/pages/RememberedAnswerFlow.test.tsx`로 실행한다.

@@ -44,7 +44,9 @@ def check(jar, spec, out, name, violation=None):
     (out / (name + ".txt")).write_bytes(run.stdout)
     log = run.stdout.decode("utf-8", errors="replace")
     if violation:
-        passed = run.returncode != 0 and f"Action property {violation} is violated" in log
+        passed = run.returncode != 0 and any(
+            f"Error: {kind} {violation} is violated" in log for kind in ("Invariant", "Action property")
+        )
     else:
         passed = run.returncode == 0 and "No error has been found" in log
     if not passed:
@@ -69,8 +71,13 @@ def main():
     # Each control changes one transition in a throwaway copy of the specification.
     controls = [
         ("one-time-write", "OnlyExplicitSave",
-         r"UNCHANGED <<owner, saved, hint, reading, late>>" + "\nFinish",
-         r"saved' = [saved EXCEPT ![owner] = Visible] /\ UNCHANGED <<owner, hint, reading, late>>" + "\nFinish"),
+         r"UNCHANGED <<owner, saved, confirmed, hint, reading, late>>" + "\nFinish",
+         r"saved' = [saved EXCEPT ![owner] = Visible] /\ UNCHANGED <<owner, confirmed, hint, reading, late>>" + "\nFinish"),
+        ("save-on-exit", "OnlyExplicitSave", "UNCHANGED <<saved, confirmed>>\nLeave",
+         r"""UNCHANGED confirmed
+            /\ saved' = IF page = "preparation" /\ draft # 0
+                        THEN [saved EXCEPT ![owner] = draft] ELSE saved
+Leave"""),
         ("stale-result", "StaleIsInert", r"/\ UNCHANGED ui",
          r"""/\ IF late.kind = "evaluate" /\ late.source = owner /\ page = "waiting"
                      THEN page' = "result" ELSE page' = page
