@@ -1,15 +1,17 @@
 import { MyProfileSummary } from '../features/member/MyProfileSummary';
 import { AlertSettingsControl } from '../features/member/AlertSettingsControl';
 import { disconnectThisDevice } from '../features/member/browserDevice';
-import { memberApi } from '../features/member/memberApi';
 import { Disc } from '../shared/ui/Disc';
 import { Icon } from '../shared/ui/Icon';
 import { bindClasses } from '../shared/styles/classes';
 import { Link, useNavigate } from 'react-router';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useSession } from '../features/auth/useSession';
 import { api } from '../features/housing/api';
-import { usePreparationList } from '../features/preparation/usePreparationList';
+import {
+    useArchivedPreparations,
+    usePreparationList,
+} from '../features/preparation/usePreparationList';
 import { Button, State } from '../shared/ui/ui';
 import memberClasses from '../features/member/MyPage.module.css';
 
@@ -34,11 +36,7 @@ export function MyPage() {
         },
     });
     const preparations = usePreparationList();
-    const archive = useQuery({
-        queryKey: ['archive', user?.id],
-        queryFn: memberApi.archive,
-        enabled: !!user,
-    });
+    const archive = useArchivedPreparations();
     const ongoing = preparations.data?.length;
     return (
         <>

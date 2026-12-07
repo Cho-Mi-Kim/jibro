@@ -8,6 +8,8 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useSession } from '../features/auth/useSession';
 import { noticeListTitle } from '../features/housing/noticeDisplay';
 import { useActivePreparation } from '../features/preparation/useActivePreparation';
+import { refreshPreparationLists } from '../features/preparation/preparationCache';
+import { useArchivedPreparations } from '../features/preparation/usePreparationList';
 import { memberApi } from '../features/member/memberApi';
 import { ArchivePreparationSelect } from '../features/member/ArchivePreparationSelect';
 import { PreparationDeleteDialog } from '../features/preparation/PreparationDeleteDialog';
@@ -26,10 +28,7 @@ export function ArchivePage() {
     const { user } = useSession(),
         client = useQueryClient(),
         { query: active, active: currentPreparation } = useActivePreparation();
-    const list = useQuery({
-        queryKey: ['archive', user?.id],
-        queryFn: memberApi.archive,
-    });
+    const list = useArchivedPreparations();
     const [target, setTarget] = useState(''),
         [notes, setNotes] = useState<Record<string, string>>({}),
         [message, setMessage] = useState('');
@@ -62,17 +61,23 @@ export function ArchivePage() {
                       ? '보관했습니다.'
                       : '내 준비로 복원했습니다.',
             );
+            if (op.kind === 'reuse') {
+                await client.invalidateQueries({
+                    queryKey: ['references', user?.id, op.targetId],
+                });
+                return;
+            }
             await Promise.all([
-                client.invalidateQueries({ queryKey: ['archive', user?.id] }),
-                client.invalidateQueries({
-                    queryKey: ['preparations', user?.id],
-                }),
-                client.invalidateQueries({
-                    queryKey: ['preparation', user?.id],
-                }),
-                client.invalidateQueries({
-                    queryKey: ['references', user?.id],
-                }),
+                refreshPreparationLists(client, user?.id),
+                ...[
+                    'preparation',
+                    'preparation-history',
+                    'preparation-deletion',
+                ].map((key) =>
+                    client.invalidateQueries({
+                        queryKey: [key, user?.id, op.id],
+                    }),
+                ),
             ]);
         },
     });
