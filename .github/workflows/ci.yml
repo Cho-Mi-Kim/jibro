@@ -10,6 +10,34 @@ permissions:
   contents: read
 
 jobs:
+  preparation-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          repository: cursor/plugins
+          ref: dc596cc050ee187d0a3d67360e764e4c8238f543
+          path: .tools/pstack
+          sparse-checkout: pstack/skills/statechart
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: python3 scripts/verify_preparation_model.py --statechart .tools/pstack/pstack/skills/statechart
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preparation-state-model
+          include-hidden-files: true
+          path: .tools/verification/preparation-model/
+          retention-days: 7
+
   project-history:
     runs-on: ubuntu-latest
     steps:
