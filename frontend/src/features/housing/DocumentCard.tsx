@@ -74,7 +74,6 @@ export function DocumentCard({
         </>
     );
 
-    // The overview opens all core documents with its single section toggle.
     if (groupOpen !== undefined)
         return (
             <>

@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { createInterface } from 'node:readline';
 import { chromium } from 'playwright-core';
 import { createServer, preview } from 'vite';
+import { verifyPublicRoutes } from './verify-public-routes.mjs';
 import { verifyJourney } from './verify-preparation-journey.mjs';
 
 const frontend = fileURLToPath(new URL('../', import.meta.url));
@@ -222,6 +223,13 @@ try {
         });
         page = await context.newPage();
         page.setDefaultTimeout(15000);
+        report.active = { width, action: '공개 화면 탐색' };
+        const publicRoutes = await verifyPublicRoutes(
+            page,
+            id,
+            width,
+            personalState,
+        );
         const journey = await verifyJourney(page, {
             id,
             width,
@@ -231,7 +239,7 @@ try {
                 report.active = { width, action };
             },
         });
-        report.journeys.push({ width, ...journey });
+        report.journeys.push({ width, publicRoutes, ...journey });
         await context.close();
         page = undefined;
     }

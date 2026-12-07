@@ -5,15 +5,19 @@ import { useQueryClient } from '@tanstack/react-query';
 import { usePreparationRecord } from './usePreparationRecord';
 import type { Preparation } from '../housing/types';
 import { useSession } from '../auth/useSession';
-export function usePreparation() {
+export function usePreparation({ selectCompleted = false } = {}) {
     const { preparationId = '' } = useParams();
     const { user } = useSession();
     const query = usePreparationRecord(preparationId);
     const preparation = query.isSuccess ? query.data : undefined;
     useEffect(() => {
-        if (user && preparation && preparation.progress < 100)
+        if (
+            user &&
+            preparation &&
+            (selectCompleted || preparation.progress < 100)
+        )
             choosePreparation(user.id, preparation.id);
-    }, [user, preparation]);
+    }, [user, preparation, selectCompleted]);
     return { ...query, data: preparation };
 }
 export function useSaved() {

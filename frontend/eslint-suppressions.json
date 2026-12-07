@@ -1,0 +1,137 @@
+{
+    "src/app/Shell.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/features/accessibility/AccessibilityProvider.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/features/analytics/AnalyticsConsent.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/features/auth/SessionProvider.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/features/housing/NoticeFilters.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/features/housing/NoticeHousingSupply.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/features/housing/NoticeReviewIssuesDialog.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/features/housing/NoticeSort.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/features/housing/NoticeStatusBadges.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/features/housing/StationAccess.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/features/member/ArchivePreparationSelect.tsx": {
+        "no-restricted-syntax": {
+            "count": 2
+        }
+    },
+    "src/features/member/ForegroundAlerts.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/features/member/RegionSettings.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/features/preparation/ApplicationRecordDialog.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/features/preparation/DocumentEditor.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/features/preparation/OneTimeCheckSession.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/features/preparation/QuestionPrompt.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/features/security/TurnstileWidget.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/features/security/VisitorGate.tsx": {
+        "no-restricted-syntax": {
+            "count": 2
+        }
+    },
+    "src/pages/AccountPages.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/pages/AlertsPage.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/pages/ConditionsPage.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/pages/DocumentsPage.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/pages/GuidePage.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/pages/NoticePages.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/pages/SchedulePage.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    },
+    "src/pages/StartPreparationPage.tsx": {
+        "no-restricted-syntax": {
+            "count": 1
+        }
+    }
+}

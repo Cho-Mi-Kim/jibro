@@ -108,6 +108,18 @@ export function answerDemoPreparation(
 }
 
 // The static preview has no Java server; these rules implement its preparation contract.
+export function houseStage(progress: number) {
+    return progress < 20
+        ? 1
+        : progress < 40
+          ? 2
+          : progress < 70
+            ? 3
+            : progress < 100
+              ? 4
+              : 5;
+}
+
 export function assessDemoPreparation(p: Preparation): Preparation {
     const questions = applicantQuestions(
         visiblePreparationQuestions(p),
@@ -245,16 +257,7 @@ export function assessDemoPreparation(p: Preparation): Preparation {
     return {
         ...p,
         progress,
-        houseStage:
-            progress < 20
-                ? 1
-                : progress < 40
-                  ? 2
-                  : progress < 70
-                    ? 3
-                    : progress < 100
-                      ? 4
-                      : 5,
+        houseStage: houseStage(progress),
         warnings,
         nextAction,
     };

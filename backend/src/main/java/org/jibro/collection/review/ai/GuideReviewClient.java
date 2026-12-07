@@ -90,7 +90,7 @@ public class GuideReviewClient {
                 return failure(Status.AUTH_ERROR, "GUIDE_AI_AUTH_REJECTED");
             if (response.status() == 429) return failure(Status.RATE_LIMITED, "GUIDE_AI_RATE_LIMITED");
             if (response.status() != 200) return failure(Status.PROVIDER_ERROR, "GUIDE_AI_HTTP_REJECTED");
-            if (response.body() == null || response.body().length > GeminiResponseSubscriber.MAX_BYTES)
+            if (response.body() == null || response.body().length > GeminiReviewClient.MAX_RESPONSE_BYTES)
                 return failure(Status.INVALID_OUTPUT, "GUIDE_AI_RESPONSE_TOO_LARGE");
             var root = json.readTree(response.body());
             if (root == null || !root.path("candidates").isArray() || root.path("candidates").size() != 1)

@@ -1,3 +1,4 @@
+import { mockDialogMethods } from '../test/dialogMethods';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
     act,
@@ -96,12 +97,7 @@ function notice(id = 'first'): Notice {
         ],
     };
 }
-const dialogMethods = Object.fromEntries(
-    ['showModal', 'close'].map((name) => [
-        name,
-        Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, name),
-    ]),
-);
+mockDialogMethods(true);
 const clients: QueryClient[] = [];
 beforeEach(() => {
     vi.stubGlobal(
@@ -123,32 +119,9 @@ beforeEach(() => {
         error: null,
         refresh: async () => {},
     });
-    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
-        configurable: true,
-        value: function (this: HTMLDialogElement) {
-            this.open = true;
-            this.querySelector<HTMLButtonElement>('button')?.focus();
-        },
-    });
-    Object.defineProperty(HTMLDialogElement.prototype, 'close', {
-        configurable: true,
-        value: function (this: HTMLDialogElement) {
-            this.open = false;
-            this.dispatchEvent(new Event('close'));
-        },
-    });
 });
 afterEach(() => {
     clients.splice(0).forEach((client) => client.clear());
-    for (const [name, descriptor] of Object.entries(dialogMethods)) {
-        if (descriptor)
-            Object.defineProperty(
-                HTMLDialogElement.prototype,
-                name,
-                descriptor,
-            );
-        else Reflect.deleteProperty(HTMLDialogElement.prototype, name);
-    }
     vi.restoreAllMocks();
 });
 function mount() {

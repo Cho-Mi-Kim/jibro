@@ -1,3 +1,4 @@
+import { mockDialogMethods } from '../../test/dialogMethods';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -37,33 +38,9 @@ const preparation: Preparation = {
     nextAction: { label: '', reason: '', path: '' },
 };
 
-const dialogMethods = {
-    showModal: Object.getOwnPropertyDescriptor(
-        HTMLDialogElement.prototype,
-        'showModal',
-    ),
-    close: Object.getOwnPropertyDescriptor(
-        HTMLDialogElement.prototype,
-        'close',
-    ),
-};
+mockDialogMethods();
 beforeEach(() => {
     saved.mockReset();
-    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
-        configurable: true,
-        writable: true,
-        value: function (this: HTMLDialogElement) {
-            this.open = true;
-        },
-    });
-    Object.defineProperty(HTMLDialogElement.prototype, 'close', {
-        configurable: true,
-        writable: true,
-        value: function (this: HTMLDialogElement) {
-            this.open = false;
-            this.dispatchEvent(new Event('close'));
-        },
-    });
     vi.stubGlobal(
         'ResizeObserver',
         class {
@@ -75,16 +52,6 @@ beforeEach(() => {
 });
 afterEach(() => {
     vi.restoreAllMocks();
-    for (const method of ['showModal', 'close'] as const) {
-        const descriptor = dialogMethods[method];
-        if (descriptor)
-            Object.defineProperty(
-                HTMLDialogElement.prototype,
-                method,
-                descriptor,
-            );
-        else Reflect.deleteProperty(HTMLDialogElement.prototype, method);
-    }
 });
 
 function mount(overrides: Partial<Preparation> = {}) {

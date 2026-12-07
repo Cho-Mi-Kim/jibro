@@ -1,3 +1,4 @@
+import { mockDialogMethods } from '../../test/dialogMethods';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -8,9 +9,7 @@ import type { User } from '../housing/types';
 import { memberApi } from './memberApi';
 import { AlertSettingsControl } from './AlertSettingsControl';
 
-const originalMethods = Object.getOwnPropertyDescriptors(
-    HTMLDialogElement.prototype,
-);
+mockDialogMethods();
 beforeEach(() => {
     vi.stubGlobal(
         'ResizeObserver',
@@ -20,32 +19,9 @@ beforeEach(() => {
             disconnect() {}
         },
     );
-    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
-        configurable: true,
-        value: function (this: HTMLDialogElement) {
-            this.open = true;
-        },
-    });
-    Object.defineProperty(HTMLDialogElement.prototype, 'close', {
-        configurable: true,
-        value: function (this: HTMLDialogElement) {
-            this.open = false;
-            this.dispatchEvent(new Event('close'));
-        },
-    });
 });
 afterEach(() => {
     vi.restoreAllMocks();
-    for (const method of ['showModal', 'close']) {
-        const original = originalMethods[method];
-        if (original)
-            Object.defineProperty(
-                HTMLDialogElement.prototype,
-                method,
-                original,
-            );
-        else Reflect.deleteProperty(HTMLDialogElement.prototype, method);
-    }
 });
 
 function Location() {

@@ -26,6 +26,14 @@ class PreparationRulesTest {
     }
 
     @Test
+    void houseStageMatchesTheProvedModelAtEveryPercentage() throws Exception {
+        var stages = Files.readString(Path.of("../data/contracts/preparation-house-stages.txt")).strip();
+        assertEquals(101, stages.length());
+        for (int percent = 0; percent <= 100; percent++)
+            assertEquals(Character.digit(stages.charAt(percent), 10), PreparationRules.houseStage(percent), "progress " + percent);
+    }
+
+    @Test
     void documentNecessityUsesItsDeclaredQuestionAndAcceptedOptions() {
         var questions = List.of(new Question("route", "신청 유형", "", null,
                 List.of(new AnswerOption("STUDENT", "대학생"), new AnswerOption("GRADUATE", "졸업생"),

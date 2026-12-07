@@ -3,7 +3,6 @@ import { recruitmentRegionLabel } from './noticeRegions';
 
 type HousingSource = Pick<Notice, 'region' | 'type'>;
 
-// region already contains the recruitment area confirmed for this notice.
 export function noticeHousingFacts(notice: HousingSource) {
     return [
         {
