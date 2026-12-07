@@ -74,7 +74,7 @@ jobs:
       run:
         working-directory: backend
     services:
-      postgres:
+      postgres: &verification-postgres
         image: postgres:17.6
         env:
           POSTGRES_DB: jibro_test
@@ -84,7 +84,7 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U jibro -d jibro_test"
           --health-interval 5s --health-timeout 3s --health-retries 15
-    env:
+    env: &verification-db
       DB_USERNAME: jibro
       DB_PASSWORD: ci-only-password
       TEST_DB_URL: jdbc:postgresql://localhost:5432/jibro_test
@@ -156,3 +156,64 @@ jobs:
           name: frontend-production
           path: frontend/dist
       - run: python scripts/ops/verify_edge.py
+
+  release-candidate:
+    needs: [frontend, backend, preparation-model, project-history, operations, edge-security]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres: *verification-postgres
+    env: *verification-db
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontend-production
+          path: frontend/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: backend-production
+          path: backend/build/libs
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - working-directory: frontend
+        run: |
+          npm ci
+          npx --no-install playwright-core install --with-deps chromium
+      - name: Package the tested production builds
+        run: python scripts/ops/package_release.py --output ".tools/releases/$GITHUB_SHA"
+      - name: Verify the ZIP with Chromium, Spring and PostgreSQL
+        run: python scripts/ops/verify_release_candidate.py ".tools/releases/$GITHUB_SHA.zip" --expect-head "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-candidate-evidence
+          include-hidden-files: true
+          path: |
+            .tools/verification/release-candidate-*/*.json
+            .tools/verification/release-candidate-*/*.png
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: failed-candidate-for-reproduction
+          include-hidden-files: true
+          path: .tools/releases/*.zip
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deployment-package
+          include-hidden-files: true
+          if-no-files-found: error
+          path: .tools/releases/*.zip
+          retention-days: 7

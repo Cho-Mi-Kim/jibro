@@ -49,9 +49,12 @@ export async function verifyLifecycle(
     assert.equal(saved.snapshot.preparation.answers.household, 4);
     assert.equal(saved.archived_at, null);
     assert.ok(!before.preparations.some((row) => row.id === preparationId));
-    await openFixtureNotice(page);
+    step('없는 공고 검색 → 제목 검색 → 상세 새로고침 → 기존 준비 재개');
+    const beforeResume = personalState();
+    await openFixtureNotice(page, id);
     await button('준비 이어하기').click();
     await page.waitForURL('**/preparations/' + preparationId);
+    assert.deepEqual(personalState(), beforeResume);
 
     step('보관 후 공고 상세와 이전 안내 확인');
     await archive();
@@ -125,6 +128,11 @@ export async function verifyLifecycle(
         path: path.join(evidence, 'deleted-' + width + '.png'),
     });
     return {
+        searchResume: {
+            noticeId: id,
+            preparationId,
+            savedAnswer: saved.snapshot.preparation.answers.household,
+        },
         savedAnswer: 4,
         restoredAnswer: restored.snapshot.preparation.answers.household,
         memoPreserved: true,

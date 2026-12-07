@@ -136,6 +136,7 @@ hook이 추가할 수 있는 파일은 새 자동 수집 기록과 이 문서의
 | 확인 필요 | [내 준비 보관·복원·삭제의 조회 상태 정리](entries/2026-12-07-preparation-lifecycle.md) | 확인 필요 |
 | 확인 필요 | [내 준비의 계정 전환과 브라우저 이동 검증](entries/2026-12-07-preparation-session-browser.md) | 확인 필요 |
 | 확인 필요 | [내 준비와 일회성 화면의 지연 응답 순서 검증](entries/2026-12-07-preparation-state-model.md) | 확인 필요 |
+| 확인 필요 | [릴리스 후보 ZIP에서 공고 검색과 준비 재개 검증](entries/2026-12-07-release-candidate-journey.md) | 확인 필요 |
 | 2026-12-02 | [새 공고 확인 필요 사유의 쉬운 요약 자동 적용](entries/2026-12-02-automatic-review-reason-summary.md) | 근거 정리·담당자 검토 전 |
 | 2026-12-02 | [핵심 요약의 평면도·주택형별 임대조건](entries/2026-12-02-housing-supply-summary.md) | 완료 |
 | 2026-12-02 | [증평 송산5 최신 정정본 검토와 확인 필요 사유 목록](entries/2026-12-02-jeungpyeong-review-partial-inventory.md) | 근거 정리·담당자 검토 전 |
