@@ -23,7 +23,8 @@ export async function verifyLifecycle(
     async function archive() {
         await openArchive();
         await page
-            .getByRole('textbox', { name: /다음 준비에 참고할 메모/ })
+            .getByRole('region', { name: '준비 기록 보관' })
+            .getByRole('textbox', { name: /메모/ })
             .fill(note);
         await button('이 준비 건 보관').click();
         await page
