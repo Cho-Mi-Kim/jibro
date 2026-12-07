@@ -210,6 +210,34 @@ try {
     }
     const health = await (await fetch(origin + '/api/v1/health')).json();
     assert.equal(health.database, 'UP');
+    if (packagedWeb && process.env.JIBRO_BOMBADIL) {
+        report.active = { action: '배포 ZIP 공개 경로 속성 검사' };
+        const before = personalState();
+        const child = spawn(
+            process.env.JIBRO_BOMBADIL,
+            [
+                'browser',
+                'test',
+                '--headless',
+                '--no-sandbox',
+                '--exit-on-violation',
+                '--time-limit',
+                '45s',
+                '--output-path',
+                path.join(evidence, 'public.trace'),
+                origin + '/guide',
+                path.join(root, 'scripts/bombadil/guide.ts'),
+            ],
+            {
+                stdio: 'inherit',
+                env: { ...process.env, CHROME: chromium.executablePath() },
+            },
+        );
+        const [code] = await once(child, 'exit');
+        assert.equal(code, 0, 'Bombadil public route properties');
+        assert.deepEqual(personalState(), before);
+        report.publicPropertiesPassed = true;
+    }
     browser = await chromium.launch({
         channel:
             process.env.JIBRO_BROWSER_CHANNEL ||

@@ -235,6 +235,12 @@ jobs:
           npx --no-install playwright-core install --with-deps chromium
       - name: Package the tested production builds
         run: python scripts/ops/package_release.py --output ".tools/releases/$GITHUB_SHA"
+      - name: Install pinned Bombadil for the packaged public routes
+        run: |
+          curl -fsSL --retry 3 https://github.com/antithesishq/bombadil/releases/download/v0.7.3/bombadil-x86_64-linux -o "$RUNNER_TEMP/bombadil"
+          echo "cdc9587bbddc9aebea6ef6df823e041a78bcbbb02f3d6a6ed717f819af7c61b9  $RUNNER_TEMP/bombadil" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/bombadil"
+          echo "JIBRO_BOMBADIL=$RUNNER_TEMP/bombadil" >> "$GITHUB_ENV"
       - name: Verify the ZIP with Chromium, Spring and PostgreSQL
         run: python scripts/ops/verify_release_candidate.py ".tools/releases/$GITHUB_SHA.zip" --expect-head "$GITHUB_SHA"
       - uses: actions/upload-artifact@v4
@@ -245,6 +251,7 @@ jobs:
           path: |
             .tools/verification/release-candidate-*/*.json
             .tools/verification/release-candidate-*/*.png
+            .tools/verification/release-candidate-*/public.trace
           retention-days: 7
       - uses: actions/upload-artifact@v4
         if: failure()
