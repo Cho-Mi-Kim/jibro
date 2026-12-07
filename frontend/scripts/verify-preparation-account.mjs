@@ -9,7 +9,17 @@ export async function registerAccount(page, email) {
         .locator('input[name=confirmPassword]')
         .fill('Journey-test-2026!');
     await page.getByRole('button', { name: '가입 후 로그인' }).click();
+    await page.waitForURL((url) => url.pathname !== '/signup');
+    const regionSaved = page.waitForResponse(
+        (response) =>
+            response.request().method() === 'PUT' &&
+            new URL(response.url()).pathname.endsWith('/regions'),
+    );
     await page.getByRole('button', { name: '나중에 할게요' }).click();
+    assert.equal((await regionSaved).status(), 200);
+    await page
+        .getByRole('dialog', { name: '관심 지역을 설정할까요?' })
+        .waitFor({ state: 'hidden' });
 }
 
 export async function verifyAccountSwitch(
