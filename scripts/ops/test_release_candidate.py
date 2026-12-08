@@ -14,6 +14,7 @@ class ReleaseCandidateTests(unittest.TestCase):
         hashes = {name: hashlib.sha256(data).hexdigest() for name, data in files.items()}
         for candidate, head, error in [
             (files, "release", None),
+            (files, "stamped", "manifest web version"),
             (files, "different", "requested commit"),
             ({**files, "frontend/index.html": b"other build"}, "release", "checksum mismatch"),
             ({"backend/app.jar": files["backend/app.jar"]}, "release", "contents"),
@@ -22,7 +23,10 @@ class ReleaseCandidateTests(unittest.TestCase):
                 root = Path(tmp)
                 archive = root / "candidate.zip"
                 with zipfile.ZipFile(archive, "w") as out:
-                    out.writestr("manifest.json", json.dumps({"sourceHead": "release", "sha256": hashes}))
+                    manifest = {"sourceHead": "release", "sha256": hashes}
+                    if head == "stamped":
+                        manifest.update(sourceHead=head, webVersion="w" + "1" * 32)
+                    out.writestr("manifest.json", json.dumps(manifest))
                     for name, data in candidate.items():
                         out.writestr(name, data)
                 with zipfile.ZipFile(archive) as source:

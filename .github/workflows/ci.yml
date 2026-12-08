@@ -72,6 +72,9 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npm run ci
+        env:
+          VITE_GA_MEASUREMENT_ID: ${{ vars.VITE_GA_MEASUREMENT_ID }}
+          VITE_GA_TAG_ID: ${{ vars.VITE_GA_TAG_ID }}
       - uses: actions/upload-artifact@v4
         with:
           name: frontend-production
@@ -184,6 +187,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s scripts/ops -p 'test_*.py' -v
+      - name: Exercise deployment and rollback on disposable Compose images
+        run: python scripts/ops/verify_deployment_measurements.py
 
   edge-security:
     needs: frontend
@@ -235,6 +240,9 @@ jobs:
           npx --no-install playwright-core install --with-deps chromium
       - name: Package the tested production builds
         run: python scripts/ops/package_release.py --output ".tools/releases/$GITHUB_SHA"
+      - name: Check consent and per-version Web Vitals in an isolated Chromium session
+        working-directory: frontend
+        run: node scripts/verify-field-vitals.mjs
       - name: Install pinned Bombadil for the packaged public routes
         run: |
           curl -fsSL --retry 3 https://github.com/antithesishq/bombadil/releases/download/v0.7.3/bombadil-x86_64-linux -o "$RUNNER_TEMP/bombadil"

@@ -58,10 +58,10 @@ Compose **2.30 이상**이 필요하다(raw env_file). 서버는 환경 변수�
 ## 수동 적용과 되돌리기
 
 1. 적용 전 현재 두 이미지 digest·Flyway 버전·DB 백업 및 복구 확인 결과를 기록한다. 프런트/서버 호환 조합과 마이그레이션을 먼저 검토한다.
-2. 서버 변경은 `docker compose --env-file deploy/.env -f deploy/compose.production.yaml up -d --no-deps backend`로 적용한 뒤 health가 UP인지 확인한다. V18/V19는 추가 테이블/컬럼 방식이다. V20은 수집 범위·응답 이력에 필수 컬럼을 추가하므로 이를 쓰지 않는 구버전 서버로 복귀하면 수집 INSERT가 실패한다. V21은 접수 시각 조회용 컬럼·인덱스를 추가하고 기존 원고에서 값을 보완한다. 현재 DB에 호환하는 서버 버전을 확인하기 전에는 자동 복귀하지 않는다.
-3. 프런트 변경은 같은 명령의 마지막을 `web`으로 바꿔 독립 적용한다. 최초 전체 기동은 `up -d`로 두 서비스를 시작한다. Nginx upstream은 Docker DNS(127.0.0.11)를 10초 주기로 갱신하므로 서버 컨테이너만 교체하여 IP가 바뀌어도 이전 주소에 고정되지 않는다. 갱신 지연 중의 일시 오류와 적용 후 health를 확인한다.
+2. 운영 호스트에 배포 계정만 쓸 수 있는 영구 디렉터리 `/var/lib/jibro`를 준비한다. ZIP 루트에서 `python3 scripts/ops/production_deployments.py deploy --id <배포-ID> backend`로 서버를 교체하고 health가 UP인지 확인한다. V18/V19는 추가 테이블/컬럼 방식이다. V20은 수집 범위·응답 이력에 필수 컬럼을 추가하므로 이를 쓰지 않는 구버전 서버로 복귀하면 수집 INSERT가 실패한다. V21은 접수 시각 조회용 컬럼·인덱스를 추가하고 기존 원고에서 값을 보완한다. 현재 DB에 호환하는 서버 버전을 확인하기 전에는 자동 복귀하지 않는다.
+3. 웹만 바꿀 때는 마지막 인자를 `web`으로, 최초 기동 또는 묶음 배포는 `backend web`으로 지정한다. 배포 ID는 운영자가 정하는 고유 문자열이다. 같은 작업을 재시도할 때 같은 ID를 사용한다. Nginx upstream은 Docker DNS(127.0.0.11)를 10초 주기로 갱신한다. 갱신 중 일시 오류와 적용 후 health를 확인한다.
 4. HTTPS `/api/v1/health`, `/notices` 직접 새로고침, 로그인·CSRF·Secure 쿠키·로그아웃, 공식 종료 표시, 이번만 확인 후 개인 DB 불변을 확인한다. 브라우저 OAuth 복귀 주소가 HTTPS 공개 주소인지 확인한다.
-5. 프런트만 실패하면 이전 `WEB_IMAGE`로 복귀한다. 서버 복귀는 현재 DB와 호환하는 이전 `BACKEND_IMAGE`에만 적용한다. DB를 자동으로 down migration 하거나 기존 DB 위에 덤프를 덮어쓰지 않는다.
+5. 프런트만 실패하면 `deploy/.env`의 `WEB_IMAGE`를 이전 digest로 바꾸고 `python3 scripts/ops/production_deployments.py rollback --id <별도-복귀-ID> web`으로 복귀한다. 서버 복귀는 현재 DB와 호환하는 이전 `BACKEND_IMAGE`와 `backend` 인자를 사용한다. DB를 자동으로 down migration 하거나 기존 DB 위에 덤프를 덮어쓰지 않는다.
 6. 데이터 복구가 필요하면 쓰기를 멈추고 RDS를 **새 인스턴스**로 복구한다. 기록·소유권·Flyway/버전 확인 후 새 접속 주소로 전환한다. 복구 시점 이후 변경·삭제 요청 재반영과 손실 범위를 기록한다.
 
 배포 후 공개 HTTPS 주소에서 아래 읽기 전용 검사를 실행한다. 인증서 검증을 끄는 옵션은 없으며, 성공해도 로그인·외부 발송 확인을 대신하지 않는다.
@@ -71,6 +71,22 @@ python scripts/ops/smoke_web.py --origin https://실제도메인
 ```
 
 ## 공개 안내·방문 통계
+
+### 운영 배포와 버전별 측정
+
+`python3 scripts/ops/production_deployments.py report --days 30`은 최근 30일(UTC)에 실제 이미지가 바뀐 고유 배포를 나열한다. 되돌림률은 이 중 이후 명시적 복귀로 한 서비스 이상을 되돌린 배포의 비율이다. 두 서비스를 함께 바꾸거나 같은 배포를 여러 번 되돌려도 분모·분자에는 각각 한 번만 들어간다. 버전별 분모는 해당 서비스의 배포 횟수다. health 실패 뒤 실제 실행 이미지가 바뀌면 그 배포도 포함한다. 변경 없는 재기동은 집계에서 빠지며 관측 배포가 0건이면 비율은 `null`이다.
+
+이력은 릴리스 디렉터리 밖 `/var/lib/jibro/deployments.sqlite3`에 누적한다. 이 파일을 SQLite 백업으로 보관하고 다음 릴리스에서도 같은 파일을 사용한다. 첫 적용 전 이미지가 복귀 기준점이 된다. 과거 배포나 수동 Compose 변경은 소급 집계할 수 없다. 중단 후 `pending`이 표시되면 원래 명령에 `--reconcile`을 붙여 실제 컨테이너 상태를 기록한다. 이 옵션은 컨테이너를 교체하지 않는다. 불일치가 보고되면 해당 서비스의 실제 이미지와 배포 이력을 먼저 확인한다.
+
+웹 ZIP의 `manifest.json`, 실행 중인 웹 컨테이너, 브라우저 이벤트는 같은 `webVersion`을 사용한다. 운영 전 아래 설정을 마치면 같은 웹 버전으로 되돌림과 사용자 체감 성능을 함께 볼 수 있다.
+
+1. GitHub 저장소 Actions **Variables**에 공개 ID `VITE_GA_MEASUREMENT_ID`, `VITE_GA_TAG_ID`를 설정하고 운영 ZIP을 새로 빌드한다. GA4 속성의 게시된 태그가 이 측정 ID로 이벤트를 보내도록 연결한다.
+2. GA4 관리의 맞춤 정의에서 이벤트 범위 측정기준 `web_release`, `vital_bucket`을 **이벤트 매개변수 이름 그대로** 등록한다. 새 측정에 동의한 뒤 공개 화면을 새로 연 방문부터 지원 브라우저가 가장 큰 콘텐츠 표시(LCP), 상호작용 반응(INP), 레이아웃 이동(CLS)을 보낸다. 화면 이동·동의 철회 후에는 해당 문서의 측정을 종료한다. 상호작용이 없는 방문에는 INP 표본이 없을 수 있다.
+3. GA4 Data API를 활성화하고 해당 속성 조회 권한의 OAuth 토큰(`analytics.readonly`)을 조회 환경의 `GOOGLE_OAUTH_ACCESS_TOKEN`에 제공한다. `python3 scripts/ops/web_vitals_report.py --property <숫자-속성-ID> --days 30`은 속성 시간대에서 어제까지의 날짜를 조회한다. 각 지표의 표본 수와 75번째 백분위가 속한 구간 상한을 표시한다. LCP·INP 단위는 ms, CLS는 점수다. 최상위 구간은 하한 초과로 표시한다. 누락된 측정기준·GA4 집계 제한과 표본 수도 함께 확인한다. 운영 이전에는 실사용 표본이 없으며 새 측정기준은 소급되지 않는다.
+
+측정값 해석과 조회 방식은 [Web Vitals](https://web.dev/articles/vitals)와 [GA4 보고서 API](https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/properties/runReport)를 참조한다.
+
+### 공개 화면과 Google 태그 설정
 
 문의 시간·이메일·개인정보처리방침·검색 설명은 `data/site/public-site.json`에서 관리하며 Vite 빌드가 공개 HTML·robots·sitemap을 생성한다. 이 페이지는 로그인·사람 확인 전에도 읽을 수 있다. `frontend/dist/app-routes.conf`는 실제 React 라우트에서 생성한 Nginx 허용 목록이다. 웹 이미지에 함께 넣고, 새 라우트를 별도 Nginx 목록에 중복 작성하지 않는다. 없는 일반 주소는 맞춤 오류 화면과 HTTP404를 반환한다. 실제 공고 ID 존재 여부는 앱/API에서 확인한다.
 
