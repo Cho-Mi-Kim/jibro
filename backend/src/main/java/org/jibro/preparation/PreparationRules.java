@@ -56,9 +56,13 @@ public final class PreparationRules {
         return progress;
     }
 
+    static int houseStage(int progress) {
+        return progress < 20 ? 1 : progress < 40 ? 2 : progress < 70 ? 3 : progress < 100 ? 4 : 5;
+    }
+
     public static Assessment assess(Preparation p) {
         int progress = progress(p);
-        int houseStage = progress < 20 ? 1 : progress < 40 ? 2 : progress < 70 ? 3 : progress < 100 ? 4 : 5;
+        int houseStage = houseStage(progress);
         var questions = QuestionAnswers.applicantQuestions(PreparationApplicability.visibleQuestions(p), p.documentConditions.values());
         var relevant = PreparationApplicability.visibleDocuments(p);
         var unanswered = questions.stream().filter(q -> !q.reviewRequired() && q.needsFollowUp(p.answers.get(q.id()), p.answers, p.questions)).toList();

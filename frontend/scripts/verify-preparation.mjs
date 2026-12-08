@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { createInterface } from 'node:readline';
 import { chromium } from 'playwright-core';
 import { createServer, preview } from 'vite';
+import { verifyPublicRoutes } from './verify-public-routes.mjs';
 import { verifyJourney } from './verify-preparation-journey.mjs';
 
 const frontend = fileURLToPath(new URL('../', import.meta.url));
@@ -209,6 +210,34 @@ try {
     }
     const health = await (await fetch(origin + '/api/v1/health')).json();
     assert.equal(health.database, 'UP');
+    if (packagedWeb && process.env.JIBRO_BOMBADIL) {
+        report.active = { action: '배포 ZIP 공개 경로 속성 검사' };
+        const before = personalState();
+        const child = spawn(
+            process.env.JIBRO_BOMBADIL,
+            [
+                'browser',
+                'test',
+                '--headless',
+                '--no-sandbox',
+                '--exit-on-violation',
+                '--time-limit',
+                '45s',
+                '--output-path',
+                path.join(evidence, 'public.trace'),
+                origin + '/guide',
+                path.join(root, 'scripts/bombadil/guide.ts'),
+            ],
+            {
+                stdio: 'inherit',
+                env: { ...process.env, CHROME: chromium.executablePath() },
+            },
+        );
+        const [code] = await once(child, 'exit');
+        assert.equal(code, 0, 'Bombadil public route properties');
+        assert.deepEqual(personalState(), before);
+        report.publicPropertiesPassed = true;
+    }
     browser = await chromium.launch({
         channel:
             process.env.JIBRO_BROWSER_CHANNEL ||
@@ -222,6 +251,13 @@ try {
         });
         page = await context.newPage();
         page.setDefaultTimeout(15000);
+        report.active = { width, action: '공개 화면 탐색' };
+        const publicRoutes = await verifyPublicRoutes(
+            page,
+            id,
+            width,
+            personalState,
+        );
         const journey = await verifyJourney(page, {
             id,
             width,
@@ -231,7 +267,7 @@ try {
                 report.active = { width, action };
             },
         });
-        report.journeys.push({ width, ...journey });
+        report.journeys.push({ width, publicRoutes, ...journey });
         await context.close();
         page = undefined;
     }

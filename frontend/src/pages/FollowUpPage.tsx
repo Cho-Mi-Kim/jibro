@@ -1,7 +1,4 @@
 import { Link, Navigate, useLocation } from 'react-router';
-import { useEffect } from 'react';
-import { useSession } from '../features/auth/useSession';
-import { choosePreparation } from '../features/preparation/useActivePreparation';
 import { usePreparation } from '../features/preparation/usePreparation';
 import { useNotice } from '../features/housing/useNotice';
 import { FollowUpSummary } from '../features/preparation/FollowUpSummary';
@@ -15,13 +12,8 @@ import { showFollowUp } from '../features/housing/followUp';
 
 export function FollowUpPage() {
     const { state } = useLocation();
-    const q = usePreparation();
+    const q = usePreparation({ selectCompleted: true });
     const p = q.data;
-    const { user } = useSession();
-    const preparationId = p?.id;
-    useEffect(() => {
-        if (user && preparationId) choosePreparation(user.id, preparationId);
-    }, [user, preparationId]);
     const notice = useNotice(p?.noticeId);
     if (p && !showFollowUp(p))
         return <Navigate to={`/preparations/${p.id}`} replace state={state} />;

@@ -12,7 +12,10 @@ export async function verifyJourney(
 ) {
     const choice = '/notices/' + id + '/check?version=1';
     step('A 가입 및 내 준비 저장');
+    const signupStart = performance.now();
     await page.goto('/signup');
+    await page.getByRole('textbox').first().waitFor();
+    const signupFormMs = Math.round(performance.now() - signupStart);
     await registerAccount(page, 'verify-' + width + '@example.invalid');
     await page.goto(choice);
     await page.getByRole('button', { name: '저장하고 이어하기' }).click();
@@ -21,9 +24,11 @@ export async function verifyJourney(
     const edit = page.url();
     await page.getByRole('button', { name: '다음', exact: true }).click();
     await page.waitForURL('**/conditions/result');
+    const reloadStart = performance.now();
     await page.reload();
     await page.goto(edit);
     await count.waitFor();
+    const savedFormReloadMs = Math.round(performance.now() - reloadStart);
     const saved = await count.inputValue();
     assert.equal(saved, '2');
     const before = personalState();
@@ -99,6 +104,7 @@ export async function verifyJourney(
         step,
     });
     return {
+        timingsMs: { signupFormMs, savedFormReloadMs },
         lifecycle,
         historyNavigationCleared: true,
         accountSwitch,

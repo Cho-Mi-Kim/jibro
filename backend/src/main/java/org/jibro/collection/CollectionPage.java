@@ -6,9 +6,6 @@ import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 import java.util.Objects;
 
-/**
- * Provider page validation is independent of persistence and HTTP transport.
- */
 final class CollectionPage {
     private CollectionPage() {
     }

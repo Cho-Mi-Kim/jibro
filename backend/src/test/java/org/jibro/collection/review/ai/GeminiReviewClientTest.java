@@ -15,6 +15,7 @@ import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.*;
 
+import org.jibro.collection.LimitedJsonSubscriber;
 import org.jibro.collection.review.local.CompactReviewPacket;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.json.JsonMapper;
@@ -171,9 +172,9 @@ class GeminiReviewClientTest {
 
     @Test
     void rejectsExcessiveProviderBodyAndBoundedSubscriberCancelsDuringDownload() {
-        var bytes = new byte[GeminiResponseSubscriber.MAX_BYTES + 1];
+        var bytes = new byte[GeminiReviewClient.MAX_RESPONSE_BYTES + 1];
         assertEquals("GEMINI_RESPONSE_TOO_LARGE", client(request -> new GeminiReviewClient.Response(200, bytes)).reviewPacket(packet(URL, "신청 조건")).code());
-        var subscriber = new GeminiResponseSubscriber();
+        var subscriber = new LimitedJsonSubscriber(GeminiReviewClient.MAX_RESPONSE_BYTES);
         AtomicBoolean cancelled = new AtomicBoolean();
         subscriber.onSubscribe(new Flow.Subscription() {
             public void request(long count) {
@@ -187,7 +188,7 @@ class GeminiReviewClientTest {
         assertTrue(cancelled.get());
         assertThrows(CompletionException.class, () -> subscriber.getBody().toCompletableFuture().join());
         var wrapped = client(request -> {
-            throw new IOException(new GeminiResponseSubscriber.TooLarge());
+            throw new IOException(new LimitedJsonSubscriber.TooLarge());
         }).reviewPacket(packet(URL, "신청 조건"));
         assertEquals("GEMINI_RESPONSE_TOO_LARGE", wrapped.code());
     }

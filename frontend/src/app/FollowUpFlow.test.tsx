@@ -1,4 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { mockDialogMethods } from '../test/dialogMethods';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -22,19 +23,7 @@ vi.mock('../shared/api/transport', () => ({
     setToken: vi.fn(),
 }));
 
-const dialogMethods = Object.fromEntries(
-    ['showModal', 'close'].map((key) => [
-        key,
-        Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, key),
-    ]),
-);
-afterEach(() => {
-    for (const [key, descriptor] of Object.entries(dialogMethods)) {
-        if (descriptor)
-            Object.defineProperty(HTMLDialogElement.prototype, key, descriptor);
-        else Reflect.deleteProperty(HTMLDialogElement.prototype, key);
-    }
-});
+mockDialogMethods();
 beforeEach(() => {
     resetDemo();
     localStorage.clear();
@@ -48,21 +37,6 @@ beforeEach(() => {
         },
     );
     HTMLElement.prototype.scrollTo = vi.fn();
-    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
-        configurable: true,
-        writable: true,
-        value: function (this: HTMLDialogElement) {
-            this.open = true;
-        },
-    });
-    Object.defineProperty(HTMLDialogElement.prototype, 'close', {
-        configurable: true,
-        writable: true,
-        value: function (this: HTMLDialogElement) {
-            this.open = false;
-            this.dispatchEvent(new Event('close'));
-        },
-    });
     notices[0].schedules = [
         {
             id: 'apply',
@@ -155,7 +129,6 @@ describe('신청 후 실제 화면 흐름', () => {
             const p = await api.start('1', 1);
             mount(`/preparations/${p.id}`);
             await userEvent.click(
-                // Wait for the cold lazy route, as for the schedule route below.
                 await screen.findByRole(
                     'button',
                     { name: '신청 여부 기록' },
@@ -175,8 +148,6 @@ describe('신청 후 실제 화면 흐름', () => {
             );
             const end = (
                 await screen
-                    // A cold lazy route can compile alongside the other CI workers.
-                    // This checks loaded content, rather than a one-second import budget.
                     .findByRole(
                         'heading',
                         { name: '전체 일정' },

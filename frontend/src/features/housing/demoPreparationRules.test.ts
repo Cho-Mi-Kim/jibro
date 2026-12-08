@@ -4,8 +4,19 @@ import { describe, expect, it } from 'vitest';
 import {
     answerDemoPreparation,
     assessDemoPreparation,
+    houseStage,
 } from './demoPreparationRules';
 import type { Preparation } from './types';
+
+it('0~100%의 각 집 단계가 검증된 모델과 일치한다', () => {
+    const stages = readFileSync(
+        '../data/contracts/preparation-house-stages.txt',
+        'utf8',
+    ).trim();
+    expect(stages).toHaveLength(101);
+    for (let progress = 0; progress <= 100; progress++)
+        expect(houseStage(progress)).toBe(Number(stages[progress]));
+});
 
 const cases = JSON.parse(
     readFileSync('../data/contracts/preparation-rules.json', 'utf8'),

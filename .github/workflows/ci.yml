@@ -2,7 +2,6 @@ name: PR checks
 
 on:
   pull_request:
-    # Stacked feature PRs also need checks before their base reaches develop.
   workflow_dispatch:
   workflow_call:
 
@@ -38,6 +37,18 @@ jobs:
           path: .tools/verification/preparation-model/
           retention-days: 7
 
+  progress-proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check Lean proof and runtime contract
+        working-directory: docs/models/preparation-progress
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --run HouseStage.lean > "$RUNNER_TEMP/stages.txt"
+          diff -u ../../../data/contracts/preparation-house-stages.txt "$RUNNER_TEMP/stages.txt"
+
   project-history:
     runs-on: ubuntu-latest
     steps:
@@ -67,6 +78,30 @@ jobs:
           path: frontend/dist/
           retention-days: 7
       - run: npm run build:pages
+      - name: Serve the static demo for guide exploration
+        run: |
+          mkdir -p "$RUNNER_TEMP/jibro-demo"
+          ln -s "$PWD/dist" "$RUNNER_TEMP/jibro-demo/jibro"
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory "$RUNNER_TEMP/jibro-demo" > "$RUNNER_TEMP/guide-http.log" 2>&1 &
+          for i in {1..30}; do
+            if curl -fsS --output /dev/null http://127.0.0.1:4173/jibro/; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - uses: antithesishq/bombadil-action@92581ec39da4239a92de5b97c6de8da6685b05c2
+        with:
+          origin: 'http://127.0.0.1:4173/jibro/#/guide'
+          specification: scripts/bombadil/guide.ts
+          version: '0.7.3'
+          time-limit: 45s
+          exit-on-violation: true
+          output-path: guide-trace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: guide-exploration
+          path: guide-trace
+          retention-days: 7
 
   backend:
     runs-on: ubuntu-latest
@@ -137,6 +172,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Check source quality and publish the delivery baseline
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || '' }}
+        run: |
+          python3 scripts/source_quality.py --base "${BASE:-HEAD^1}"
+          python3 scripts/delivery_metrics.py "${BASE:-HEAD}" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -158,7 +201,7 @@ jobs:
       - run: python scripts/ops/verify_edge.py
 
   release-candidate:
-    needs: [frontend, backend, preparation-model, project-history, operations, edge-security]
+    needs: [frontend, backend, preparation-model, progress-proof, project-history, operations, edge-security]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
@@ -192,6 +235,12 @@ jobs:
           npx --no-install playwright-core install --with-deps chromium
       - name: Package the tested production builds
         run: python scripts/ops/package_release.py --output ".tools/releases/$GITHUB_SHA"
+      - name: Install pinned Bombadil for the packaged public routes
+        run: |
+          curl -fsSL --retry 3 https://github.com/antithesishq/bombadil/releases/download/v0.7.3/bombadil-x86_64-linux -o "$RUNNER_TEMP/bombadil"
+          echo "cdc9587bbddc9aebea6ef6df823e041a78bcbbb02f3d6a6ed717f819af7c61b9  $RUNNER_TEMP/bombadil" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/bombadil"
+          echo "JIBRO_BOMBADIL=$RUNNER_TEMP/bombadil" >> "$GITHUB_ENV"
       - name: Verify the ZIP with Chromium, Spring and PostgreSQL
         run: python scripts/ops/verify_release_candidate.py ".tools/releases/$GITHUB_SHA.zip" --expect-head "$GITHUB_SHA"
       - uses: actions/upload-artifact@v4
@@ -202,6 +251,7 @@ jobs:
           path: |
             .tools/verification/release-candidate-*/*.json
             .tools/verification/release-candidate-*/*.png
+            .tools/verification/release-candidate-*/public.trace
           retention-days: 7
       - uses: actions/upload-artifact@v4
         if: failure()

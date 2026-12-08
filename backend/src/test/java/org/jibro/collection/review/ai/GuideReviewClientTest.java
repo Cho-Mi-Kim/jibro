@@ -74,7 +74,7 @@ class GuideReviewClientTest {
     void refusesTruncatedBlockedThoughtAndExcessiveResponses() {
         for (String finish : List.of("MAX_TOKENS", "SAFETY", ""))
             assertEquals(Status.INVALID_OUTPUT, client(request -> response("{}", finish)).review(PACKET).status());
-        assertEquals(Status.INVALID_OUTPUT, client(request -> new GeminiReviewClient.Response(200, new byte[GeminiResponseSubscriber.MAX_BYTES + 1])).review(PACKET).status());
+        assertEquals(Status.INVALID_OUTPUT, client(request -> new GeminiReviewClient.Response(200, new byte[GeminiReviewClient.MAX_RESPONSE_BYTES + 1])).review(PACKET).status());
         assertEquals(Status.INVALID_OUTPUT, client(request -> response("x".repeat(20001), "STOP")).review(PACKET).status());
         var thought = Map.of("candidates", List.of(Map.of("finishReason", "STOP", "content", Map.of("parts", List.of(Map.of("text", "{}", "thought", true))))));
         assertEquals(Status.INVALID_OUTPUT, client(request -> new GeminiReviewClient.Response(200, json.writeValueAsBytes(thought))).review(PACKET).status());

@@ -20,5 +20,20 @@ export default tseslint.config(
             ],
         },
     },
+    {
+        files: ['src/{pages,features,app}/**/*.tsx'],
+        ignores: ['**/*.test.tsx'],
+        rules: {
+            'no-restricted-syntax': [
+                'error',
+                {
+                    selector:
+                        "CallExpression[callee.name='useEffect'], MemberExpression[property.name='useEffect'], MemberExpression[property.value='useEffect'], ImportSpecifier[imported.name='useEffect']:not([local.name='useEffect'])",
+                    message:
+                        '화면의 외부 동기화는 해당 기능의 전용 훅에서 관리하세요.',
+                },
+            ],
+        },
+    },
     prettier,
 );

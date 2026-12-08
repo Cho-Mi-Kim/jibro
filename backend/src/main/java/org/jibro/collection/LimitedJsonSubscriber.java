@@ -10,12 +10,22 @@ import java.util.concurrent.*;
  * Enforces the response bound while receiving, before allocating an unrestricted response body.
  */
 public final class LimitedJsonSubscriber implements HttpResponse.BodySubscriber<byte[]> {
-    static final class TooLarge extends IllegalStateException {
+    public static final class TooLarge extends IllegalStateException {
     }
 
     private final CompletableFuture<byte[]> body = new CompletableFuture<>();
     private final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+    private final int maxBytes;
     private Flow.Subscription subscription;
+
+    public LimitedJsonSubscriber() {
+        this(SourceResponseSanitizer.MAX_BYTES);
+    }
+
+    public LimitedJsonSubscriber(int maxBytes) {
+        if (maxBytes < 0) throw new IllegalArgumentException("negative response limit");
+        this.maxBytes = maxBytes;
+    }
 
     @Override
     public CompletionStage<byte[]> getBody() {
@@ -32,7 +42,7 @@ public final class LimitedJsonSubscriber implements HttpResponse.BodySubscriber<
     public void onNext(List<ByteBuffer> buffers) {
         if (body.isDone()) return;
         for (var buffer : buffers) {
-            if (buffer.remaining() > SourceResponseSanitizer.MAX_BYTES - bytes.size()) {
+            if (buffer.remaining() > maxBytes - bytes.size()) {
                 subscription.cancel();
                 body.completeExceptionally(new TooLarge());
                 return;

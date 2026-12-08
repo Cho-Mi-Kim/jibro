@@ -1,0 +1,124 @@
+name: Reviewed catalog repair draft
+on:
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [develop]
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'frontend/src/features/housing/reviewedConditions/**'
+      - 'data/notices/condition-review-20261121/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reviewed-catalog-repair-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+env:
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  TARGET_BRANCH: ${{ github.event.pull_request.head.ref || 'develop' }}
+
+jobs:
+  prepare:
+    if: >-
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       !startsWith(github.event.pull_request.head.ref, 'repair/reviewed-catalog-')) ||
+      (github.event_name != 'pull_request' && github.ref == 'refs/heads/develop')
+    runs-on: ubuntu-latest
+    outputs:
+      repair: ${{ steps.catalog.outputs.repair }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+        working-directory: frontend
+      - name: Load reviewed inputs from the proposed change
+        if: github.event_name == 'pull_request'
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          git fetch --no-tags origin "refs/pull/$PR_NUMBER/head"
+          test "$(git rev-parse FETCH_HEAD)" = "$SOURCE_SHA"
+          python3 scripts/prepare_catalog_repair.py "$SOURCE_SHA"
+      - name: Regenerate and verify the reviewed catalogs
+        id: catalog
+        run: |
+          npm --prefix frontend run build:reviewed-conditions
+          npm --prefix frontend run check:reviewed-conditions
+          git add -- frontend/src/features/housing/reviewedConditions
+          if git diff --cached --quiet; then exit 0; fi
+          date=$(TZ=Asia/Seoul date +%F)
+          entry="docs/history/entries/${date}-reviewed-catalog-${SOURCE_SHA:0:8}.md"
+          cat > "$entry" <<EOF
+          # 검토된 공고 조건 카탈로그 동기화
+
+          - 기록일: $date (Asia/Seoul)
+          - 기록 상태: 근거 정리·담당자 검토 전
+          - 작업 상태: 진행 중
+          - 유형: 개발
+          - 담당·검토: 자동 생성, 병합 검토 대기
+
+          대상 브랜치의 검토 원본에서 카탈로그를 재생성했고 check:reviewed-conditions에서 일치를 확인했다.
+          자동화는 기준 커밋 \`$SOURCE_SHA\`에서 생성한 변경을 초안으로 제안한다. 내용 및 병합은 담당자가 검토한다.
+          EOF
+          node scripts/project-history.mjs sync
+          git add -- "$entry" docs/history/README.md
+          git diff --cached --binary > "$RUNNER_TEMP/catalog.patch"
+          echo 'repair=true' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: steps.catalog.outputs.repair == 'true'
+        with:
+          name: reviewed-catalog-patch
+          path: ${{ runner.temp }}/catalog.patch
+          retention-days: 7
+
+  draft:
+    needs: prepare
+    if: needs.prepare.outputs.repair == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: reviewed-catalog-patch
+          path: ${{ runner.temp }}/repair
+      - name: Propose the repair as the repository contributor
+        env:
+          GH_TOKEN: ${{ secrets.JIBRO_REPAIR_PR_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::error::Set JIBRO_REPAIR_PR_TOKEN for kangjoonkim to publish the verified patch artifact."
+            exit 1
+          fi
+          login=$(gh api user --jq .login)
+          test "$login" = kangjoonkim
+          user_id=$(gh api user --jq .id)
+          branch="repair/reviewed-catalog-${SOURCE_SHA:0:12}"
+          gh auth setup-git
+          git check-ref-format "refs/heads/$TARGET_BRANCH"
+          git fetch --no-tags origin "refs/heads/$TARGET_BRANCH"
+          test "$(git rev-parse FETCH_HEAD)" = "$SOURCE_SHA" || exit 0
+          if [[ -n "$(gh pr list --head "$branch" --base "$TARGET_BRANCH" --state all --json number --jq '.[0].number // empty')" ]]; then exit 0; fi
+          git switch -c "$branch"
+          git reset --mixed --quiet "$SOURCE_SHA"
+          git apply --cached "$RUNNER_TEMP/repair/catalog.patch"
+          git -c user.name="$login" -c user.email="${user_id}+${login}@users.noreply.github.com" commit -m "Regenerate reviewed condition catalogs"
+          if ! git push origin "HEAD:refs/heads/$branch"; then
+            git fetch origin "refs/heads/$branch"
+            test "$(git rev-parse 'FETCH_HEAD^')" = "$SOURCE_SHA"
+            git diff --quiet HEAD FETCH_HEAD
+          fi
+          gh pr create --draft --base "$TARGET_BRANCH" --head "$branch" --title "검토된 공고 조건 카탈로그 동기화" \
+            --body "검토 원본에서 다시 생성하고 일치 검사를 통과했습니다. 변경 내용을 확인하고 병합을 승인해 주세요."

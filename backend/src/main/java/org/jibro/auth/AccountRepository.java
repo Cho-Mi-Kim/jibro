@@ -8,9 +8,6 @@ import java.util.UUID;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
-/**
- * Account profile, credentials and one-use account ticket persistence.
- */
 @Repository
 public class AccountRepository {
     record Profile(String name, String email, boolean verified, boolean passwordLogin) {

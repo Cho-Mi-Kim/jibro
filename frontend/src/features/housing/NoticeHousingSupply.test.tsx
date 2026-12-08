@@ -1,42 +1,11 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { mockDialogMethods } from '../../test/dialogMethods';
+import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NoticeHousingSupply } from './NoticeHousingSupply';
 import type { NoticeHousingSupplyData } from './noticeHousingSupplyApi';
 
-const dialogMethods = Object.fromEntries(
-    ['showModal', 'close'].map((name) => [
-        name,
-        Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, name),
-    ]),
-);
-beforeEach(() => {
-    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
-        configurable: true,
-        value: function (this: HTMLDialogElement) {
-            this.open = true;
-            this.querySelector<HTMLButtonElement>('button')?.focus();
-        },
-    });
-    Object.defineProperty(HTMLDialogElement.prototype, 'close', {
-        configurable: true,
-        value: function (this: HTMLDialogElement) {
-            this.open = false;
-            this.dispatchEvent(new Event('close'));
-        },
-    });
-});
-afterEach(() => {
-    for (const [name, descriptor] of Object.entries(dialogMethods)) {
-        if (descriptor)
-            Object.defineProperty(
-                HTMLDialogElement.prototype,
-                name,
-                descriptor,
-            );
-        else Reflect.deleteProperty(HTMLDialogElement.prototype, name);
-    }
-});
+mockDialogMethods(true);
 
 const data: NoticeHousingSupplyData = {
     noticeId: 'test-supply',
