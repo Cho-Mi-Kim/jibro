@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path, PureWindowsPath
 import shutil
 import subprocess
@@ -33,6 +34,13 @@ def unpack(archive, target, expected_head):
         with dest.open("rb") as source:
             if hashlib.file_digest(source, "sha256").hexdigest() != digest:
                 raise ValueError(f"Package checksum mismatch: {name}")
+    if "webVersion" in manifest:
+        version = manifest["webVersion"]
+        if not isinstance(version, str) or not re.fullmatch(r"w[0-9a-f]{32}", version):
+            raise ValueError("Invalid web version in manifest")
+        tag = f'<meta name="jibro-web-version" content="{version}">'.encode()
+        if (target / "frontend/index.html").read_bytes().count(tag) != 1:
+            raise ValueError("Web entry point does not match the manifest web version")
     return manifest
 
 

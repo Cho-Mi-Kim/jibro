@@ -1,15 +1,19 @@
-const consentKey = 'jibro:analytics-consent:v1';
+import { observeWebVitals } from './webVitals';
+
+const consentKey = 'jibro:analytics-consent:v2';
 const preferenceEvent = 'jibro:analytics-preference';
 export const analyticsSettingsEvent = 'jibro:analytics-settings';
 const consentLifetime = 180 * 24 * 60 * 60 * 1000;
 export type AnalyticsConsentValue = 'granted' | 'denied';
 let temporaryConsent: AnalyticsConsentValue | null = null;
 
-export function readAnalyticsConsent(): AnalyticsConsentValue | null {
-    if (temporaryConsent) return temporaryConsent;
+function storedConsent(before = Date.now()): AnalyticsConsentValue | null {
     try {
+        const current = localStorage.getItem(consentKey);
         const item: unknown = JSON.parse(
-            localStorage.getItem(consentKey) ?? 'null',
+            current ??
+                localStorage.getItem('jibro:analytics-consent:v1') ??
+                'null',
         );
         if (
             !item ||
@@ -19,9 +23,10 @@ export function readAnalyticsConsent(): AnalyticsConsentValue | null {
         )
             return null;
         if (
+            (current === null && item.value !== 'denied') ||
             (item.value !== 'granted' && item.value !== 'denied') ||
             typeof item.at !== 'number' ||
-            item.at > Date.now() ||
+            item.at > before ||
             Date.now() - item.at >= consentLifetime
         )
             return null;
@@ -29,6 +34,10 @@ export function readAnalyticsConsent(): AnalyticsConsentValue | null {
     } catch {
         return null;
     }
+}
+
+export function readAnalyticsConsent(): AnalyticsConsentValue | null {
+    return temporaryConsent ?? storedConsent();
 }
 
 export function saveAnalyticsConsent(value: AnalyticsConsentValue) {
@@ -75,6 +84,8 @@ type AnalyticsWindow = Window & {
 };
 export class AnalyticsClient {
     private initialized = false;
+    private vitalState: 'new' | 'observing' | 'closed' = 'new';
+    private entryPath = '';
     private previous: string | null = null;
     private readonly id: string;
     private readonly origin: string;
@@ -99,6 +110,11 @@ export class AnalyticsClient {
         const screen = analyticsScreen(pathname);
         const allowed = consent === 'granted' && !!screen;
         target[`ga-disable-${this.id}`] = !allowed;
+        if (
+            !allowed ||
+            (this.vitalState === 'observing' && this.entryPath !== pathname)
+        )
+            this.vitalState = 'closed';
         if (!allowed) {
             this.previous = null;
             if (consent !== 'granted' && this.initialized)
@@ -151,6 +167,40 @@ export class AnalyticsClient {
                 script.dataset.loadState = 'failed';
             });
             document.head.append(script);
+        }
+        if (this.vitalState === 'new') {
+            const version = document.querySelector<HTMLMetaElement>(
+                'meta[name="jibro-web-version"]',
+            )?.content;
+            this.entryPath = pathname;
+            this.vitalState = 'closed';
+            const navigation = performance.getEntriesByType?.('navigation')[0];
+            if (
+                version &&
+                /^w[0-9a-f]{32}$/.test(version) &&
+                navigation &&
+                new URL(navigation.name).pathname === pathname &&
+                storedConsent(performance.timeOrigin) === 'granted'
+            ) {
+                this.vitalState = 'observing';
+                observeWebVitals((event, bucket) => {
+                    if (
+                        this.vitalState !== 'observing' ||
+                        readAnalyticsConsent() !== 'granted' ||
+                        storedConsent(performance.timeOrigin) !== 'granted' ||
+                        window.location.pathname !== this.entryPath
+                    )
+                        return;
+                    this.command('event', event, {
+                        send_to: this.id,
+                        web_release: version,
+                        vital_bucket: bucket,
+                        page_location: this.origin + screen.path,
+                        page_title: screen.title,
+                        page_referrer: '',
+                    });
+                });
+            }
         }
         if (this.previous !== screen.path) {
             this.command('event', 'page_view', {

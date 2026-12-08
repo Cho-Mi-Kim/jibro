@@ -150,6 +150,15 @@ describe('optional analytics boundary', () => {
         ]);
     });
     it('stores a time limited choice and rejects expired, malformed or future values', () => {
+        for (const value of ['granted', 'denied']) {
+            localStorage.setItem(
+                'jibro:analytics-consent:v1',
+                JSON.stringify({ value, at: Date.now() - 1000 }),
+            );
+            expect(readAnalyticsConsent()).toBe(
+                value === 'denied' ? value : null,
+            );
+        }
         saveAnalyticsConsent('denied');
         expect(readAnalyticsConsent()).toBe('denied');
         saveAnalyticsConsent('granted');
@@ -159,7 +168,7 @@ describe('optional analytics boundary', () => {
             JSON.stringify({ value: 'granted', at: 0 }),
             JSON.stringify({ value: 'granted', at: Date.now() + 999999 }),
         ]) {
-            localStorage.setItem('jibro:analytics-consent:v1', value);
+            localStorage.setItem('jibro:analytics-consent:v2', value);
             expect(readAnalyticsConsent()).toBeNull();
         }
     });
