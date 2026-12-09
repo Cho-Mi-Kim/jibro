@@ -383,6 +383,10 @@ describe('사용자 준비 흐름', () => {
             await userEvent.click(
                 screen.getByRole('link', { name: '공고 자세히 보기' }),
             );
+            // Settle the lazy detail route before querying its contents.
+            await act(async () => {
+                await vi.dynamicImportSettled();
+            });
             const overview = await screen.findByRole('region', {
                 name: '[전남광주]',
             });
