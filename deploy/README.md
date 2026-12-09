@@ -36,6 +36,16 @@ docker compose --env-file deploy/.env -f deploy/compose.production.yaml config -
 
 Compose **2.30 이상**이 필요하다(raw env_file). 서버는 환경 변수를 상속한 문서 파서 프로세스를 만들지 않는다. worker는 작업별로 실행·종료하며 파서 임시 디렉터리는 `/tmp`에만 쓴다.
 
+## DB 연결 풀 복구
+
+운영 `DB_URL`의 `socketTimeout=120`은 PostgreSQL JDBC 드라이버가 소켓에서 응답을 기다릴 수 있는 시간(초)이다. 읽기 대기가 이 시간을 넘으면 드라이버가 연결을 닫고 Hikari가 교체한다. 풀에서 연결을 빌리는 대기 시간은 `DB_CONNECTION_TIMEOUT_MS`로 별도 관리한다. 정상 쿼리도 응답 없이 120초 이상 걸리면 중단될 수 있으므로 긴 배치나 마이그레이션을 도입할 때 기준을 확인한다. [pgJDBC 연결 옵션](https://jdbc.postgresql.org/documentation/use/#connection-parameters)
+
+릴리스 JAR, Java 17, PostgreSQL 17 도구, Python 3.11 이상과 `cryptography`가 있는 환경에서 다음 명령을 실행한다. 검사기는 임시 로컬 DB와 TLS 인증서를 만들고, 풀의 다섯 읽기를 지연시킨 후 임시 DB를 중지·재기동한다. 두 경우 모두 같은 백엔드 프로세스에서 헬스 체크와 공고 목록 조회의 회복을 검사한다.
+
+```sh
+python scripts/ops/verify_jdbc_recovery.py --jar /path/to/app.jar --java /path/to/java --pg-bin /path/to/pgsql/bin
+```
+
 ## 외부 기능 연결 확인
 
 사이트 첫 접속 사람 확인은 [Turnstile 연결 계약](../docs/contracts/visitor-verification.md)을 따른다. backend 전용 `runtime.env`의 `TURNSTILE_ENABLED/SITE_KEY/SECRET_KEY`로 연결하며 비밀키는 웹 이미지에 넣지 않는다. 초기값 false이며 실제 키와 hostname을 연결·검증한 뒤 true로 전환한다.

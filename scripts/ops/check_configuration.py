@@ -6,7 +6,7 @@ import json
 import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 
 def load_env(path):
@@ -160,6 +160,9 @@ def production_errors(values, deployment):
     db = values.get("DB_URL", "")
     if not db.startswith("jdbc:postgresql://") or not re.search(r"[?&]sslmode=verify-full(?:&|$)", db) or "sslrootcert=/run/rds-ca/global-bundle.pem" not in db:
         errors.append("DB_URL must use verified TLS with the mounted RDS CA")
+    read_timeouts = parse_qs(db.partition("?")[2], keep_blank_values=True).get("socketTimeout", [])
+    if len(read_timeouts) != 1 or not re.fullmatch(r"0*[1-9][0-9]*", read_timeouts[0]):
+        errors.append("DB_URL must set one positive socketTimeout in seconds")
     for name in ("BACKEND_IMAGE", "WEB_IMAGE"):
         if not re.fullmatch(r"(?:[^\s]+@)?sha256:[0-9a-f]{64}", deployment.get(name, "")):
             errors.append(name + " must use an immutable image digest")

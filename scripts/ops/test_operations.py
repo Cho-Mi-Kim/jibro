@@ -90,12 +90,18 @@ class ConfigurationTests(unittest.TestCase):
                           config.oauth_errors({**values, "OAUTH_BASE_URL": callback}, True))
 
     def test_production_validator_includes_collection_and_oauth_without_duplicate_errors(self):
-        values = {"DB_URL": "jdbc:postgresql://database.internal/jibro?sslmode=verify-full&sslrootcert=/run/rds-ca/global-bundle.pem",
+        values = {"DB_URL": "jdbc:postgresql://database.internal/jibro?sslmode=verify-full&sslrootcert=/run/rds-ca/global-bundle.pem&socketTimeout=120",
                   "DB_USERNAME": "fixture", "DB_PASSWORD": "fixture-password", "JWT_SECRET": "a" * 32,
                   "FRONTEND_URL": "https://housing.example.org"}
         deployment = {"PUBLIC_HOST": "housing.example.org", "BACKEND_IMAGE": "app@sha256:" + "a" * 64,
                       "WEB_IMAGE": "web@sha256:" + "b" * 64, "TLS_DIRECTORY": "/certs", "ACME_DIRECTORY": "/acme", "RDS_CA_FILE": "/rds-ca.pem"}
         self.assertEqual(config.production_errors(values, deployment), [])
+        for query in ("", "&socketTimeout=0", "&socketTimeout=", "&socketTimeout=-1",
+                      "&socketTimeout=120000ms", "&socketTimeout=120&socketTimeout=0"):
+            with self.subTest(query=query):
+                url = values["DB_URL"].removesuffix("&socketTimeout=120") + query
+                self.assertEqual(config.production_errors({**values, "DB_URL": url}, deployment),
+                                 ["DB_URL must set one positive socketTimeout in seconds"])
         errors = config.production_errors({**values, "LH_COLLECTION_CATEGORY_CODES": "06,06",
                                            "OAUTH_BASE_URL": "https://other.example.org",
                                            "SPRING_MAIL_HOST": "private-host"}, deployment)
